@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.venv/
+backend/carelink.db
+backend/uploads/
+.env
+node_modules/
+dist/
+.vite/
+.DS_Store

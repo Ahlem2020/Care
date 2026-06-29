@@ -1,0 +1,21 @@
+{
+  "permissions": {
+    "allow": [
+      "Skill(run)",
+      "Skill(run:*)",
+      "PowerShell(python --version)",
+      "PowerShell(pip install -r \"c:\\\\Users\\\\ahlem_tjskf3w\\\\Desktop\\\\carelink\\\\backend\\\\requirements.txt\" 2>&1)",
+      "PowerShell(python -m uvicorn --version 2>&1)",
+      "PowerShell(python -c \"import fastapi; print\\('fastapi ok'\\)\" 2>&1)",
+      "PowerShell(pip install --user pydantic pydantic-core 2>&1)",
+      "PowerShell(python -c \"import sqlalchemy, passlib, jose, multipart; print\\('all deps ok'\\)\" 2>&1)",
+      "PowerShell(pip install --user python-jose python-multipart passlib pyjwt email-validator sqlalchemy pydantic-settings 2>&1)",
+      "PowerShell(Start-Process powershell -ArgumentList '-NoExit', '-Command', 'cd \"c:\\\\Users\\\\ahlem_tjskf3w\\\\Desktop\\\\carelink\\\\backend\"; python -m uvicorn app.main:app --reload --port 8000')",
+      "PowerShell(Start-Process powershell -ArgumentList '-NoExit', '-Command', 'cd \"c:\\\\Users\\\\ahlem_tjskf3w\\\\Desktop\\\\carelink\\\\frontend\"; npm run dev')",
+      "PowerShell(Start-Sleep -Seconds 5; try { Invoke-RestMethod http://localhost:8000/api/health } catch { \"Backend not ready yet: $_\" })",
+      "PowerShell(try { Invoke-RestMethod http://localhost:5173 -TimeoutSec 3 | Out-Null; \"frontend up\" } catch { \"frontend not responding: $_\" })",
+      "Bash(curl -s http://localhost:8000/api/health)",
+      "PowerShell(node --version)"
+    ]
+  }
+}
