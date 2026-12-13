@@ -5,6 +5,11 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Lenis from 'lenis';
 import { Icon } from '../components/ui';
 import './Landing.css';
+import teleconsultation from '../assets/teleconsultation.webp';
+import famille from '../assets/famille.webp';
+import clinique from '../assets/clinique.webp';
+import consultation from '../assets/consultation.webp';
+import soins from '../assets/soins.webp';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -16,9 +21,9 @@ const goals = [
 ];
 
 const steps = [
-  { title: 'Décrivez votre besoin', desc: 'Un pré-triage guidé, une question à la fois, dans votre langue.' },
-  { title: 'Rencontrez un médecin', desc: 'Le bon spécialiste, vérifié, qui parle votre langue.' },
-  { title: 'Repartez rassuré', desc: 'Ordonnance signée et lisible, avec un QR de vérification.' },
+  { title: 'Décrivez votre besoin', desc: 'Un pré-triage guidé, une question à la fois, dans votre langue.', img: clinique },
+  { title: 'Rencontrez un médecin', desc: 'Le bon spécialiste, vérifié, qui parle votre langue.', img: consultation },
+  { title: 'Repartez rassuré', desc: 'Ordonnance signée et lisible, avec un QR de vérification.', img: soins },
 ];
 
 const doctors = [
@@ -139,6 +144,7 @@ export default function Landing() {
       </nav>
 
       <header className="ml-hero">
+        <div className="ml-hero-bg" aria-hidden="true"><img src={teleconsultation} alt="" /></div>
         <div className="ml-cells" aria-hidden="true">
           <span className="cell" style={{ width: 420, height: 420, top: -120, right: -80 }} />
           <span className="cell" style={{ width: 300, height: 300, bottom: 40, left: -60 }} />
@@ -168,9 +174,16 @@ export default function Landing() {
       <main id="main-content">
         <section className="ml-impact" aria-labelledby="impact-title">
           <div className="ml-wrap">
-            <div className="kicker">Impact mesuré</div>
-            <h2 id="impact-title">La preuve, écrite en chiffres.</h2>
-            <p className="sub">Des objectifs de pilote, mesurés chaque semaine, publiés sans maquillage.</p>
+            <div className="ml-impact-head">
+              <div className="ml-impact-text">
+                <div className="kicker">Impact mesuré</div>
+                <h2 id="impact-title">La preuve, écrite en chiffres.</h2>
+                <p className="sub">Des objectifs de pilote, mesurés chaque semaine, publiés sans maquillage.</p>
+              </div>
+              <figure className="ml-impact-media">
+                <img src={famille} alt="Une famille réunie, la santé de la communauté au centre du projet." loading="lazy" />
+              </figure>
+            </div>
             <div className="ml-counters">
               {goals.map((g) => (
                 <div className="ml-counter" key={g.label}>
@@ -190,6 +203,7 @@ export default function Landing() {
             <div className="ml-steps">
               {steps.map((s, i) => (
                 <div className="ml-step" key={s.title}>
+                  <img className="step-img" src={s.img} alt="" loading="lazy" />
                   <div className="n">0{i + 1}</div>
                   <h3>{s.title}</h3>
                   <p>{s.desc}</p>
