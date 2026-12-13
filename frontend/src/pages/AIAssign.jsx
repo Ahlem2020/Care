@@ -71,16 +71,16 @@ export default function AIAssign() {
           </div>
           {pid && exams.length === 0 && (
             <div style={{
-              background: 'var(--color-warn-bg))', border: '1px solid var(--color-warn))',
-              borderRadius: 'var(--radius-sm))', padding: '12px 15px',
-              display: 'flex', alignItems: 'center', gap: 12, fontSize: 13, color: 'var(--color-warn))',
+              background: 'var(--color-warn-bg)', border: '1px solid var(--color-warn)',
+              borderRadius: 'var(--radius-sm)', padding: '12px 15px',
+              display: 'flex', alignItems: 'center', gap: 12, fontSize: 13, color: 'var(--color-warn)',
               marginTop: 8,
             }}>
               <Icon name="bell" size={16} />
               <span>
                 Ce patient n'a pas encore d'examen prescrit.{' '}
                 <button
-                  style={{ color: 'var(--color-ink))', fontWeight: 600, textDecoration: 'underline', fontSize: 13 }}
+                  style={{ color: 'var(--color-ink)', fontWeight: 600, textDecoration: 'underline', fontSize: 13 }}
                   onClick={() => nav(`/patients/${pid}`)}
                 >
                   Ouvrir son dossier → onglet Examens
@@ -103,8 +103,8 @@ export default function AIAssign() {
             <h3>{patient?.first_name} {patient?.last_name}</h3>
             <p>
               {patient?.condition}. Examen requis :{' '}
-              <b style={{ color: 'var(--color-ink))' }}>{exam.exam_type}</b>{' '}
-              — spécialité <b style={{ color: 'var(--color-ink))' }}>{exam.specialty}</b>.
+              <b style={{ color: 'var(--color-ink)' }}>{exam.exam_type}</b>{' '}
+              — spécialité <b style={{ color: 'var(--color-ink)' }}>{exam.specialty}</b>.
             </p>
             <div className="reason" style={{ marginTop: 14 }}>
               Critères de sélection : <b>spécialité</b> · <b>charge actuelle</b> · <b>habilitation</b>
@@ -125,13 +125,13 @@ export default function AIAssign() {
                 <div key={n} style={{ display: 'flex', alignItems: 'center', gap: 10, fontSize: 12 }}>
                   <span style={{
                     width: 22, height: 22, borderRadius: '50%',
-                    background: status === 'ok' ? 'var(--color-ink))' : 'rgba(91,127,255,.2)',
-                    color: status === 'ok' ? 'white' : 'var(--color-ink))',
+                    background: status === 'ok' ? 'var(--color-ink)' : 'rgba(91,127,255,.2)',
+                    color: status === 'ok' ? 'white' : 'var(--color-ink)',
                     display: 'flex', alignItems: 'center', justifyContent: 'center',
                     fontSize: 10, fontWeight: 700, flexShrink: 0,
                   }}>{n}</span>
-                  <span style={{ color: status === 'ok' ? 'var(--color-ink-soft))' : 'var(--color-ink-muted))' }}>{label}</span>
-                  {status === 'ok' && <Icon name="check" size={13} style={{ marginLeft: 'auto', color: 'var(--color-ok))' }} />}
+                  <span style={{ color: status === 'ok' ? 'var(--color-ink-soft)' : 'var(--color-ink-muted)' }}>{label}</span>
+                  {status === 'ok' && <Icon name="check" size={13} style={{ marginLeft: 'auto', color: 'var(--color-ok)' }} />}
                 </div>
               ))}
             </div>
@@ -161,14 +161,14 @@ export default function AIAssign() {
                 </p>
 
                 {sugg.map((s) => {
-                  const matchColor = s.match >= 80 ? 'var(--color-ok))' : s.match >= 60 ? 'var(--color-warn))' : 'var(--color-ink-muted))';
+                  const matchColor = s.match >= 80 ? 'var(--color-ok)' : s.match >= 60 ? 'var(--color-warn)' : 'var(--color-ink-muted)';
                   return (
                     <div key={s.doctor_id} style={{ marginBottom: 10 }}>
                       <div className="sugg">
                         <Avatar name={s.full_name} size={38} />
                         <div>
                           <b style={{ fontSize: 13.5, display: 'block' }}>{s.full_name}</b>
-                          <small style={{ color: 'var(--color-ink-muted))', fontSize: 12 }}>
+                          <small style={{ color: 'var(--color-ink-muted)', fontSize: 12 }}>
                             {s.specialty} · {s.active_cases} cas actifs
                           </small>
                         </div>

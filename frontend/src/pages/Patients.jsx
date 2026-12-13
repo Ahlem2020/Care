@@ -88,12 +88,12 @@ export default function Patients() {
                     </td>
                     <td>{age(p.birth_date) != null ? `${age(p.birth_date)} ans` : '—'}</td>
                     <td style={{ maxWidth: 200 }}>
-                      <span style={{ color: 'var(--color-ink-soft))' }}>{p.condition || '—'}</span>
+                      <span style={{ color: 'var(--color-ink-soft)' }}>{p.condition || '—'}</span>
                     </td>
                     <td>
                       {p.insurance_regime
                         ? <span className="chip c-act" style={{ fontSize: 11 }}><span className="sd" />{p.insurance_regime}</span>
-                        : <span style={{ color: 'var(--color-ink-muted))', fontSize: 12 }}>—</span>}
+                        : <span style={{ color: 'var(--color-ink-muted)', fontSize: 12 }}>—</span>}
                     </td>
                     <td><StatusChip value={p.status} /></td>
                   </tr>
@@ -147,9 +147,9 @@ function CreatePatient({ onClose, onSaved }) {
         <h3>Nouveau patient</h3>
         {err && (
           <div style={{
-            background: 'var(--color-error-bg))', border: '1px solid var(--color-error))',
-            borderRadius: 'var(--radius-sm))', padding: '10px 13px',
-            color: 'var(--color-error))', fontSize: 12.5, marginBottom: 14,
+            background: 'var(--color-error-bg)', border: '1px solid var(--color-error)',
+            borderRadius: 'var(--radius-sm)', padding: '10px 13px',
+            color: 'var(--color-error)', fontSize: 12.5, marginBottom: 14,
           }}>{err}</div>
         )}
         <div className="row2">

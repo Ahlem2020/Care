@@ -1,27 +1,31 @@
 @import "tailwindcss";
 
 @theme {
-  /* Colors - Med'in Africa Design System */
-  --color-ground: #FDFBF5;
-  --color-ground-alt: #F5F1E8;
-  --color-ink: #1B3A2F;
-  --color-ink-soft: #3D5A4F;
-  --color-ink-muted: #6B7D73;
-  --color-accent: #D4A843;
-  --color-accent-soft: #E8D4A0;
-  --color-accent-strong: #B89030;
-  --color-line: #E8E0D0;
-  --color-line-strong: #D4C8B0;
-  --color-ok: #2E7D32;
-  --color-ok-bg: #E8F5E9;
+  /* Colors - Med'in Africa "Lifeline" direction */
+  --color-ground: #F4EEDF;
+  --color-ground-alt: #EBE2CE;
+  --color-ink: #0E2A20;
+  --color-ink-soft: #3A5548;
+  --color-ink-muted: #5A7066;
+  --color-accent: #F0A400;
+  --color-accent-soft: #FBE7B8;
+  --color-accent-strong: #C78200;
+  --color-line: #E4DAC4;
+  --color-line-strong: #D2C5A8;
+  --color-ok: #1FB77C;
+  --color-ok-bg: #D8F3E6;
   --color-warn: #C47600;
-  --color-warn-bg: #FFF8E1;
+  --color-warn-bg: #FFF3D6;
   --color-error: #C62828;
   --color-error-bg: #FDEDEC;
-  --color-focus: #D4A843;
+  --color-focus: #F0A400;
+  --color-void: #0E2A20;
+  --color-void-2: #153528;
+  --color-mint: #1FB77C;
+  --color-mint-soft: #D8F3E6;
 
   /* Font families */
-  --font-display: "Syne", sans-serif;
+  --font-display: "Bricolage Grotesque", "Syne", sans-serif;
   --font-ui: "Inter", sans-serif;
   --font-mono: "JetBrains Mono", monospace;
   --font-arabic: "Noto Sans Arabic", sans-serif;
@@ -5445,3 +5449,35 @@ html, body { overflow-x: hidden; }
   .clinic-photo { grid-row: 1; height: clamp(130px, 38vw, 220px); min-height: 0; border-radius: 36px 10px 10px 10px; }
   .clinic-copy h1 { max-width: 16ch; }
 }
+
+/* ─── "Lifeline" dark chrome: public nav + workspace sidebar ─── */
+.lp-nav { background-color: var(--color-void); border-bottom: 1px solid rgba(244,238,223,.1); }
+.lp-logo, .lp-logo-text { color: var(--color-ground); }
+.lp-logo-text b { color: var(--color-mint); }
+.lp-logo-icon { color: var(--color-mint); }
+.lp-link { color: rgba(244,238,223,.82); }
+.lp-link:hover { color: var(--color-accent); background-color: rgba(244,238,223,.06); }
+.lp-hamburger span { background-color: var(--color-ground); }
+.lp-mobile-menu { background-color: var(--color-void); border-top: 1px solid rgba(244,238,223,.1); }
+.lp-mobile-link { color: rgba(244,238,223,.85); }
+.lp-mobile-link:hover { color: var(--color-accent); background-color: rgba(244,238,223,.06); }
+.lp-nav-ctas .btn-ghost { color: var(--color-ground); border-color: rgba(244,238,223,.3); }
+.lp-nav-ctas .btn-ghost:hover { background-color: rgba(244,238,223,.08); color: var(--color-ground); }
+.lp-mobile-ctas .btn-primary { background-color: var(--color-accent); color: var(--color-ink); }
+
+.side { background-color: var(--color-void); border-right: 1px solid rgba(244,238,223,.1); }
+.brand { border-bottom-color: rgba(244,238,223,.12); }
+.brand-icon { color: var(--color-ground); }
+.brand-name { color: var(--color-ground); }
+.brand-sub { color: rgba(244,238,223,.55); }
+.navlbl { color: rgba(244,238,223,.5); }
+.nav a { color: rgba(244,238,223,.7); }
+.nav a:hover { background-color: rgba(244,238,223,.06); color: var(--color-ground); }
+.nav a.active { background-color: rgba(240,164,0,.16); color: var(--color-accent); }
+.nav a .badge { background-color: var(--color-accent); color: var(--color-ink); }
+.side .foot { border-top-color: rgba(244,238,223,.12); }
+.user-row:hover { background-color: rgba(244,238,223,.06); }
+.user-row .u-name { color: var(--color-ground); }
+.user-row .u-role { color: rgba(244,238,223,.6); }
+.out-btn { color: rgba(244,238,223,.6); }
+.out-btn:hover { background-color: rgba(244,238,223,.06); color: var(--color-error); }

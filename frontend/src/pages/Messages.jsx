@@ -108,7 +108,7 @@ export default function Messages() {
                 <Avatar name={active.full_name} size={34} />
                 <div>
                   <b style={{ fontSize: 14, display: 'block' }}>{active.full_name}</b>
-                  <span style={{ fontSize: 11.5, color: 'var(--color-ink-muted))' }}>
+                  <span style={{ fontSize: 11.5, color: 'var(--color-ink-muted)' }}>
                     {active.specialty || 'Médecin'}
                   </span>
                 </div>
@@ -117,7 +117,7 @@ export default function Messages() {
 
               <div className="msgs">
                 {visible.length === 0 && (
-                  <div style={{ textAlign: 'center', color: 'var(--color-ink-muted))', fontSize: 13, marginTop: 32 }}>
+                  <div style={{ textAlign: 'center', color: 'var(--color-ink-muted)', fontSize: 13, marginTop: 32 }}>
                     Démarrez la conversation avec {active.full_name}
                   </div>
                 )}
@@ -144,7 +144,7 @@ export default function Messages() {
               </div>
             </>
           ) : (
-            <div className="center" style={{ color: 'var(--color-ink-muted))', fontSize: 13 }}>
+            <div className="center" style={{ color: 'var(--color-ink-muted)', fontSize: 13 }}>
               Sélectionnez un confrère pour démarrer
             </div>
           )}

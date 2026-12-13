@@ -285,8 +285,8 @@ export function Insurance() {
                 {c.name.slice(0, 2).toUpperCase()}
               </div>
               <div>
-                <div style={{ fontWeight: 700, fontSize: 13.5, color: 'var(--color-ink))' }}>{c.name}</div>
-                <div style={{ fontSize: 11, color: 'var(--color-ink-muted))', marginTop: 2 }}>
+                <div style={{ fontWeight: 700, fontSize: 13.5, color: 'var(--color-ink)' }}>{c.name}</div>
+                <div style={{ fontSize: 11, color: 'var(--color-ink-muted)', marginTop: 2 }}>
                   {c.regime === 'public' ? 'Régime public' : 'Régime privé'}
                 </div>
               </div>
@@ -310,7 +310,7 @@ export function Insurance() {
               {(docs[c.id] || []).map((d) => (
                 <div className="filerow" key={d.id}>
                   <span className="ext">PDF</span>
-                  <span style={{ flex: 1, fontSize: 12.5, color: 'var(--color-ink-soft))' }}>{d.filename}</span>
+                  <span style={{ flex: 1, fontSize: 12.5, color: 'var(--color-ink-soft)' }}>{d.filename}</span>
                   <span className="sp2">{d.specialty || d.case_type || 'tous'}</span>
                 </div>
               ))}

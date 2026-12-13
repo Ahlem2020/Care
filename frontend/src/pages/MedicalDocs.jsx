@@ -43,22 +43,22 @@ export default function MedicalDocs() {
             key={t.key}
             onClick={() => setCreating(t.key)}
             style={{
-              background: 'var(--color-ground))', border: '1px solid var(--color-line))',
-              borderRadius: 'var(--radius))', padding: '14px 10px',
+              background: 'var(--color-ground)', border: '1px solid var(--color-line)',
+              borderRadius: 'var(--radius)', padding: '14px 10px',
               display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 8,
               cursor: 'pointer', transition: 'all .15s', textAlign: 'center',
             }}
             onMouseEnter={(e) => { e.currentTarget.style.borderColor = t.color; e.currentTarget.style.background = t.color + '12'; }}
-            onMouseLeave={(e) => { e.currentTarget.style.borderColor = 'var(--color-line))'; e.currentTarget.style.background = 'var(--color-ground))'; }}
+            onMouseLeave={(e) => { e.currentTarget.style.borderColor = 'var(--color-line)'; e.currentTarget.style.background = 'var(--color-ground)'; }}
           >
             <div style={{
-              width: 40, height: 40, borderRadius: 'var(--radius-sm))',
+              width: 40, height: 40, borderRadius: 'var(--radius-sm)',
               background: t.color + '20', color: t.color,
               display: 'flex', alignItems: 'center', justifyContent: 'center',
             }}>
               <Icon name={t.icon} size={18} />
             </div>
-            <span style={{ fontSize: 11.5, fontWeight: 600, color: 'var(--color-ink-soft))', lineHeight: 1.3 }}>{t.label}</span>
+            <span style={{ fontSize: 11.5, fontWeight: 600, color: 'var(--color-ink-soft)', lineHeight: 1.3 }}>{t.label}</span>
           </button>
         ))}
       </div>
@@ -69,7 +69,7 @@ export default function MedicalDocs() {
           {loading ? (
             [1,2,3].map((i) => (
               <div key={i} className="skel-row">
-                <div className="skel skel-block" style={{ width: 38, height: 38, borderRadius: 'var(--radius-sm))' }} />
+                <div className="skel skel-block" style={{ width: 38, height: 38, borderRadius: 'var(--radius-sm)' }} />
                 <div style={{ flex: 1 }}>
                   <div className="skel skel-block" style={{ width: '40%', height: 13, marginBottom: 6 }} />
                   <div className="skel skel-block" style={{ width: '60%', height: 10 }} />
@@ -78,15 +78,15 @@ export default function MedicalDocs() {
               </div>
             ))
           ) : docs.length === 0 ? (
-            <div style={{ textAlign: 'center', padding: '36px 24px', color: 'var(--color-ink-muted))' }}>
+            <div style={{ textAlign: 'center', padding: '36px 24px', color: 'var(--color-ink-muted)' }}>
               <div style={{
-                width: 56, height: 56, borderRadius: 'var(--radius-lg))',
-                background: 'var(--color-accent-soft))', color: 'var(--color-ink))',
+                width: 56, height: 56, borderRadius: 'var(--radius-lg)',
+                background: 'var(--color-accent-soft)', color: 'var(--color-ink)',
                 display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 14px',
               }}>
                 <Icon name="doc" size={24} />
               </div>
-              <p style={{ fontWeight: 600, color: 'var(--color-ink))', marginBottom: 6 }}>Aucun document</p>
+              <p style={{ fontWeight: 600, color: 'var(--color-ink)', marginBottom: 6 }}>Aucun document</p>
               <p style={{ fontSize: 13 }}>Créez votre premier document médical ci-dessus.</p>
             </div>
           ) : (
@@ -102,22 +102,22 @@ export default function MedicalDocs() {
               </thead>
               <tbody>
                 {docs.map((d) => {
-                  const t = TYPE_MAP[d.doc_type] || { label: d.doc_type, color: 'var(--color-ink-muted))', icon: 'doc' };
+                  const t = TYPE_MAP[d.doc_type] || { label: d.doc_type, color: 'var(--color-ink-muted)', icon: 'doc' };
                   return (
                     <tr key={d.id}>
                       <td>
                         <div style={{ display: 'flex', alignItems: 'center', gap: 11 }}>
                           <div style={{
-                            width: 36, height: 36, borderRadius: 'var(--radius-sm))', flexShrink: 0,
+                            width: 36, height: 36, borderRadius: 'var(--radius-sm)', flexShrink: 0,
                             background: t.color + '20', color: t.color,
                             display: 'flex', alignItems: 'center', justifyContent: 'center',
                           }}>
                             <Icon name={t.icon} size={15} />
                           </div>
                           <div>
-                            <b style={{ fontSize: 13, color: 'var(--color-ink))' }}>{d.title}</b>
+                            <b style={{ fontSize: 13, color: 'var(--color-ink)' }}>{d.title}</b>
                             {d.content?.patient_name && (
-                              <small style={{ display: 'block', color: 'var(--color-ink-muted))', fontSize: 11.5 }}>
+                              <small style={{ display: 'block', color: 'var(--color-ink-muted)', fontSize: 11.5 }}>
                                 {d.content.patient_name}
                               </small>
                             )}
@@ -131,7 +131,7 @@ export default function MedicalDocs() {
                           borderRadius: 20, whiteSpace: 'nowrap',
                         }}>{t.label}</span>
                       </td>
-                      <td style={{ fontSize: 12.5, color: 'var(--color-ink-muted))' }}>
+                      <td style={{ fontSize: 12.5, color: 'var(--color-ink-muted)' }}>
                         {new Date(d.created_at).toLocaleDateString('fr-FR')}
                       </td>
                       <td>
@@ -146,7 +146,7 @@ export default function MedicalDocs() {
                           </button>
                           <button
                             className="btn gh sm"
-                            style={{ color: 'var(--color-error))' }}
+                            style={{ color: 'var(--color-error)' }}
                             onClick={async () => {
                               await api.deleteMedicalDoc(d.id);
                               load();
@@ -216,7 +216,7 @@ function CreateDocModal({ docType, doctor, onClose, onSaved }) {
       <div className="modal" style={{ maxWidth: 520 }} onClick={(e) => e.stopPropagation()}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 18 }}>
           <div style={{
-            width: 36, height: 36, borderRadius: 'var(--radius-sm))',
+            width: 36, height: 36, borderRadius: 'var(--radius-sm)',
             background: t.color + '20', color: t.color,
             display: 'flex', alignItems: 'center', justifyContent: 'center',
           }}>
@@ -387,8 +387,8 @@ function PrintModal({ doc, onClose }) {
 
         {/* Print area */}
         <div id="print-area" style={{
-          background: 'white', border: '1px solid var(--color-line))',
-          borderRadius: 'var(--radius))', padding: '32px',
+          background: 'white', border: '1px solid var(--color-line)',
+          borderRadius: 'var(--radius)', padding: '32px',
           fontFamily: 'Georgia, serif', fontSize: 14, color: '#111',
         }}>
           {/* Header */}

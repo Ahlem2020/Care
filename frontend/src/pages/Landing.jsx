@@ -1,267 +1,239 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { PublicHeader, PublicFooter } from '../components/PublicChrome';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import Lenis from 'lenis';
 import { Icon } from '../components/ui';
-import doctorArt from '../assets/teleconsultation.webp';
-import careArt from '../assets/soins.webp';
 import './Landing.css';
 
-const specialties = ['Médecine générale', 'Pédiatrie', 'Cardiologie', 'Dermatologie', 'Gynécologie', 'Neurologie'];
+gsap.registerPlugin(ScrollTrigger);
 
-const services = [
-  { path: '/medecins', title: 'Trouver un médecin', detail: 'Cherchez par spécialité, par pays ou dans la langue que vous préférez.', action: 'Voir les médecins' },
-  { path: '/verifier-medicament', title: 'Vérifier un médicament', detail: 'Découvrez comment vérifier le code sur votre boîte de médicaments.', action: 'Découvrir la vérification' },
-  { path: '/je-suis-medecin', title: 'Devenir bénévole', detail: 'Vous êtes médecin ? Proposez des consultations selon vos disponibilités.', action: 'Rejoindre le réseau' },
+const goals = [
+  { value: 150, prefix: '', suffix: '', label: 'Médecins vérifiés' },
+  { value: 5000, prefix: '', suffix: '+', label: 'Consultations données' },
+  { value: 48, prefix: '<', suffix: 'h', label: 'Délai médian avant RDV' },
+  { value: 64, prefix: '', suffix: 'kbit/s', label: 'Audio seul, en 3G' },
 ];
 
 const steps = [
-  { title: 'Choisissez votre médecin', desc: 'Consultez les profils et trouvez un médecin qui parle votre langue.', screen: 'Annuaire' },
-  { title: 'Prenez rendez-vous', desc: 'Choisissez un créneau à votre heure locale. Un SMS vous rappellera la date de votre consultation.', screen: 'Rendez-vous' },
-  { title: 'Échangez à distance', desc: 'Parlez en vidéo, passez en audio ou poursuivez par message selon votre connexion.', screen: 'Consultation' },
-  { title: 'Retrouvez votre suivi', desc: 'Relisez votre compte rendu et retrouvez votre ordonnance si le médecin vous en a délivré une.', screen: 'Mon dossier' },
+  { title: 'Décrivez votre besoin', desc: 'Un pré-triage guidé, une question à la fois, dans votre langue.' },
+  { title: 'Rencontrez un médecin', desc: 'Le bon spécialiste, vérifié, qui parle votre langue.' },
+  { title: 'Repartez rassuré', desc: 'Ordonnance signée et lisible, avec un QR de vérification.' },
 ];
 
-const goals = [
-  ['150', 'Médecins vérifiés'],
-  ['5 000', 'Consultations'],
-  ['2', 'Pays pilotes'],
-  ['< 48 h', 'Délai médian visé'],
+const doctors = [
+  { initials: 'SB', name: 'Dr. Salma Ben Ali', meta: 'Cardiologie · Tunis' },
+  { initials: 'MD', name: 'Dr. Moussa Diallo', meta: 'Pédiatrie · Dakar' },
+  { initials: 'AK', name: 'Dr. Aminata Koné', meta: 'Médecine générale · Abidjan' },
 ];
-
-function Illustration({ index }) {
-  return (
-    <span className="care-print" aria-hidden="true">
-      <img src={careArt} alt="" loading="lazy" style={{ objectPosition: `${index * 50}% center` }} />
-    </span>
-  );
-}
-
-function ConsultationPreview({ index }) {
-  return (
-    <div className="journey-device" aria-hidden="true">
-      <div className="device-screen" key={index}>
-        <strong>{steps[index].screen}</strong>
-        {index === 0 && <>
-          <span className="preview-search"><Icon name="search" size={17} />Pédiatrie · Dakar</span>
-          <Illustration index={2} />
-          <b>Dr Moussa Diallo</b>
-          <small>Français · Wolof</small>
-        </>}
-        {index === 1 && <>
-          <div className="preview-day"><Icon name="calendar" size={36} />Mardi</div>
-          <b>10 h 00</b>
-          <small>Heure de Dakar</small>
-          <span className="preview-status"><Icon name="check" size={16} /> Créneau choisi</span>
-        </>}
-        {index === 2 && <>
-          <Illustration index={2} />
-          <b>Dr Moussa Diallo</b>
-          <div className="preview-wave">{[9,20,12,31,23,10,26,14,8].map((height, i) =>
-            <i key={i} style={{ height, animationDelay: `-${i * .21}s` }} />)}</div>
-          <span className="preview-call"><Icon name="mic" /><Icon name="phone" /><Icon name="video" /></span>
-        </>}
-        {index === 3 && <>
-          <div className="preview-paper">
-            <Icon name="file-text" size={36} />
-            <b>Compte rendu</b>
-            <small>Pédiatrie</small>
-            <i /><i /><i />
-          </div>
-          <span className="preview-status"><Icon name="check" size={16} /> Document reçu</span>
-        </>}
-      </div>
-      <div className="device-track">
-        {steps.map((item, i) => <span key={item.title} className={i <= index ? 'filled' : ''} />)}
-      </div>
-    </div>
-  );
-}
-
-const wideWalkthrough = '(min-width: 801px) and (min-height: 620px)';
-
-function PatientJourney() {
-  const [active, setActive] = useState(0);
-  const list = useRef(null);
-  useEffect(() => {
-    const desktop = matchMedia(wideWalkthrough);
-    const items = [...list.current.children];
-    let frame;
-    const readStep = () => {
-      frame = null;
-      if (desktop.matches) {
-        const remaining = list.current.scrollHeight - list.current.clientHeight - list.current.scrollTop;
-        if (remaining <= 2) {
-          setActive(items.length - 1);
-          return;
-        }
-        const bounds = list.current.getBoundingClientRect();
-        const line = bounds.top + list.current.clientHeight * .42;
-        const passed = items.filter(item => item.getBoundingClientRect().top <= line);
-        setActive(Math.max(0, passed.length - 1));
-        return;
-      }
-
-      const bounds = list.current.getBoundingClientRect();
-      const center = bounds.left + bounds.width / 2;
-      const nearest = items.reduce((best, item, index) => {
-        const itemBounds = item.getBoundingClientRect();
-        const distance = Math.abs(itemBounds.left + itemBounds.width / 2 - center);
-        return distance < best.distance ? { index, distance } : best;
-      }, { index: 0, distance: Infinity });
-      setActive(nearest.index);
-    };
-    const schedule = () => {
-      if (!frame) frame = requestAnimationFrame(readStep);
-    };
-    readStep();
-    window.addEventListener('scroll', schedule, { passive: true });
-    window.addEventListener('resize', schedule);
-    list.current.addEventListener('scroll', schedule, { passive: true });
-    return () => {
-      cancelAnimationFrame(frame);
-      window.removeEventListener('scroll', schedule);
-      window.removeEventListener('resize', schedule);
-      list.current?.removeEventListener('scroll', schedule);
-    };
-  }, []);
-
-  const select = index => {
-    setActive(index);
-    const desktop = matchMedia(wideWalkthrough).matches;
-    const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    list.current.children[index].scrollIntoView({
-      block: desktop ? 'center' : 'nearest',
-      inline: desktop ? 'nearest' : 'center',
-      behavior: desktop || reduceMotion ? 'instant' : 'smooth',
-    });
-  };
-
-  return (
-    <section className="home-journey" aria-labelledby="journey-title">
-      <div className="home-width">
-        <h2 id="journey-title" data-reveal>Votre consultation, étape par étape</h2>
-        <div className="journey-layout">
-          <div className="journey-stage">
-            <ConsultationPreview index={active} />
-            <p>Aperçu du parcours prévu pour le pilote</p>
-          </div>
-          <div className="journey-step-column">
-            <div className="journey-progress-meta">
-              <span>Étape <strong>{String(active + 1).padStart(2, '0')}</strong></span>
-              <span>{String(steps.length).padStart(2, '0')} au total</span>
-            </div>
-            <div className="journey-progress" role="progressbar" aria-label="Progression des étapes"
-              aria-valuemin={1} aria-valuemax={steps.length} aria-valuenow={active + 1}
-              aria-valuetext={`Étape ${active + 1} sur ${steps.length}`}>
-              <span style={{ transform: `scaleX(${(active + 1) / steps.length})` }} />
-            </div>
-            <div className="step-picker" role="group" aria-label="Étapes de la consultation">
-              {steps.map((step, index) => (
-                <button key={step.title} type="button" aria-label={step.title}
-                  aria-pressed={index === active} onClick={() => select(index)}>{index + 1}</button>
-              ))}
-            </div>
-            <ol ref={list} tabIndex={0} aria-label="Étapes de la consultation">
-              {steps.map((step, index) => (
-                <li key={step.title} className={active === index ? 'reading' : ''} data-reveal>
-                  <h3>
-                    <button type="button" aria-pressed={index === active} onClick={() => select(index)}>
-                      <span>{index + 1}</span>{step.title}
-                    </button>
-                    <span className="step-name">{step.title}</span>
-                  </h3>
-                  <p>{step.desc}</p>
-                </li>
-              ))}
-            </ol>
-          </div>
-        </div>
-        <Link className="campaign-button" to="/comment-ca-marche">Comment ça marche <Icon name="arrow-right" size={18} /></Link>
-      </div>
-    </section>
-  );
-}
 
 export default function Landing() {
-  const pageRef = useRef(null);
+  const root = useRef(null);
   const nav = useNavigate();
 
   useEffect(() => {
-    if (!window.IntersectionObserver || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const observer = new IntersectionObserver(entries => {
-      for (const entry of entries) {
-        if (!entry.isIntersecting) continue;
-        entry.target.classList.add('home-entered');
-        observer.unobserve(entry.target);
+    const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let lenis;
+    let raf;
+    if (!reduced) {
+      lenis = new Lenis({ smooth: 1.2 });
+      raf = (t) => lenis.raf(t * 1000);
+      lenis.on('scroll', ScrollTrigger.update);
+      gsap.ticker.add(raf);
+      gsap.ticker.lagSmoothing(0);
+    }
+
+    const ctx = gsap.context(() => {
+      gsap.to('.ml-progress .bar', {
+        scaleX: 1, ease: 'none',
+        scrollTrigger: { trigger: document.body, start: 'top top', end: 'bottom bottom', scrub: 0.3 },
+      });
+
+      ScrollTrigger.create({
+        start: 'top -80',
+        onUpdate: (self) => document.querySelector('.ml-nav')?.classList.toggle('scrolled', self.scroll() > 80),
+      });
+
+      if (reduced) return;
+
+      // Hero: kinetic reveal + self-drawing lifeline
+      gsap.timeline()
+        .from('.ml-hero h1 .line', { yPercent: 120, duration: 1, ease: 'power4.out', stagger: 0.12 })
+        .from('.ml-hero .sub', { opacity: 0, y: 24, duration: 0.8 }, '-=0.4')
+        .from('.ml-hero .ctas > *', { opacity: 0, y: 20, duration: 0.7, stagger: 0.1 }, '-=0.5')
+        .from('.ml-hero .tag', { opacity: 0, y: -12, duration: 0.6 }, '-=0.7')
+        .from('.ml-lifeline path', { strokeDasharray: 2400, strokeDashoffset: 2400, duration: 1.8, ease: 'power2.inOut' }, '-=0.6');
+
+      // Hero parallaxes out on scroll
+      gsap.to('.ml-hero-inner', {
+        yPercent: -34, opacity: 0, ease: 'none',
+        scrollTrigger: { trigger: '.ml-hero', start: 'top top', end: 'bottom top', scrub: true },
+      });
+
+      // Impact counters
+      gsap.utils.toArray('.ml-count').forEach((el) => {
+        const target = Number(el.dataset.count);
+        gsap.fromTo(el, { textContent: 0 }, {
+          textContent: target, duration: 1.6, ease: 'power2.out', snap: { textContent: 1 },
+          immediateRender: false,
+          scrollTrigger: { trigger: el, start: 'top 85%', once: true },
+        });
+      });
+
+      // How: draw line + stagger steps
+      gsap.fromTo('.ml-draw', { scaleX: 0 }, {
+        scaleX: 1, ease: 'none', transformOrigin: 'left center',
+        scrollTrigger: { trigger: '.ml-how', start: 'top 75%', end: 'center center', scrub: true },
+      });
+      gsap.from('.ml-step', {
+        y: 46, opacity: 0, stagger: 0.14, duration: 0.7, ease: 'power3.out',
+        scrollTrigger: { trigger: '.ml-steps', start: 'top 82%', once: true },
+      });
+
+      // Doctors cascade
+      gsap.from('.ml-doc', {
+        y: 60, opacity: 0, stagger: 0.12, duration: 0.7, ease: 'power3.out',
+        scrollTrigger: { trigger: '.ml-docs', start: 'top 82%', once: true },
+      });
+
+      // Impact + CTA headings
+      gsap.from('.ml-impact h2, .ml-impact .sub', {
+        y: 30, opacity: 0, stagger: 0.1, duration: 0.7,
+        scrollTrigger: { trigger: '.ml-impact', start: 'top 75%', once: true },
+      });
+      gsap.from('.ml-cta h2, .ml-cta .btn', {
+        y: 40, opacity: 0, stagger: 0.12, duration: 0.8,
+        scrollTrigger: { trigger: '.ml-cta', start: 'top 78%', once: true },
+      });
+    }, root);
+
+    return () => {
+      ctx.revert();
+      if (lenis) {
+        if (raf) gsap.ticker.remove(raf);
+        lenis.destroy();
       }
-    }, { threshold: .08 });
-    const targets = pageRef.current.querySelectorAll('[data-reveal], .lp-footer-brand, .lp-footer-col');
-    targets.forEach(item => observer.observe(item));
-    return () => observer.disconnect();
+    };
   }, []);
 
-  const submitSearch = event => {
-    event.preventDefault();
-    const query = event.currentTarget.elements.q.value.trim();
-    nav(query ? `/medecins?q=${encodeURIComponent(query)}` : '/medecins');
+  const submitSearch = (e) => {
+    e.preventDefault();
+    const q = e.currentTarget.elements.q.value.trim();
+    nav(q ? `/medecins?q=${encodeURIComponent(q)}` : '/medecins');
   };
 
   return (
-    <div className="lp public-home landing-story" ref={pageRef}>
-      <PublicHeader />
-      <main id="main-content">
-        <section className="home-cover" aria-labelledby="hero-title">
-          <div className="cover-art">
-            <img src={doctorArt} width="1664" height="665" alt="Une médecin en blouse blanche, stéthoscope au cou, en consultation vidéo." fetchPriority="high" />
-            <span className="phone-signal" aria-hidden="true"><i /><i /><i /></span>
-          </div>
-          <div className="home-cover-content home-width">
-            <h1 id="hero-title">
-              <span>Un médecin,</span>{' '}
-              <span>où que vous</span>{' '}
-              <span>soyez.<svg viewBox="0 0 180 70" aria-hidden="true">
-                <path pathLength="1" d="M4 41 Q23 36 44 39 L55 27 65 52 84 6 96 64 109 30 118 39 Q138 36 175 39" />
-              </svg></span>
-            </h1>
-            <p>Consultez gratuitement un médecin en ligne, partout en Afrique francophone.</p>
-            <form className="home-search" onSubmit={submitSearch} role="search" aria-label="Trouver un médecin">
-              <Icon name="search" size={22} />
+    <div className="ml motion-landing" ref={root}>
+      <a href="#main-content" className="skip-link">Aller au contenu principal</a>
+      <div className="ml-progress"><div className="bar" /></div>
+
+      <nav className="ml-nav" role="banner">
+        <Link to="/" className="ml-brand">Med'in <em>Africa</em></Link>
+        <div className="ml-links" aria-label="Navigation principale">
+          <Link to="/medecins">Annuaire</Link>
+          <Link to="/verifier-medicament">Vérifier un médicament</Link>
+          <Link to="/impact">Impact</Link>
+          <Link to="/blog">Blog</Link>
+        </div>
+        <Link to="/je-suis-medecin" className="ml-nav-cta">Je suis médecin</Link>
+      </nav>
+
+      <header className="ml-hero">
+        <div className="ml-cells" aria-hidden="true">
+          <span className="cell" style={{ width: 420, height: 420, top: -120, right: -80 }} />
+          <span className="cell" style={{ width: 300, height: 300, bottom: 40, left: -60 }} />
+        </div>
+        <div className="ml-hero-inner">
+          <span className="tag"><span className="dot" aria-hidden="true" /> Téléconsultation gratuite — Sénégal &amp; Côte d'Ivoire</span>
+          <h1>
+            <span className="line">La santé,</span>
+            <span className="line">connectée <span className="hl">à vous.</span></span>
+          </h1>
+          <p className="sub">Des médecins vérifiés qui vous répondent gratuitement. Une IA qui les assiste sans jamais les remplacer. Même avec un téléphone simple et une connexion lente.</p>
+          <form className="ctas" onSubmit={submitSearch} role="search" aria-label="Trouver un médecin">
+            <div className="search">
+              <Icon name="search" size={20} />
               <input name="q" aria-label="Nom, spécialité ou ville" type="search" placeholder="Nom, spécialité ou ville" />
-              <button className="campaign-button" type="submit">Trouver un médecin <Icon name="arrow-right" size={18} /></button>
-            </form>
-          </div>
-        </section>
-
-        <nav className="specialty-band" aria-label="Rechercher par spécialité">
-          {specialties.map(item => <Link key={item} to={`/medecins?q=${encodeURIComponent(item)}`}>{item}</Link>)}
-        </nav>
-
-        <section className="home-services home-width" aria-label="Nos services">
-          {services.map((service, index) => (
-            <Link key={service.path} to={service.path} className="home-service" data-reveal>
-              <Illustration index={index} />
-              <h2>{service.title}</h2>
-              <p>{service.detail}</p>
-              <span className="service-action">{service.action}<Icon name="arrow-right" size={18} /></span>
-            </Link>
-          ))}
-        </section>
-
-        <PatientJourney />
-
-        <section className="home-pilot" aria-labelledby="pilot-title">
-          <div className="home-width">
-            <div className="pilot-heading" data-reveal>
-              <h2 id="pilot-title">Nos objectifs pour le pilote</h2>
-              <Link to="/impact">Septembre 2027 <Icon name="arrow-right" size={18} /></Link>
             </div>
-            <dl>{goals.map(([value, label]) => (
-              <div data-reveal key={label}><dt>{label}</dt><dd><span>{value}</span></dd></div>
-            ))}</dl>
+            <button className="btn btn-amber" type="submit">Trouver un médecin</button>
+            <Link className="btn btn-mint" to="/verifier-medicament">Vérifier un médicament</Link>
+          </form>
+        </div>
+        <svg className="ml-lifeline" viewBox="0 0 1440 160" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0 120 H240 l14 -8 l10 18 l20 -56 l16 46 H520 l16 -12 l10 26 l30 -96 l20 82 H900 l18 -14 l12 30 l32 -108 l22 92 H1280 l20 -10 l12 10 H1440" />
+        </svg>
+        <div className="scroll-hint" aria-hidden="true"><span>Défiler</span><span className="mouse" /></div>
+      </header>
+
+      <main id="main-content">
+        <section className="ml-impact" aria-labelledby="impact-title">
+          <div className="ml-wrap">
+            <div className="kicker">Impact mesuré</div>
+            <h2 id="impact-title">La preuve, écrite en chiffres.</h2>
+            <p className="sub">Des objectifs de pilote, mesurés chaque semaine, publiés sans maquillage.</p>
+            <div className="ml-counters">
+              {goals.map((g) => (
+                <div className="ml-counter" key={g.label}>
+                  <div className="num">{g.prefix}<span className="ml-count" data-count={g.value}>{g.value}</span>{g.suffix}</div>
+                  <div className="lbl">{g.label}</div>
+                </div>
+              ))}
+            </div>
           </div>
+        </section>
+
+        <section className="ml-how" aria-labelledby="how-title">
+          <div className="ml-wrap">
+            <h2 id="how-title">Trois gestes, c'est tout.</h2>
+            <p className="sub">Conçu pour un téléphone d'entrée de gamme et une connexion instable.</p>
+            <div className="ml-draw" aria-hidden="true" />
+            <div className="ml-steps">
+              {steps.map((s, i) => (
+                <div className="ml-step" key={s.title}>
+                  <div className="n">0{i + 1}</div>
+                  <h3>{s.title}</h3>
+                  <p>{s.desc}</p>
+                </div>
+              ))}
+            </div>
+            <Link to="/comment-ca-marche" className="ml-more">Comment ça marche <Icon name="arrow-right" size={16} /></Link>
+          </div>
+        </section>
+
+        <section className="ml-doctors" aria-labelledby="doctors-title">
+          <div className="ml-wrap">
+            <h2 id="doctors-title">Des médecins qui vous ressemblent.</h2>
+            <div className="ml-docs">
+              {doctors.map((d) => (
+                <Link to="/medecins" className="ml-doc" key={d.name}>
+                  <div className="top">
+                    <span className="avatar">{d.initials}</span>
+                    <div><b>{d.name}</b><small>{d.meta}</small></div>
+                  </div>
+                  <span className="badge">✓ Vérifié</span>
+                  <p>Disponible cette semaine. Consultez son profil et prenez rendez-vous.</p>
+                </Link>
+              ))}
+            </div>
+            <Link to="/medecins" className="ml-more ml-more-light">Voir tous les médecins <Icon name="arrow-right" size={16} /></Link>
+          </div>
+        </section>
+
+        <section className="ml-cta" aria-labelledby="cta-title">
+          <h2 id="cta-title">Votre santé, <span className="hl">gratuite,</span> pour de vrai.</h2>
+          <Link to="/medecins" className="btn btn-amber">Trouver un médecin maintenant</Link>
         </section>
       </main>
-      <PublicFooter />
+
+      <footer className="ml-foot" role="contentinfo">
+        <div className="ml-wrap">
+          <Link to="/">Med'in Africa</Link>
+          <Link to="/legal/mentions">Mentions légales</Link>
+          <Link to="/legal/confidentialite">Confidentialité</Link>
+          <Link to="/legal/cgu">CGU</Link>
+          <Link to="/impact">Impact</Link>
+        </div>
+      </footer>
     </div>
   );
 }

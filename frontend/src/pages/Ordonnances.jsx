@@ -29,7 +29,7 @@ export default function Ordonnances() {
           <div className="cb" style={{ padding: '8px 0' }}>
             {[1, 2, 3].map((i) => (
               <div key={i} className="skel-row">
-                <div className="skel skel-block" style={{ width: 36, height: 36, borderRadius: 'var(--radius-sm))' }} />
+                <div className="skel skel-block" style={{ width: 36, height: 36, borderRadius: 'var(--radius-sm)' }} />
                 <div style={{ flex: 1 }}>
                   <div className="skel skel-block" style={{ width: '30%', height: 14, marginBottom: 6 }} />
                   <div className="skel skel-block" style={{ width: '55%', height: 10 }} />
@@ -54,20 +54,20 @@ export default function Ordonnances() {
         </div>
       ) : (
         <div style={{
-          background: 'var(--color-ground))', border: '1px solid var(--color-line))',
-          borderRadius: 'var(--radius-lg))', padding: '48px 24px',
-          textAlign: 'center', boxShadow: 'var(--shadow-sm))',
+          background: 'var(--color-ground)', border: '1px solid var(--color-line)',
+          borderRadius: 'var(--radius-lg)', padding: '48px 24px',
+          textAlign: 'center', boxShadow: 'var(--shadow-sm)',
         }}>
           <div style={{
-            width: 56, height: 56, borderRadius: 'var(--radius-lg))',
-            background: 'var(--color-accent-soft))', color: 'var(--color-ink))',
+            width: 56, height: 56, borderRadius: 'var(--radius-lg)',
+            background: 'var(--color-accent-soft)', color: 'var(--color-ink)',
             display: 'flex', alignItems: 'center', justifyContent: 'center',
             margin: '0 auto 14px',
           }}>
             <Icon name="rx" size={26} />
           </div>
-          <p style={{ fontWeight: 600, color: 'var(--color-ink))', marginBottom: 6 }}>Aucun modèle</p>
-          <p style={{ color: 'var(--color-ink-muted))', fontSize: 13, marginBottom: 18 }}>
+          <p style={{ fontWeight: 600, color: 'var(--color-ink)', marginBottom: 6 }}>Aucun modèle</p>
+          <p style={{ color: 'var(--color-ink-muted)', fontSize: 13, marginBottom: 18 }}>
             Créez vos propres modèles d'ordonnance réutilisables.
           </p>
           <button className="btn" onClick={() => setOpen(true)}>

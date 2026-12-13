@@ -30,6 +30,7 @@ const Impact = lazy(() => import('./pages/Impact'));
 const Partners = lazy(() => import('./pages/Partners'));
 const Donate = lazy(() => import('./pages/Donate'));
 const Blog = lazy(() => import('./pages/Blog'));
+const BlogArticle = lazy(() => import('./pages/BlogArticle'));
 const Legal = lazy(() => import('./pages/Legal'));
 
 function Protected({ children, roles }) {
@@ -58,6 +59,7 @@ export default function App() {
           <Route path="/partenaires" element={<Partners />} />
           <Route path="/don" element={<Donate />} />
           <Route path="/blog" element={<Blog />} />
+          <Route path="/blog/:slug" element={<BlogArticle />} />
           <Route path="/legal/:page" element={<Legal />} />
 
           {/* Auth */}
