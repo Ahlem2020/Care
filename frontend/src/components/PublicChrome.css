@@ -1,0 +1,16 @@
+.public-home .lp-nav { background: #faf9f3; border: 0; padding-block: 16px; }
+.public-home .lp-nav-inner { width: min(1200px, 90%); margin-inline: auto; padding-inline: 0; }
+.public-home .lp-logo { gap: 3px; }
+.public-home .lp-logo-text { font: 750 25px/1 system-ui,sans-serif; letter-spacing: -.065em; }
+.public-home .lp-logo-text b { color: #98601c; }
+.public-home .home-donate { display: inline-flex; align-items: center; gap: 12px; padding: 13px 21px; border-radius: 100px; font-weight: 700; background: #0d4939; color: white; }
+.public-home .lp-link[aria-current="page"], .public-home .lp-mobile-link[aria-current="page"] { background: #e5efed; color: #0d4939; font-weight: 700; }
+.public-home #main-content { scroll-margin-top: 110px; }
+@media(max-width: 1000px) {
+  .public-home .lp-links, .public-home .lp-nav-ctas { display: none; }
+  .public-home .lp-hamburger { display: flex; justify-content: center; gap: 5px; }
+  .public-home .lp-mobile-menu.open { max-height: 76dvh; overflow-y: auto; }
+}
+@media(min-width: 1001px) {
+  .public-home .lp-mobile-menu.open { display: none; }
+}

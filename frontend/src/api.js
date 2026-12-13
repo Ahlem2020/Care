@@ -74,6 +74,9 @@ async function request(path, { method = 'GET', body, isForm = false } = {}) {
 }
 
 export const api = {
+  register: data => request('/auth/register', { method: 'POST', body: data }),
+  modelStatus: () => request('/medgemma/status'),
+  draftNotes: notes => request('/medgemma/draft', { method: 'POST', body: { notes } }),
   // auth
   login: (email, password) => {
     const form = new URLSearchParams();

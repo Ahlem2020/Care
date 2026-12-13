@@ -1,0 +1,27 @@
+.doctor-directory.public-home { background: #faf9f3; }
+.doctor-directory .page-header { background: #edf2e6; border-bottom: 1px solid #d8dfd3; }
+.doctor-directory .page-header h1, .physician-page h1 { font: 650 clamp(30px,4vw,48px)/1.1 var(--font-ui); letter-spacing: -.05em; }
+.doctor-directory .doctor-card { box-shadow: none; border: 1px solid #d9e1d7; background: white; }
+.doctor-directory .doctor-card:hover { border-color: #0d4939; }
+.doctor-directory .doctor-name { font-family: var(--font-ui); }
+.doctor-directory .doctor-footer { flex-wrap: wrap; gap: 12px; }
+.doctor-directory .doctor-card-link { height: 100%; }
+.doctor-directory .results-count { color: #315746; }
+.physician-content { width: min(1100px,90%); margin: 0 auto; padding-bottom: 72px; }
+.demo-notice { color: #5e6554; margin: 20px 0; font-size: 14px; }
+.physician-heading { display: flex; align-items: center; gap: 24px; padding-bottom: 36px; border-bottom: 1px solid #d5ddd0; }
+.physician-heading p { margin-top: 12px; }
+.physician-columns { display: grid; grid-template-columns: 1.5fr 1fr; gap: 60px; padding-top: 36px; }
+.physician-page h2 { font: 650 25px/1.2 var(--font-ui); margin-bottom: 16px; }
+.physician-page p { line-height: 1.65; }
+.physician-details div { padding: 20px 0; border-bottom: 1px solid #d5ddd0; }
+.physician-details dt { font-weight: 650; margin-bottom: 6px; }
+.physician-booking { background: #e8efe2; border-radius: 16px; padding: 28px; align-self: start; }
+.physician-booking h2 { margin-top: 20px; }
+.physician-booking a { display: flex; margin-top: 20px; }
+.physician-missing { padding: 50px 0; }
+@media(max-width:760px) {
+ .physician-heading { align-items: flex-start; flex-direction: column; }
+ .physician-columns { grid-template-columns: 1fr; gap: 28px; }
+ .doctor-directory .page-header-content { align-items: flex-start; gap: 20px; }
+}

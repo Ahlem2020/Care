@@ -9,12 +9,20 @@ def run():
     db = SessionLocal()
     try:
         if db.query(models.User).first():
+            if not db.query(models.User).filter_by(email="patient@carelink.tn").first():
+                db.add(models.User(
+                    email="patient@carelink.tn", full_name="Nour Ben Salem",
+                    role="patient", hashed_password=security.hash_password("patient123")))
+                db.commit()
             return  # already seeded
 
         # ─── Users ────────────────────────────────────────────────────────
         admin = models.User(
             email="admin@carelink.tn", full_name="Mariem Khalil",
             role="admin", hashed_password=security.hash_password("admin123"))
+        patient_demo = models.User(
+            email="patient@carelink.tn", full_name="Nour Ben Salem",
+            role="patient", hashed_password=security.hash_password("patient123"))
         cardio = models.User(
             email="salma@carelink.tn", full_name="Dr. Salma Riahi",
             role="doctor", specialty="Cardiologie",
@@ -35,7 +43,7 @@ def run():
             role="doctor", specialty="Radiologie",
             phone="+216 74 321 098", address="Clinique Pasteur, Tunis",
             hashed_password=security.hash_password("doctor123"))
-        db.add_all([admin, cardio, neuro, gp, radio])
+        db.add_all([admin, patient_demo, cardio, neuro, gp, radio])
         db.commit()
 
         # ─── Specialties & exam types ──────────────────────────────────────
@@ -397,6 +405,7 @@ def run():
 
         db.commit()
         print("✅ Seed complete — 10 patients, 4 doctors, plans, subscriptions, payments.")
-        print("   Logins: admin@carelink.tn/admin123 · salma@carelink.tn/doctor123")
+        print("   Logins: admin@carelink.tn/admin123 · salma@carelink.tn/doctor123 · "
+              "patient@carelink.tn/patient123")
     finally:
         db.close()

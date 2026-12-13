@@ -12,7 +12,7 @@ class User(Base):
     email: Mapped[str] = mapped_column(String(160), unique=True, index=True)
     full_name: Mapped[str] = mapped_column(String(160))
     hashed_password: Mapped[str] = mapped_column(String(255))
-    role: Mapped[str] = mapped_column(String(20), default="doctor")  # admin | doctor
+    role: Mapped[str] = mapped_column(String(20), default="doctor")  # admin | doctor | doctor_pending | patient
     specialty: Mapped[str | None] = mapped_column(String(80), nullable=True)
     is_active: Mapped[bool] = mapped_column(Boolean, default=True)
     phone: Mapped[str | None] = mapped_column(String(30), nullable=True)

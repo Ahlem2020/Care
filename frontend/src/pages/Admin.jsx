@@ -1,4 +1,4 @@
-import { useEffect, useState, useRef } from 'react';
+import { useCallback, useEffect, useState, useRef } from 'react';
 import { api } from '../api';
 import { Icon, Avatar, StatusChip } from '../components/ui';
 import { useToast } from '../components/Toast';
@@ -6,49 +6,72 @@ import { useToast } from '../components/Toast';
 /* ─── Dashboard ─────────────────────────────────── */
 export function AdminDashboard() {
   const [stats, setStats] = useState(null);
-  useEffect(() => { api.stats().then(setStats).catch(() => {}); }, []);
+  const [loading, setLoading] = useState(true);
+  const [statsError, setStatsError] = useState(false);
+  const loadStats = useCallback(async () => {
+    setLoading(true);
+    setStatsError(false);
+    try {
+      setStats(await api.stats());
+    } catch {
+      setStatsError(true);
+    } finally {
+      setLoading(false);
+    }
+  }, []);
+  useEffect(() => { loadStats(); }, [loadStats]);
   const s = stats || {};
 
   return (
-    <>
+    <div className="admin-dashboard" aria-busy={loading}>
+      {statsError && (
+        <div className="admin-dashboard-error" role="alert">
+          <span>Les indicateurs n’ont pas pu être chargés.</span>
+          <button type="button" className="btn gh sm" onClick={loadStats}>Réessayer</button>
+        </div>
+      )}
       <div className="kpis">
         <Kpi
-          icon="users" lab="Médecins actifs" val={s.doctors ?? '—'} trd="praticiens inscrits"
-          color="var(--kpi-blue)" bg="var(--kpi-blue-bg)"
+          icon="users" lab="Médecins actifs" val={loading ? '…' : s.doctors ?? '—'} trd="praticiens inscrits"
+          color="var(--color-accent-strong)" bg="var(--color-accent-soft)"
         />
         <Kpi
-          icon="user" lab="Patients suivis" val={s.patients ?? '—'} trd="dossiers actifs"
-          color="var(--kpi-green)" bg="var(--kpi-green-bg)"
+          icon="user" lab="Patients suivis" val={loading ? '…' : s.patients ?? '—'} trd="dossiers actifs"
+          color="var(--color-ok)" bg="var(--color-ok-bg)"
         />
         <Kpi
           icon="spark" lab="Taux d'affectation"
-          val={s.assignment_rate != null ? s.assignment_rate + ' %' : '—'} trd="examens assignés par IA"
-          color="var(--kpi-violet)" bg="var(--kpi-violet-bg)"
+          val={loading ? '…' : s.assignment_rate != null ? s.assignment_rate + ' %' : '—'} trd="examens assignés par IA"
+          color="var(--color-ink-soft)" bg="var(--color-ground-alt)"
         />
         <Kpi
-          icon="card" lab="Abonnements actifs" val={s.active_subscriptions ?? '—'} trd="en cours"
-          color="var(--kpi-amber)" bg="var(--kpi-amber-bg)"
+          icon="card" lab="Abonnements actifs" val={loading ? '…' : s.active_subscriptions ?? '—'} trd="en cours"
+          color="var(--color-warn)" bg="var(--color-warn-bg)"
         />
       </div>
 
       <div className="grid2">
         <div className="card">
           <div className="ch">
-            <Icon name="calendar" size={16} style={{ color: 'var(--muted)' }} />
+            <Icon name="calendar" size={16} style={{ color: 'var(--color-ink-muted)' }} />
             <h3>Examens</h3>
           </div>
           <div className="cb">
-            <p style={{ fontSize: 13, color: 'var(--muted)', padding: '6px 0' }}>
-              {s.exams != null
+            <p style={{ fontSize: 13, color: 'var(--color-ink-muted)', padding: '6px 0' }}>
+              {loading
+                ? 'Chargement des indicateurs…'
+                : statsError
+                  ? 'Les examens sont momentanément indisponibles.'
+                  : s.exams != null
                 ? `${s.exams} examen(s) enregistré(s) dans la plateforme.`
-                : 'Chargement…'}
+                : 'Aucun examen enregistré.'}
             </p>
           </div>
         </div>
 
         <div className="card">
           <div className="ch">
-            <Icon name="shield" size={16} style={{ color: 'var(--muted)' }} />
+            <Icon name="shield" size={16} style={{ color: 'var(--color-ink-muted)' }} />
             <h3>Statut des intégrations</h3>
           </div>
           <div className="cb">
@@ -59,7 +82,7 @@ export function AdminDashboard() {
           </div>
         </div>
       </div>
-    </>
+    </div>
   );
 }
 
@@ -75,7 +98,7 @@ const Kpi = ({ icon, lab, val, trd, color, bg }) => (
 const Integ = ({ chip, name, note }) => (
   <div className="integ-row">
     <span className={`chip ${chip}`}><span className="sd" /></span>
-    <span style={{ flex: 1, fontSize: 13, fontWeight: 500, color: 'var(--ink-2)' }}>{name}</span>
+    <span style={{ flex: 1, fontSize: 13, fontWeight: 500, color: 'var(--color-ink-soft)' }}>{name}</span>
     <span className="sp2">{note}</span>
   </div>
 );
@@ -248,8 +271,8 @@ export function Insurance() {
 
   const logoColor = (regime) =>
     regime === 'public'
-      ? 'linear-gradient(135deg,#5B7FFF,#7C3AED)'
-      : 'linear-gradient(135deg,#16A34A,#0284C7)';
+      ? 'var(--color-ink)'
+      : 'var(--color-ok)';
 
   return (
     <>
@@ -262,8 +285,8 @@ export function Insurance() {
                 {c.name.slice(0, 2).toUpperCase()}
               </div>
               <div>
-                <div style={{ fontWeight: 700, fontSize: 13.5, color: 'var(--ink)' }}>{c.name}</div>
-                <div style={{ fontSize: 11, color: 'var(--muted)', marginTop: 2 }}>
+                <div style={{ fontWeight: 700, fontSize: 13.5, color: 'var(--color-ink))' }}>{c.name}</div>
+                <div style={{ fontSize: 11, color: 'var(--color-ink-muted))', marginTop: 2 }}>
                   {c.regime === 'public' ? 'Régime public' : 'Régime privé'}
                 </div>
               </div>
@@ -287,7 +310,7 @@ export function Insurance() {
               {(docs[c.id] || []).map((d) => (
                 <div className="filerow" key={d.id}>
                   <span className="ext">PDF</span>
-                  <span style={{ flex: 1, fontSize: 12.5, color: 'var(--ink-2)' }}>{d.filename}</span>
+                  <span style={{ flex: 1, fontSize: 12.5, color: 'var(--color-ink-soft))' }}>{d.filename}</span>
                   <span className="sp2">{d.specialty || d.case_type || 'tous'}</span>
                 </div>
               ))}

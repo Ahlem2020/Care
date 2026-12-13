@@ -74,7 +74,7 @@ async def ws_endpoint(ws: WebSocket, token: str = Query(...)):
     db = SessionLocal()
     try:
         user = db.get(models.User, uid)
-        if not user or not user.is_active:
+        if not user or not user.is_active or user.role not in {"doctor", "admin"}:
             await ws.close(code=1008)
             return
     finally:

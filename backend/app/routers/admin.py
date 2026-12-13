@@ -84,6 +84,9 @@ def stats(db: Session = Depends(get_db), _: models.User = Depends(security.requi
     return {
         "doctors": doctors,
         "patients": patients,
+        "patient_accounts": db.query(models.User).filter_by(role="patient").count(),
+        "pending_doctors": db.query(models.User).filter_by(role="doctor_pending").count(),
+        "assigned_exams": assigned,
         "exams": exams,
         "assignment_rate": round((assigned / exams * 100) if exams else 0),
         "active_subscriptions": subs,

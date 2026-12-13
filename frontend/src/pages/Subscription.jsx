@@ -43,23 +43,23 @@ export default function Subscription() {
       {/* Current subscription banner */}
       {mySub?.status === 'active' && mySub?.plan && (
         <div style={{
-          background: 'linear-gradient(135deg, var(--primary-l), var(--draft-bg))',
-          border: '1px solid #C7D5FF', borderRadius: 'var(--r-lg)',
+          background: 'var(--color-ground-alt)',
+          border: '1px solid var(--color-line)', borderRadius: 'var(--radius-lg)',
           padding: '20px 24px', marginBottom: 24,
           display: 'flex', alignItems: 'center', gap: 18,
         }}>
           <div style={{
-            width: 52, height: 52, borderRadius: 'var(--r)',
-            background: 'var(--primary)', color: 'white',
+            width: 52, height: 52, borderRadius: 'var(--radius))',
+            background: 'var(--color-ink))', color: 'white',
             display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0,
           }}>
             <Icon name="shield" size={24} />
           </div>
           <div style={{ flex: 1 }}>
-            <div style={{ fontWeight: 700, fontSize: 16, color: 'var(--ink)' }}>
+            <div style={{ fontWeight: 700, fontSize: 16, color: 'var(--color-ink))' }}>
               Plan {mySub.plan.name} actif
             </div>
-            <div style={{ fontSize: 13, color: 'var(--muted)', marginTop: 3 }}>
+            <div style={{ fontSize: 13, color: 'var(--color-ink-muted))', marginTop: 3 }}>
               Expire le {new Date(mySub.expires_at).toLocaleDateString('fr-FR')}
               {mySub.auto_renew && ' · Renouvellement automatique activé'}
             </div>
@@ -67,7 +67,7 @@ export default function Subscription() {
           {mySub.auto_renew && (
             <button
               className="btn gh sm"
-              style={{ color: 'var(--error)' }}
+              style={{ color: 'var(--color-error))' }}
               onClick={async () => {
                 await api.cancelSubscription();
                 toast('Renouvellement automatique désactivé.', 'warn');
@@ -82,9 +82,9 @@ export default function Subscription() {
 
       {mySub?.status === 'trial' && (
         <div style={{
-          background: 'var(--warn-bg)', border: '1px solid var(--warn-border)',
-          borderRadius: 'var(--r)', padding: '14px 18px', marginBottom: 24,
-          display: 'flex', alignItems: 'center', gap: 12, fontSize: 13, color: 'var(--warn)',
+          background: 'var(--color-warn-bg))', border: '1px solid var(--color-warn))',
+          borderRadius: 'var(--radius))', padding: '14px 18px', marginBottom: 24,
+          display: 'flex', alignItems: 'center', gap: 12, fontSize: 13, color: 'var(--color-warn))',
         }}>
           <Icon name="bell" size={16} />
           <span>
@@ -98,25 +98,25 @@ export default function Subscription() {
       {/* Billing toggle */}
       <div style={{ display: 'flex', alignItems: 'center', gap: 0, marginBottom: 20, justifyContent: 'center' }}>
         <div style={{
-          display: 'inline-flex', background: 'var(--bg-2)', border: '1px solid var(--line)',
-          borderRadius: 'var(--r)', padding: 4, gap: 4,
+          display: 'inline-flex', background: 'var(--color-ground-alt)', border: '1px solid var(--color-line))',
+          borderRadius: 'var(--radius))', padding: 4, gap: 4,
         }}>
           {['monthly', 'yearly'].map((b) => (
             <button
               key={b}
               onClick={() => setBilling(b)}
               style={{
-                padding: '7px 20px', borderRadius: 'var(--r-sm)', fontSize: 13, fontWeight: 600,
-                background: billing === b ? 'var(--card)' : 'transparent',
-                color: billing === b ? 'var(--primary)' : 'var(--muted)',
-                boxShadow: billing === b ? 'var(--shadow-xs)' : 'none',
+                padding: '7px 20px', borderRadius: 'var(--radius-sm))', fontSize: 13, fontWeight: 600,
+                background: billing === b ? 'var(--color-ground))' : 'transparent',
+                color: billing === b ? 'var(--color-ink))' : 'var(--color-ink-muted))',
+                boxShadow: billing === b ? 'var(--shadow-xs))' : 'none',
                 transition: 'all .15s',
               }}
             >
               {b === 'monthly' ? 'Mensuel' : 'Annuel'}
               {b === 'yearly' && (
                 <span style={{
-                  marginLeft: 8, fontSize: 10, background: 'var(--ok)', color: 'white',
+                  marginLeft: 8, fontSize: 10, background: 'var(--color-ok))', color: 'white',
                   padding: '2px 7px', borderRadius: 20, fontWeight: 700,
                 }}>
                   −2 mois
@@ -131,7 +131,7 @@ export default function Subscription() {
       {loading ? (
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3,1fr)', gap: 16, marginBottom: 28 }}>
           {[1,2,3].map((i) => (
-            <div key={i} style={{ background: 'var(--card)', border: '1px solid var(--line)', borderRadius: 'var(--r-lg)', padding: 24 }}>
+            <div key={i} style={{ background: 'var(--color-ground))', border: '1px solid var(--color-line))', borderRadius: 'var(--radius-lg)', padding: 24 }}>
               <div className="skel skel-block" style={{ width: '60%', height: 20, marginBottom: 12 }} />
               <div className="skel skel-block" style={{ width: '40%', height: 32, marginBottom: 16 }} />
               {[1,2,3,4].map((j) => (
@@ -151,16 +151,16 @@ export default function Subscription() {
               <div
                 key={p.id}
                 style={{
-                  background: featured ? 'linear-gradient(145deg,#EEF2FF,#F3EFFE)' : 'var(--card)',
-                  border: `2px solid ${featured ? 'var(--primary)' : current ? 'var(--ok)' : 'var(--line)'}`,
-                  borderRadius: 'var(--r-lg)', padding: 24, position: 'relative',
-                  boxShadow: featured ? 'var(--shadow-md)' : 'var(--shadow-sm)',
+                  background: featured ? 'linear-gradient(145deg,#EEF2FF,#F3EFFE)' : 'var(--color-ground))',
+                  border: `2px solid ${featured ? 'var(--color-ink))' : current ? 'var(--color-ok))' : 'var(--color-line))'}`,
+                  borderRadius: 'var(--radius-lg)', padding: 24, position: 'relative',
+                  boxShadow: featured ? 'var(--shadow-md))' : 'var(--shadow-sm))',
                 }}
               >
                 {featured && (
                   <div style={{
                     position: 'absolute', top: -12, left: '50%', transform: 'translateX(-50%)',
-                    background: 'var(--primary)', color: 'white',
+                    background: 'var(--color-ink))', color: 'white',
                     padding: '3px 16px', borderRadius: 20, fontSize: 11, fontWeight: 700,
                     whiteSpace: 'nowrap',
                   }}>
@@ -170,21 +170,21 @@ export default function Subscription() {
                 {current && (
                   <div style={{
                     position: 'absolute', top: -12, right: 16,
-                    background: 'var(--ok)', color: 'white',
+                    background: 'var(--color-ok))', color: 'white',
                     padding: '3px 12px', borderRadius: 20, fontSize: 10, fontWeight: 700,
                   }}>
                     Actif
                   </div>
                 )}
 
-                <div style={{ fontWeight: 800, fontSize: 19, color: 'var(--ink)', marginBottom: 6 }}>{p.name}</div>
+                <div style={{ fontWeight: 800, fontSize: 19, color: 'var(--color-ink))', marginBottom: 6 }}>{p.name}</div>
                 <div style={{ marginBottom: 18 }}>
-                  <span style={{ fontSize: 32, fontWeight: 900, color: featured ? 'var(--primary)' : 'var(--ink)' }}>
+                  <span style={{ fontSize: 32, fontWeight: 900, color: featured ? 'var(--color-ink))' : 'var(--color-ink))' }}>
                     {Math.round(price)}
                   </span>
-                  <span style={{ fontSize: 14, color: 'var(--muted)' }}> TND/mois</span>
+                  <span style={{ fontSize: 14, color: 'var(--color-ink-muted))' }}> TND/mois</span>
                   {billing === 'yearly' && (
-                    <div style={{ fontSize: 12, color: 'var(--ok)', marginTop: 3 }}>
+                    <div style={{ fontSize: 12, color: 'var(--color-ok))', marginTop: 3 }}>
                       Soit {p.price_yearly} TND/an (−{savings(p)} %)
                     </div>
                   )}
@@ -192,8 +192,8 @@ export default function Subscription() {
 
                 <div style={{ marginBottom: 20 }}>
                   {p.features.map((f, i) => (
-                    <div key={i} style={{ display: 'flex', alignItems: 'flex-start', gap: 8, marginBottom: 8, fontSize: 12.5, color: 'var(--ink-2)' }}>
-                      <Icon name="check" size={13} style={{ color: 'var(--ok)', flexShrink: 0, marginTop: 1 }} />
+                    <div key={i} style={{ display: 'flex', alignItems: 'flex-start', gap: 8, marginBottom: 8, fontSize: 12.5, color: 'var(--color-ink-soft))' }}>
+                      <Icon name="check" size={13} style={{ color: 'var(--color-ok))', flexShrink: 0, marginTop: 1 }} />
                       {f}
                     </div>
                   ))}
@@ -216,7 +216,7 @@ export default function Subscription() {
       {/* Payment history */}
       {payments.length > 0 && (
         <>
-          <h3 style={{ fontSize: 15, fontWeight: 700, color: 'var(--ink)', marginBottom: 12 }}>
+          <h3 style={{ fontSize: 15, fontWeight: 700, color: 'var(--color-ink))', marginBottom: 12 }}>
             Historique des paiements
           </h3>
           <div className="card">
@@ -228,7 +228,7 @@ export default function Subscription() {
                 <tbody>
                   {payments.map((p) => (
                     <tr key={p.id}>
-                      <td style={{ fontSize: 12.5, color: 'var(--muted)' }}>
+                      <td style={{ fontSize: 12.5, color: 'var(--color-ink-muted))' }}>
                         {new Date(p.created_at).toLocaleDateString('fr-FR')}
                       </td>
                       <td style={{ fontSize: 13 }}>{p.description}</td>
@@ -237,8 +237,8 @@ export default function Subscription() {
                           {METHOD_META[p.method]?.emoji} {METHOD_META[p.method]?.label || p.method}
                         </span>
                       </td>
-                      <td style={{ fontWeight: 700, color: 'var(--ok)' }}>{p.amount} TND</td>
-                      <td style={{ fontSize: 11.5, color: 'var(--muted-2)', fontFamily: 'monospace' }}>{p.ref}</td>
+                      <td style={{ fontWeight: 700, color: 'var(--color-ok))' }}>{p.amount} TND</td>
+                      <td style={{ fontSize: 11.5, color: 'var(--color-ink-muted))', fontFamily: 'monospace' }}>{p.ref}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -283,25 +283,25 @@ function KonnectPayModal({ plan, billing, onClose, onPaid }) {
         {/* Header */}
         <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 20 }}>
           <div style={{
-            width: 44, height: 44, borderRadius: 'var(--r)',
-            background: 'linear-gradient(135deg,#5B7FFF,#7C3AED)',
+            width: 44, height: 44, borderRadius: 'var(--radius))',
+            background: 'var(--color-ink)',
             display: 'flex', alignItems: 'center', justifyContent: 'center',
           }}>
             <span style={{ fontSize: 20 }}>💳</span>
           </div>
           <div>
-            <div style={{ fontWeight: 700, fontSize: 16, color: 'var(--ink)' }}>Paiement sécurisé</div>
-            <div style={{ fontSize: 12, color: 'var(--muted)' }}>via Konnect · Tunisie</div>
+            <div style={{ fontWeight: 700, fontSize: 16, color: 'var(--color-ink))' }}>Paiement sécurisé</div>
+            <div style={{ fontSize: 12, color: 'var(--color-ink-muted))' }}>via Konnect · Tunisie</div>
           </div>
           <div style={{ marginLeft: 'auto', textAlign: 'right' }}>
-            <div style={{ fontSize: 22, fontWeight: 900, color: 'var(--primary)' }}>{amount} TND</div>
-            <div style={{ fontSize: 11, color: 'var(--muted)' }}>Plan {plan.name} · {billing === 'yearly' ? 'Annuel' : 'Mensuel'}</div>
+            <div style={{ fontSize: 22, fontWeight: 900, color: 'var(--color-ink))' }}>{amount} TND</div>
+            <div style={{ fontSize: 11, color: 'var(--color-ink-muted))' }}>Plan {plan.name} · {billing === 'yearly' ? 'Annuel' : 'Mensuel'}</div>
           </div>
         </div>
 
         {step === 'method' && (
           <>
-            <div style={{ fontSize: 13, fontWeight: 600, color: 'var(--muted)', marginBottom: 10 }}>
+            <div style={{ fontSize: 13, fontWeight: 600, color: 'var(--color-ink-muted))', marginBottom: 10 }}>
               Choisir un mode de paiement
             </div>
             {Object.entries(METHOD_META).map(([k, m]) => (
@@ -310,21 +310,21 @@ function KonnectPayModal({ plan, billing, onClose, onPaid }) {
                 onClick={() => setMethod(k)}
                 style={{
                   display: 'flex', alignItems: 'center', gap: 14,
-                  padding: '13px 15px', borderRadius: 'var(--r)',
-                  border: `2px solid ${method === k ? 'var(--primary)' : 'var(--line)'}`,
-                  background: method === k ? 'var(--primary-xs)' : 'var(--card)',
+                  padding: '13px 15px', borderRadius: 'var(--radius))',
+                  border: `2px solid ${method === k ? 'var(--color-ink))' : 'var(--color-line))'}`,
+                  background: method === k ? 'var(--color-ground-alt)' : 'var(--color-ground))',
                   cursor: 'pointer', marginBottom: 10, transition: 'all .15s',
                 }}
               >
                 <span style={{ fontSize: 24 }}>{m.emoji}</span>
                 <div>
-                  <div style={{ fontWeight: 600, fontSize: 13.5, color: 'var(--ink)' }}>{m.label}</div>
-                  <div style={{ fontSize: 11.5, color: 'var(--muted)' }}>{m.sub}</div>
+                  <div style={{ fontWeight: 600, fontSize: 13.5, color: 'var(--color-ink))' }}>{m.label}</div>
+                  <div style={{ fontSize: 11.5, color: 'var(--color-ink-muted))' }}>{m.sub}</div>
                 </div>
                 <div style={{
                   marginLeft: 'auto', width: 18, height: 18, borderRadius: '50%',
-                  border: `2px solid ${method === k ? 'var(--primary)' : 'var(--line)'}`,
-                  background: method === k ? 'var(--primary)' : 'transparent',
+                  border: `2px solid ${method === k ? 'var(--color-ink))' : 'var(--color-line))'}`,
+                  background: method === k ? 'var(--color-ink))' : 'transparent',
                   display: 'flex', alignItems: 'center', justifyContent: 'center',
                 }}>
                   {method === k && <div style={{ width: 7, height: 7, borderRadius: '50%', background: 'white' }} />}
@@ -332,8 +332,8 @@ function KonnectPayModal({ plan, billing, onClose, onPaid }) {
               </div>
             ))}
 
-            <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginTop: 16, padding: '10px 12px', background: 'var(--bg)', borderRadius: 'var(--r-sm)', fontSize: 11.5, color: 'var(--muted)' }}>
-              <Icon name="shield" size={14} style={{ color: 'var(--ok)' }} />
+            <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginTop: 16, padding: '10px 12px', background: 'var(--color-ground))', borderRadius: 'var(--radius-sm))', fontSize: 11.5, color: 'var(--color-ink-muted))' }}>
+              <Icon name="shield" size={14} style={{ color: 'var(--color-ok))' }} />
               Paiement 3D-Sécure · Données chiffrées SSL · Conforme Banque Centrale de Tunisie
             </div>
 
@@ -348,7 +348,7 @@ function KonnectPayModal({ plan, billing, onClose, onPaid }) {
 
         {step === 'card' && method === 'konnect' && (
           <>
-            <div style={{ fontSize: 13, fontWeight: 600, color: 'var(--muted)', marginBottom: 14 }}>
+            <div style={{ fontSize: 13, fontWeight: 600, color: 'var(--color-ink-muted))', marginBottom: 14 }}>
               💳 Informations de carte
             </div>
             <div className="field">
@@ -381,7 +381,7 @@ function KonnectPayModal({ plan, billing, onClose, onPaid }) {
               {['VISA', 'MC', 'CIB'].map((b) => (
                 <div key={b} style={{
                   padding: '4px 10px', borderRadius: 4,
-                  border: '1px solid var(--line)', fontSize: 10.5, fontWeight: 800,
+                  border: '1px solid var(--color-line))', fontSize: 10.5, fontWeight: 800,
                   color: b === 'VISA' ? '#1a1f71' : b === 'MC' ? '#EB001B' : '#0066CC',
                   background: 'white',
                 }}>{b}</div>
@@ -399,7 +399,7 @@ function KonnectPayModal({ plan, billing, onClose, onPaid }) {
 
         {step === 'card' && method !== 'konnect' && (
           <>
-            <div style={{ fontSize: 13, fontWeight: 600, color: 'var(--muted)', marginBottom: 14 }}>
+            <div style={{ fontSize: 13, fontWeight: 600, color: 'var(--color-ink-muted))', marginBottom: 14 }}>
               {METHOD_META[method].emoji} {METHOD_META[method].label}
             </div>
             <div className="field">
@@ -408,7 +408,7 @@ function KonnectPayModal({ plan, billing, onClose, onPaid }) {
                 placeholder="XX XXX XXX" maxLength={8}
                 style={{ letterSpacing: 2, fontFamily: 'monospace', fontSize: 18 }} />
             </div>
-            <div style={{ fontSize: 12, color: 'var(--muted)', marginBottom: 14 }}>
+            <div style={{ fontSize: 12, color: 'var(--color-ink-muted))', marginBottom: 14 }}>
               Un code de confirmation vous sera envoyé par SMS.
             </div>
             <div className="modal-actions">
@@ -424,16 +424,16 @@ function KonnectPayModal({ plan, billing, onClose, onPaid }) {
           <div style={{ textAlign: 'center', padding: '32px 0' }}>
             <div style={{
               width: 60, height: 60, borderRadius: '50%',
-              border: '4px solid var(--primary-l)',
-              borderTopColor: 'var(--primary)',
+              border: '4px solid var(--color-accent-soft)',
+              borderTopColor: 'var(--color-ink))',
               margin: '0 auto 18px',
               animation: 'spin 0.8s linear infinite',
             }} />
             <style>{`@keyframes spin { to { transform: rotate(360deg); } }`}</style>
-            <div style={{ fontWeight: 700, fontSize: 15, color: 'var(--ink)', marginBottom: 6 }}>
+            <div style={{ fontWeight: 700, fontSize: 15, color: 'var(--color-ink))', marginBottom: 6 }}>
               Traitement en cours…
             </div>
-            <div style={{ fontSize: 13, color: 'var(--muted)' }}>
+            <div style={{ fontSize: 13, color: 'var(--color-ink-muted))' }}>
               Sécurisation via Konnect · Banque Centrale de Tunisie
             </div>
           </div>
@@ -443,15 +443,15 @@ function KonnectPayModal({ plan, billing, onClose, onPaid }) {
           <div style={{ textAlign: 'center', padding: '32px 0' }}>
             <div style={{
               width: 64, height: 64, borderRadius: '50%',
-              background: 'var(--ok-bg)', color: 'var(--ok)',
+              background: 'var(--color-ok-bg))', color: 'var(--color-ok))',
               display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 18px',
             }}>
               <Icon name="check" size={28} />
             </div>
-            <div style={{ fontWeight: 800, fontSize: 17, color: 'var(--ok)', marginBottom: 6 }}>
+            <div style={{ fontWeight: 800, fontSize: 17, color: 'var(--color-ok))', marginBottom: 6 }}>
               Paiement confirmé !
             </div>
-            <div style={{ fontSize: 13, color: 'var(--muted)' }}>
+            <div style={{ fontSize: 13, color: 'var(--color-ink-muted))' }}>
               Votre abonnement {plan.name} est maintenant actif.
             </div>
           </div>

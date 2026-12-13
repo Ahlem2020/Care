@@ -175,7 +175,7 @@ def audit(db: Session, *, user_id: int | None, action: str,
 
 
 # ---------------- Deps ----------------
-def get_current_user(token: str = Depends(oauth2_scheme),
+def get_account(token: str = Depends(oauth2_scheme),
                      db: Session = Depends(get_db)) -> models.User:
     cred_exc = HTTPException(
         status_code=status.HTTP_401_UNAUTHORIZED,
@@ -193,6 +193,19 @@ def get_current_user(token: str = Depends(oauth2_scheme),
     if not user or not user.is_active:
         raise cred_exc
     user_id_ctx.set(user.id)
+    return user
+
+
+def get_current_user(user: models.User = Depends(get_account)) -> models.User:
+    """The legacy clinical and management routers are staff-only."""
+    if user.role not in {"doctor", "admin"}:
+        raise HTTPException(403, "Accès réservé aux professionnels autorisés.")
+    return user
+
+
+def require_doctor(user: models.User = Depends(get_current_user)) -> models.User:
+    if user.role != "doctor":
+        raise HTTPException(403, "Accès réservé aux médecins.")
     return user
 
 

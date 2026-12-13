@@ -15,7 +15,18 @@ from .database import ping_db
 from .logging_config import configure_logging, request_id_ctx
 from .middleware import RequestContextMiddleware, SecurityHeadersMiddleware
 from .rate_limit import limiter
-from .routers import admin, auth, doctors, exams, files, medical_docs, messages, patients, subscriptions
+from .routers import (
+    admin,
+    auth,
+    doctors,
+    exams,
+    files,
+    medgemma,
+    medical_docs,
+    messages,
+    patients,
+    subscriptions,
+)
 
 configure_logging(settings.log_level)
 log = logging.getLogger("carelink")
@@ -86,6 +97,7 @@ async def _unhandled(request: Request, exc: Exception):
 
 
 app.include_router(auth.router)
+app.include_router(medgemma.router)
 app.include_router(patients.router)
 app.include_router(exams.router)
 app.include_router(doctors.router)

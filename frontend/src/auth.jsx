@@ -1,6 +1,20 @@
 import { createContext, useContext, useEffect, useState } from 'react';
 import { api, getAccess, setTokens, clearTokens } from './api';
 
+export const dashboardPath = {
+  admin: '/admin',
+  doctor: '/medecin',
+  patient: '/espace-patient',
+  doctor_pending: '/candidature',
+};
+
+export const roleLabels = {
+  admin: 'Administrateur',
+  doctor: 'Médecin',
+  patient: 'Patient',
+  doctor_pending: 'Médecin en attente',
+};
+
 const AuthCtx = createContext(null);
 
 export function AuthProvider({ children }) {

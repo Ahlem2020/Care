@@ -21,7 +21,19 @@ const DOCTOR_NAV = [
   { to: '/subscription', icon: 'card',     label: 'Mon abonnement' },
 ];
 
+const PATIENT_NAV = [
+  { to: '/espace-patient', icon: 'grid', label: 'Tableau de bord', exact: true },
+  { to: '/medecins', icon: 'users', label: 'Trouver un médecin' },
+  { to: '/verifier-medicament', icon: 'qr-code', label: 'Vérifier un médicament' },
+];
+
+const PENDING_NAV = [
+  { to: '/candidature', icon: 'grid', label: 'Ma candidature', exact: true },
+];
+
 const TITLES = {
+  '/espace-patient':     ['Tableau de bord',    'Votre espace santé'],
+  '/candidature':        ['Candidature médecin', 'Validation de votre dossier'],
   '/admin':              ['Tableau de bord',    "Vue d'ensemble de la plateforme"],
   '/admin/subscribers':  ['Abonnés',            'Gestion des abonnements cabinets'],
   '/admin/users':        ['Utilisateurs',        'Médecins & comptes'],
@@ -38,9 +50,9 @@ const TITLES = {
 const STATUS_LABEL = { to_do: 'À faire', in_progress: 'En cours', done: 'Terminé' };
 
 const PLAN_COLORS = {
-  starter:    { bg: 'var(--primary-l)',  color: 'var(--primary)' },
-  pro:        { bg: 'var(--draft-bg)',   color: 'var(--draft)' },
-  enterprise: { bg: 'var(--ok-bg)',      color: 'var(--ok)' },
+  starter:    { bg: 'var(--color-accent-soft)',  color: 'var(--color-ink)' },
+  pro:        { bg: 'var(--color-ground-alt)',   color: 'var(--color-ink-soft)' },
+  enterprise: { bg: 'var(--color-ok-bg)',      color: 'var(--color-ok)' },
 };
 
 export default function Layout({ children }) {
@@ -52,7 +64,20 @@ export default function Layout({ children }) {
   const [mySub, setMySub]         = useState(null);
   const panelRef = useRef();
 
-  const navItems = user?.role === 'admin' ? ADMIN_NAV : DOCTOR_NAV;
+  const navItems = user?.role === 'admin'
+    ? ADMIN_NAV
+    : user?.role === 'patient'
+      ? PATIENT_NAV
+      : user?.role === 'doctor_pending'
+        ? PENDING_NAV
+        : DOCTOR_NAV;
+  const workspaceLabel = user?.role === 'admin'
+    ? 'Administration'
+    : user?.role === 'patient'
+      ? 'Espace patient'
+      : user?.role === 'doctor_pending'
+        ? 'Candidature médecin'
+        : 'Espace médecin';
   const [title, sub] = TITLES[loc.pathname] || TITLES['/' + loc.pathname.split('/')[1]] || ['CareLink', ''];
 
   useEffect(() => {
@@ -80,10 +105,10 @@ export default function Layout({ children }) {
       <aside className="side">
         {/* Brand */}
         <div className="brand" onClick={() => nav('/')} style={{ cursor: 'pointer' }}>
-          <div className="brand-icon">+</div>
+          <svg className="brand-icon" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><circle cx="16" cy="16" r="14" stroke="currentColor" strokeWidth="2"/><path d="M16 8v8M12 12h8M8 16h16" stroke="currentColor" strokeWidth="2" strokeLinecap="round"/></svg>
           <div>
-            <div className="brand-name">CareLink</div>
-            <div className="brand-sub">Plateforme médicale</div>
+            <div className="brand-name">Med'in Africa</div>
+            <div className="brand-sub">{workspaceLabel}</div>
           </div>
         </div>
 
@@ -95,7 +120,7 @@ export default function Layout({ children }) {
               margin: '0 10px 8px',
               background: planColors.bg,
               border: `1px solid ${planColors.color}30`,
-              borderRadius: 'var(--r-sm)',
+              borderRadius: 'var(--radius-sm)',
               padding: '8px 12px',
               cursor: 'pointer',
               display: 'flex', alignItems: 'center', gap: 8,
@@ -106,14 +131,14 @@ export default function Layout({ children }) {
                 {mySub.status === 'trial' ? 'Essai gratuit' : `Plan ${mySub.plan?.name || '—'}`}
               </div>
               {mySub.expires_at && (
-                <div style={{ fontSize: 10, color: 'var(--muted-2)', marginTop: 1 }}>
+                <div style={{ fontSize: 10, color: 'var(--color-ink-muted)', marginTop: 1 }}>
                   {mySub.status === 'trial' ? 'Expire' : 'Renouvelle'} le{' '}
                   {new Date(mySub.expires_at).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short' })}
                 </div>
               )}
             </div>
             {mySub.status === 'trial' && (
-              <span style={{ fontSize: 10, fontWeight: 700, color: 'var(--warn)', background: 'var(--warn-bg)', padding: '2px 6px', borderRadius: 8 }}>
+              <span style={{ fontSize: 10, fontWeight: 700, color: 'var(--color-warn)', background: 'var(--color-warn-bg)', padding: '2px 6px', borderRadius: 8 }}>
                 Upgrade
               </span>
             )}
@@ -122,7 +147,7 @@ export default function Layout({ children }) {
 
         {/* Nav section label */}
         <div className="navlbl">
-          {user?.role === 'admin' ? 'Administration' : 'Espace médecin'}
+          {workspaceLabel}
         </div>
 
         {/* Navigation */}
@@ -150,7 +175,13 @@ export default function Layout({ children }) {
             <div className="u-info">
               <div className="u-name">{user?.full_name}</div>
               <div className="u-role">
-                {user?.specialty || (user?.role === 'admin' ? 'Administrateur' : 'Médecin')}
+                {user?.specialty || (user?.role === 'admin'
+                  ? 'Administrateur'
+                  : user?.role === 'patient'
+                    ? 'Patient'
+                    : user?.role === 'doctor_pending'
+                      ? 'Candidature en attente'
+                      : 'Médecin')}
               </div>
             </div>
             <button className="out-btn" onClick={logout} title="Se déconnecter">
@@ -203,7 +234,7 @@ export default function Layout({ children }) {
                   ))
                 )}
                 {assigned.length > 0 && (
-                  <div style={{ padding: '10px 16px', borderTop: '1px solid var(--line-2)' }}>
+                  <div style={{ padding: '10px 16px', borderTop: '1px solid var(--color-line)' }}>
                     <button
                       className="btn gh sm"
                       style={{ width: '100%', fontSize: 12 }}

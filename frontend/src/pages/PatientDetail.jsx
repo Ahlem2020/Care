@@ -7,9 +7,9 @@ import { useToast } from '../components/Toast';
 const age = (d) => (d ? Math.floor((Date.now() - new Date(d)) / 3.15576e10) : null);
 
 const METRICS = {
-  glycemia:      { label: 'Glycémie',   unit: 'g/L',  color: '#5B7FFF' },
-  weight:        { label: 'Poids',      unit: 'kg',   color: '#16A34A' },
-  blood_pressure:{ label: 'Tension',    unit: 'mmHg', color: '#D97706' },
+  glycemia:      { label: 'Glycémie',   unit: 'g/L',  color: '#B89030' },
+  weight:        { label: 'Poids',      unit: 'kg',   color: '#2E7D32' },
+  blood_pressure:{ label: 'Tension',    unit: 'mmHg', color: '#C47600' },
 };
 
 function Spark({ points, color }) {
@@ -36,7 +36,7 @@ export default function PatientDetail() {
   if (!p) return (
     <div style={{ padding: '0 0 24px' }}>
       <div className="skel skel-block" style={{ width: 120, height: 14, marginBottom: 20 }} />
-      <div style={{ background: 'var(--card)', border: '1px solid var(--line)', borderRadius: 'var(--r-lg)', padding: 20, display: 'flex', gap: 18, alignItems: 'center', marginBottom: 18 }}>
+      <div style={{ background: 'var(--color-ground))', border: '1px solid var(--color-line))', borderRadius: 'var(--radius-lg))', padding: 20, display: 'flex', gap: 18, alignItems: 'center', marginBottom: 18 }}>
         <div className="skel skel-circle" style={{ width: 56, height: 56 }} />
         <div style={{ flex: 1 }}>
           <div className="skel skel-block" style={{ width: 180, height: 18, marginBottom: 8 }} />
@@ -217,19 +217,19 @@ function Exams({ id, toast }) {
 
       {rows.length === 0 && (
         <div style={{
-          background: 'var(--card)', border: '1px solid var(--line)',
-          borderRadius: 'var(--r-lg)', padding: '40px 24px',
-          textAlign: 'center', boxShadow: 'var(--shadow-sm)',
+          background: 'var(--color-ground))', border: '1px solid var(--color-line))',
+          borderRadius: 'var(--radius-lg))', padding: '40px 24px',
+          textAlign: 'center', boxShadow: 'var(--shadow-sm))',
         }}>
           <div style={{
-            width: 48, height: 48, borderRadius: 'var(--r)',
-            background: 'var(--primary-l)', color: 'var(--primary)',
+            width: 48, height: 48, borderRadius: 'var(--radius))',
+            background: 'var(--color-accent-soft))', color: 'var(--color-ink))',
             display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 12px',
           }}>
             <Icon name="stethoscope" size={22} />
           </div>
-          <p style={{ fontWeight: 600, color: 'var(--ink)', marginBottom: 6 }}>Aucun examen prescrit</p>
-          <p style={{ color: 'var(--muted)', fontSize: 13, marginBottom: 16 }}>
+          <p style={{ fontWeight: 600, color: 'var(--color-ink))', marginBottom: 6 }}>Aucun examen prescrit</p>
+          <p style={{ color: 'var(--color-ink-muted))', fontSize: 13, marginBottom: 16 }}>
             Prescrivez un examen pour activer l'affectation IA.
           </p>
           <button className="btn sm" onClick={() => setOpen(true)}>
@@ -364,8 +364,8 @@ function Documents({ id, toast }) {
         <Icon name="spark" size={18} />
         <div>
           <b>OCR automatique</b> — à l'upload, le système détecte le{' '}
-          <em style={{ color: 'var(--primary)', fontStyle: 'normal', fontWeight: 600 }}>nom du médecin</em> et la{' '}
-          <em style={{ color: 'var(--primary)', fontStyle: 'normal', fontWeight: 600 }}>date d'examen</em>, puis classe le document.
+          <em style={{ color: 'var(--color-ink))', fontStyle: 'normal', fontWeight: 600 }}>nom du médecin</em> et la{' '}
+          <em style={{ color: 'var(--color-ink))', fontStyle: 'normal', fontWeight: 600 }}>date d'examen</em>, puis classe le document.
         </div>
       </div>
 
@@ -381,7 +381,7 @@ function Documents({ id, toast }) {
         <div className="docrow" key={d.id}>
           <div className="fic">{(d.filename.split('.').pop() || 'DOC').toUpperCase().slice(0, 3)}</div>
           <div style={{ flex: 1 }}>
-            <b style={{ fontSize: 13.5, color: 'var(--ink)' }}>{d.filename}</b>
+            <b style={{ fontSize: 13.5, color: 'var(--color-ink))' }}>{d.filename}</b>
             <div className="ocrline">
               Médecin : <em>{d.ocr_doctor_name || '—'}</em> · Date : <em>{d.ocr_exam_date || '—'}</em>
             </div>
@@ -534,13 +534,13 @@ function Prescriptions({ id, toast }) {
           <div className="rxh">
             <div>
               <b>Ordonnance</b>
-              <div style={{ fontSize: 11.5, color: 'var(--muted)', marginTop: 2 }}>
+              <div style={{ fontSize: 11.5, color: 'var(--color-ink-muted))', marginTop: 2 }}>
                 Modèle : {rx.template_name || '—'}
               </div>
             </div>
-            <div style={{ textAlign: 'right', fontSize: 12, color: 'var(--muted)' }}>
+            <div style={{ textAlign: 'right', fontSize: 12, color: 'var(--color-ink-muted))' }}>
               {new Date(rx.created_at).toLocaleDateString('fr-FR')}
-              {rx.is_draft && <span style={{ color: 'var(--draft)' }}> · brouillon</span>}
+              {rx.is_draft && <span style={{ color: 'var(--color-ink-soft))' }}> · brouillon</span>}
             </div>
           </div>
           {rx.lines.map((l, i) => <div className="med" key={i}>{l}</div>)}

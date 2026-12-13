@@ -1,138 +1,104 @@
 import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
-import { useAuth } from '../auth';
+import { Link, useNavigate } from 'react-router-dom';
+import { dashboardPath, useAuth } from '../auth';
+import { api } from '../api';
 import { Icon } from '../components/ui';
+import doctor from '../assets/teleconsultation.webp';
+import family from '../assets/famille.webp';
+import './Account.css';
 
-const FEATURES = [
-  'Dossiers patients centralisés',
-  'Affectation intelligente IA',
-  'Messagerie temps réel',
-  'Gestion des assurances',
-  'OCR documentaire',
-  'Ordonnances numériques',
+const demos = [
+  { role: 'Médecin', email: 'salma@carelink.tn', password: 'doctor123' },
+  { role: 'Administration', email: 'admin@carelink.tn', password: 'admin123' },
+  { role: 'Patient', email: 'patient@carelink.tn', password: 'patient123' },
 ];
 
-export default function Login() {
+export function PasswordField({ creating = false }) {
+  const [show, setShow] = useState(false);
+  return (
+    <div className="access-field">
+      <label htmlFor="access-password">Mot de passe</label>
+      <div className="access-password">
+        <input id="access-password" name="password" type={show ? 'text' : 'password'}
+          autoComplete={creating ? 'new-password' : 'current-password'} required
+          minLength={creating ? 10 : undefined} aria-describedby={creating ? 'password-help' : undefined} />
+        <button type="button" aria-label={show ? 'Masquer le mot de passe' : 'Afficher le mot de passe'}
+          onClick={() => setShow(!show)}><Icon name={show ? 'eye-off' : 'eye'} size={20} /></button>
+      </div>
+      {creating && <small id="password-help">10 caractères minimum, avec majuscule, minuscule, chiffre et caractère spécial.</small>}
+    </div>
+  );
+}
+
+export default function Login({ register = false }) {
   const { login } = useAuth();
   const nav = useNavigate();
-  const [email, setEmail]       = useState('salma@carelink.tn');
-  const [password, setPassword] = useState('doctor123');
-  const [err, setErr]           = useState('');
-  const [busy, setBusy]         = useState(false);
-  const [showPwd, setShowPwd]   = useState(false);
+  const [error, setError] = useState('');
+  const [busy, setBusy] = useState(false);
 
-  const submit = async (e) => {
-    e.preventDefault();
-    setErr(''); setBusy(true);
+  async function submit(event) {
+    event.preventDefault();
+    if (busy) return;
+    const form = new FormData(event.currentTarget);
+    const email = form.get('email').trim();
+    const password = form.get('password');
+    setError('');
+    setBusy(true);
     try {
-      const u = await login(email, password);
-      nav(u.role === 'admin' ? '/admin' : '/patients');
-    } catch (e) {
-      setErr(e.message || 'Connexion impossible');
+      if (register) {
+        await api.register({ full_name: form.get('name').trim(), email, password });
+      }
+      const user = await login(email, password);
+      nav(dashboardPath[user.role] || '/', { replace: true });
+    } catch (err) {
+      setError(err instanceof TypeError ? 'Connexion au service impossible. Réessayez.' : err.message);
     } finally {
       setBusy(false);
     }
-  };
+  }
 
   return (
-    <div className="login">
-      {/* Left promo panel */}
-      <div className="promo">
-        <div className="grid" />
-        <div className="inner">
-          <div className="login-brand">
-            <div className="brand-icon">+</div>
-            <div>
-              <div className="brand-name">CareLink Santé</div>
-              <div className="brand-sub">Marché Tunisie · v1.0</div>
-            </div>
-          </div>
-
-          <div className="rule" />
-          <h1>
-            Coordination des soins,<br />
-            <span>en un seul espace.</span>
-          </h1>
-          <p>
-            Dossiers patients, affectation intelligente des cas,
-            messagerie temps réel entre médecins et gestion des
-            assurances — pensé pour la Tunisie.
+    <main className="access-page">
+      <section className="access-panel">
+        <Link className="access-logo" to="/"><Icon name="shield-check" size={27} />Med’in Africa</Link>
+        <div className="access-content">
+          <h1>{register ? 'Mon compte patient' : 'Bienvenue'}</h1>
+          <p>{register ? 'Créez votre espace personnel gratuit.' : 'Connectez-vous à votre espace Med’in Africa.'}</p>
+          <form onSubmit={submit} key={register ? 'signup' : 'login'} id="login-form">
+            {register && <label className="access-field">Nom complet
+              <input name="name" autoComplete="name" minLength={2} maxLength={160} required />
+            </label>}
+            <label className="access-field">Adresse e-mail
+              <input type="email" id="login-email" name="email" autoComplete="email" maxLength={160} required placeholder="vous@exemple.com" />
+            </label>
+            <PasswordField creating={register} />
+            {register && <p className="access-privacy">Consultez notre <Link to="/legal/confidentialite">politique de confidentialité</Link> avant de créer votre compte.</p>}
+            {error && <p className="access-error" role="alert">{error}</p>}
+            <button className="access-submit" disabled={busy}>
+              {busy ? 'Veuillez patienter…' : register ? 'Créer mon compte' : 'Se connecter'} <Icon name="arrow-right" size={19} />
+            </button>
+            {!register && import.meta.env.DEV && <details className="access-demos">
+              <summary>Comptes de démonstration</summary>
+              {demos.map(demo => <button key={demo.email} type="button" disabled={busy} onClick={e => {
+                const { email, password } = e.currentTarget.form.elements;
+                email.value = demo.email;
+                password.value = demo.password;
+                setError('');
+              }}>{demo.role}</button>)}
+            </details>}
+          </form>
+          <p className="access-switch">
+            {register ? 'Déjà inscrit ? ' : 'Nouveau patient ? '}
+            <Link to={register ? '/login' : '/register'}>{register ? 'Se connecter' : 'Créer un compte'}</Link>
           </p>
-
-          <div className="feat-pills">
-            {FEATURES.map((f) => (
-              <span className="feat-pill" key={f}>
-                <span className="fp-dot" />
-                {f}
-              </span>
-            ))}
-          </div>
+          <Link className="access-doctor" to="/je-suis-medecin">Médecin bénévole · Préinscription <Icon name="arrow-right" size={16} /></Link>
         </div>
-      </div>
-
-      {/* Right form panel */}
-      <div className="form-side">
-        <div className="box">
-          <div className="login-header">
-            <h2>Bienvenue</h2>
-            <div className="sub">Connectez-vous à votre espace médical.</div>
-          </div>
-
-          <div className="login-card">
-            {err && <div className="err">{err}</div>}
-
-            <form onSubmit={submit}>
-              <div className="field">
-                <label>Adresse e-mail</label>
-                <input
-                  type="email"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  placeholder="vous@clinique.tn"
-                  required
-                  autoComplete="email"
-                />
-              </div>
-
-              <div className="field" style={{ position: 'relative' }}>
-                <label>Mot de passe</label>
-                <input
-                  type={showPwd ? 'text' : 'password'}
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  required
-                  autoComplete="current-password"
-                  style={{ paddingRight: 42 }}
-                />
-                <button
-                  type="button"
-                  onClick={() => setShowPwd(!showPwd)}
-                  style={{
-                    position: 'absolute', right: 12, top: 30,
-                    color: 'var(--muted-2)', padding: 2,
-                  }}
-                >
-                  <Icon name="eye" size={16} />
-                </button>
-              </div>
-
-              <button
-                className="btn"
-                style={{ width: '100%', justifyContent: 'center', marginTop: 4, padding: '11px 16px' }}
-                disabled={busy}
-              >
-                {busy ? 'Connexion…' : 'Se connecter'}
-              </button>
-            </form>
-          </div>
-
-          <div className="demo">
-            <b style={{ color: 'var(--ink-2)' }}>Comptes de démonstration</b><br />
-            Médecin&nbsp;&nbsp;: salma@carelink.tn / doctor123<br />
-            Admin&nbsp;&nbsp;&nbsp;&nbsp;: admin@carelink.tn / admin123
-          </div>
-        </div>
-      </div>
-    </div>
+        <Link className="access-back" to="/"><Icon name="arrow-left" size={16} /> Retour à l’accueil</Link>
+      </section>
+      <aside className="access-print">
+        <h2>{register ? 'Votre santé, à portée de main.' : 'Un médecin, où que vous soyez.'}</h2>
+        <img src={register ? family : doctor} alt="" />
+      </aside>
+    </main>
   );
 }
