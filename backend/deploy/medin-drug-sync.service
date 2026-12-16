@@ -1,0 +1,20 @@
+[Unit]
+Description=Med'in Africa — refresh the national medicines registry
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=medin
+WorkingDirectory=/opt/medin-africa/backend
+EnvironmentFile=/etc/medin-africa/backend.env
+ExecStart=/opt/medin-africa/backend/.venv/bin/python -m app.drugs refresh --country dz
+Nice=10
+IOSchedulingClass=idle
+
+# Hardening: the sync only needs to read/write the app and the database.
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/opt/medin-africa/backend /var/lib/medin-africa

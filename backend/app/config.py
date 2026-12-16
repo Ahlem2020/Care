@@ -49,6 +49,34 @@ class Settings(BaseSettings):
     # ---- demo data ----
     seed_demo: bool = False
 
+    # ---- drug registry / verification (MDC-01 … MDC-10) ----
+    # Public national nomenclature bundled with the app. Empty = packaged DZ file.
+    drug_dataset_path: str = ""
+    drug_catalog_autoload: bool = True
+    drug_registry_source_url: str = (
+        "https://raw.githubusercontent.com/me-yasserzaouag/"
+        "national-nomenclature-of-pharmaceutical-products/main/data/products.csv"
+    )
+    # Countries where the public registry module is enabled (ISO 3166-1 alpha-2).
+    drug_activated_countries: str = "dz"
+    # Manufacturer authentication is only attempted when a provider AND its
+    # credentials are configured for the country. Otherwise the verdict is
+    # truthfully "non vérifiable" — never a fabricated authentication.
+    drug_auth_provider: Literal["none", "mpedigree", "sproxil", "pharmasecure"] = "none"
+    drug_auth_base_url: str = ""
+    drug_auth_api_key: str = ""
+    drug_auth_countries: str = ""
+    drug_auth_timeout_seconds: float = Field(default=6.0, gt=0, le=20)
+    # Suspect-report outbox. Without a webhook the report is stored and queued;
+    # the API never claims it was transmitted.
+    drug_report_webhook_url: str = ""
+    drug_report_webhook_token: str = ""
+    drug_report_authority: str = "ANPP"
+    # Public endpoints are unauthenticated, so they carry their own limits.
+    rate_limit_drug_search: str = "60/minute"
+    rate_limit_drug_verify: str = "20/minute"
+    rate_limit_drug_report: str = "5/hour"
+
     @field_validator("database_url")
     @classmethod
     def _require_postgres(cls, v: str) -> str:
@@ -123,6 +151,34 @@ class Settings(BaseSettings):
     @property
     def allowed_mime_set(self) -> set[str]:
         return {m.strip().lower() for m in self.allowed_upload_mime.split(",") if m.strip()}
+
+    @property
+    def drug_activated_country_codes(self) -> set[str]:
+        return {c.strip().lower() for c in self.drug_activated_countries.split(",") if c.strip()}
+
+    @property
+    def drug_auth_country_codes(self) -> set[str]:
+        return {c.strip().lower() for c in self.drug_auth_countries.split(",") if c.strip()}
+
+    @property
+    def drug_auth_configured(self) -> bool:
+        return bool(
+            self.drug_auth_provider != "none"
+            and self.drug_auth_base_url.strip()
+            and self.drug_auth_api_key.strip()
+        )
+
+    @property
+    def drug_report_webhook_configured(self) -> bool:
+        return bool(self.drug_report_webhook_url.strip())
+
+    @property
+    def resolved_drug_dataset_path(self) -> str:
+        if self.drug_dataset_path.strip():
+            return self.drug_dataset_path
+        from pathlib import Path
+
+        return str(Path(__file__).resolve().parent / "data" / "dz_products.csv")
 
 
 settings = Settings()

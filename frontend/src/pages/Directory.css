@@ -1,27 +1,116 @@
-.doctor-directory.public-home { background: #faf9f3; }
-.doctor-directory .page-header { background: #edf2e6; border-bottom: 1px solid #d8dfd3; }
-.doctor-directory .page-header h1, .physician-page h1 { font: 650 clamp(30px,4vw,48px)/1.1 var(--font-ui); letter-spacing: -.05em; }
-.doctor-directory .doctor-card { box-shadow: none; border: 1px solid #d9e1d7; background: white; }
-.doctor-directory .doctor-card:hover { border-color: #0d4939; }
-.doctor-directory .doctor-name { font-family: var(--font-ui); }
-.doctor-directory .doctor-footer { flex-wrap: wrap; gap: 12px; }
-.doctor-directory .doctor-card-link { height: 100%; }
-.doctor-directory .results-count { color: #315746; }
-.physician-content { width: min(1100px,90%); margin: 0 auto; padding-bottom: 72px; }
-.demo-notice { color: #5e6554; margin: 20px 0; font-size: 14px; }
-.physician-heading { display: flex; align-items: center; gap: 24px; padding-bottom: 36px; border-bottom: 1px solid #d5ddd0; }
-.physician-heading p { margin-top: 12px; }
-.physician-columns { display: grid; grid-template-columns: 1.5fr 1fr; gap: 60px; padding-top: 36px; }
-.physician-page h2 { font: 650 25px/1.2 var(--font-ui); margin-bottom: 16px; }
-.physician-page p { line-height: 1.65; }
-.physician-details div { padding: 20px 0; border-bottom: 1px solid #d5ddd0; }
-.physician-details dt { font-weight: 650; margin-bottom: 6px; }
-.physician-booking { background: #e8efe2; border-radius: 16px; padding: 28px; align-self: start; }
-.physician-booking h2 { margin-top: 20px; }
-.physician-booking a { display: flex; margin-top: 20px; }
-.physician-missing { padding: 50px 0; }
-@media(max-width:760px) {
- .physician-heading { align-items: flex-start; flex-direction: column; }
- .physician-columns { grid-template-columns: 1fr; gap: 28px; }
- .doctor-directory .page-header-content { align-items: flex-start; gap: 20px; }
+.find { overflow-wrap: anywhere; }
+.find :is(h1,h2,h3) { font: 800 clamp(26px,2.25vw,36px)/1.08 var(--heading); letter-spacing: -.045em; color: var(--forest); }
+.find h1 { font-size: clamp(44px,5.45vw,88px); letter-spacing: -.06em; line-height: 1; }
+.find button, .find select { cursor: pointer; }
+.find button:disabled { opacity: .55; cursor: default; }
+.find-hero { background: #d9ede1; }
+.find-hero .ml-wrap, .find-head, .find-id, .find-tools, .find-search, .find-facts li, .find-modes, .find-cover, .find-share, .find-profile > a, .find-tools button, .find-cover small, .find-modes button { display: flex; align-items: center; gap: 12px; }
+.find-hero .ml-wrap { padding-block: clamp(30px,3vw,55px); justify-content: space-between; gap: 4%; }
+.find-hero p { margin: 15px 0 24px; font-size: clamp(16px,1.27vw,21px); max-width: 56ch; }
+.find-hero img { width: 33%; border-radius: 140px 24px 140px 24px; }
+.find-search { border-radius: 50px; padding: 18px 24px; background: white; border: 1px solid #9dbdad; max-width: 640px; }
+.find-search input { flex: 1; min-width: 0; font-size: 16px; }
+.find-search input:focus-visible { outline: none; }
+.find-search:focus-within { box-shadow: 0 0 0 3px #23715b; }
+.find-results { padding-block: 32px 90px; }
+.find-tools { gap: 20px; align-items: end; }
+.find-tools label, .find-contact label { flex: 1; font-size: 14px; font-weight: 650; min-width: 0; }
+.find-tools select, .find-contact textarea { display: block; width: 100%; border: 1px solid #bdcfc6; background: white; border-radius: 14px; margin-top: 7px; padding: 13px; font-weight: 450; font-size: 16px; }
+.find-tools button { font-weight: 650; padding: 14px 4px; font-size: 14px; }
+.find-head { justify-content: space-between; margin: 38px 0 22px; }
+.find-head a, .find-login a + a, .find-state button, .find-share { font-size: 14px; font-weight: 650; text-decoration: underline; text-underline-offset: 4px; }
+.find-head a { text-align: right; }
+.find-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 22px; }
+.find-card, .find-contact { background: white; border: 1px solid #d1ded6; border-radius: 26px; padding: clamp(22px,2.2vw,36px); }
+.find-card { position: relative; display: flex; flex-direction: column; align-items: start; transition: border-color .2s; }
+.find-card:hover { border-color: #428975; }
+.find-card .ml-button::after { content:''; position: absolute; inset: 0; border-radius: 26px; }
+.find-card:focus-within { outline: 3px solid #287adb; }
+.find-id { gap: 20px; }
+.find-id h3 { font-size: clamp(24px,2.15vw,34px); }
+.find-id p, .find-cover p { margin-top: 6px; font-weight: 600; color: #206552; }
+.find-facts { margin-block: 24px; padding-top: 18px; border-top: 1px solid #dae5dd; display: grid; gap: 12px; width: 100%; }
+.find-facts li { font-size: 15px; color: #31554b; }
+.find-facts svg { flex-shrink: 0; }
+.find-card small { margin: auto 0 16px; color: #6c5832; }
+.find-card .ml-button { padding: 12px 21px; }
+.find-card:not(:has(small)) .ml-button { margin-top: auto; }
+.find-state { padding: 50px 0; text-align: center; }
+.find-state button { margin-top: 18px; }
+.find-notice { margin-bottom: 25px; }
+.find-profile { padding-block: 35px 90px; }
+.find-profile > a { width: fit-content; font-weight: 650; margin-bottom: 28px; }
+.find-columns { display: grid; grid-template-columns: 1.3fr 1fr; align-items: start; gap: 5%; }
+.find-cover { background: #d9ede1; padding: clamp(26px,3vw,55px); border-radius: 30px; gap: 26px; margin-bottom: 36px; }
+.find-cover h1 { font-size: clamp(36px,3.65vw,60px); }
+.find-cover p { font-size: 18px; }
+.find-cover small { gap: 7px; margin-top: 16px; }
+.find-profile h2 + p { margin-top: 16px; }
+.find-share { display: inline-flex; margin-right: 15px; padding: 12px 0; }
+.find-contact { box-shadow: 0 14px 36px #17392a09; }
+.find-contact p { line-height: 1.55; margin-block: 18px; }
+.find-contact [role=status] { padding: 14px; border-radius: 12px; background: #e1f4e6; }
+.find-contact [role=alert] { color: #9d3020; }
+.find-modes { gap: 4px; padding: 5px; background: #f0f3ed; border-radius: 18px; margin-top: 24px; }
+.find-modes button { justify-content: center; font-size: 14px; font-weight: 650; flex: 1 auto; padding: 13px 8px; border-radius: 14px; gap: 7px; }
+.find-modes button[aria-pressed=true] { background: var(--amber); }
+.find-contact .ml-button { width: 100%; }
+.find-contact textarea { resize: vertical; line-height: 1.5; }
+.find-contact small { display: block; margin: 12px 0 20px; color: #476056; }
+.find-login { display: grid; gap: 18px; text-align: center; }
+@media(prefers-reduced-motion:no-preference) {
+  .find-hero img, .find-cover { animation: edition-enter .48s ease-out; }
+  .find-card:hover .ml-button svg { translate: 4px; }
+}
+@media(max-width: 1000px) {
+  .find-cover { align-items: start; flex-direction: column; }
+  .find-columns { grid-template-columns: 1fr 1.2fr; gap: 24px; }
+  .find-hero img { border-radius: 65px 18px; }
+}
+@media(max-width: 760px) {
+  .find-tools { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 14px; }
+  .find-tools select { padding: 12px 6px; text-overflow: ellipsis; }
+  .find-tools button { justify-content: center; }
+  .find-hero .ml-wrap { display: block; position: relative; }
+  .find-hero img { position: absolute; top: 32px; right: 0; width: 28%; height: 88px; object-fit: cover; object-position: 27% center; border-radius: 48px 12px; }
+  .find-hero h1 { max-width: 69%; font-size: clamp(35px,9.8vw,58px); min-height: 88px; }
+  .find-search { padding: 14px 18px; }
+  .find-grid, .find-columns { grid-template-columns: minmax(0,1fr); }
+  .find-head { margin-top: 25px; }
+  .find-head a { max-width: 48%; }
+  .find-cover { flex-direction: row; align-items: center; gap: 18px; padding: 20px; margin-bottom: 24px; }
+  .find-cover .avatar { zoom: .68; }
+  .find-cover img { max-width: 76px; max-height: 76px; }
+  .find-cover h1 { font-size: 30px; }
+  .find-id { gap: 14px; }
+  .find-id .avatar { zoom: .82; }
+  .find-profile { padding-block: 24px 50px; }
+  .find-profile .find-facts { margin: 12px 0; padding-top: 12px; gap: 8px; }
+  .find-contact { padding: 18px; }
+}
+@media(max-width: 440px) {
+  .find-modes svg { display: none; }
+  .find-cover { gap: 10px; padding: 16px; }
+  .find-cover h1 { font-size: 26px; }
+  .find-cover small { font-size: 12px; }
+  .find-tools label:first-child { grid-column: 1 / -1; }
+  .find-tools button { grid-column: 1 / -1; padding: 6px; }
+}
+
+.find-available { display: flex; gap: 10px; align-items: center; margin-top: 18px; }
+.find-available input { accent-color: var(--forest); width: 18px; height: 18px; }
+@media(max-width: 374px) {
+  .find-tools { grid-template-columns: minmax(0,1fr); }
+}
+
+#find-count { scroll-margin-top: 115px; }
+.find-pages, .find-pages label { display: flex; align-items: center; justify-content: center; gap: 12px; flex-wrap: wrap; font-size: 15px; font-weight: 600; }
+.find-pages { margin-top: 34px; }
+.find-pages button, .find-pages select { border: 1px solid #bed2c8; border-radius: 20px; background: white; padding: 9px; }
+.find-pages button:enabled:hover { background: #d9ede1; }
+.find-pages button:disabled { opacity: .4; }
+.find-modes button { flex-direction: column; font-size: 13px; padding: 12px 5px; }
+@media(max-width: 440px) {
+  .find-modes button { flex: 1; line-height: 1.2; min-height: 55px; }
+  .find-pages label { width: 100%; }
 }

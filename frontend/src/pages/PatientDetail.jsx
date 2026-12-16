@@ -62,14 +62,13 @@ export default function PatientDetail() {
 
       {/* Patient header */}
       <div className="phead">
-        <Avatar name={`${p.first_name} ${p.last_name}`} size={56} />
+        <Avatar role="patient" gender={p.sex} name={`${p.first_name} ${p.last_name}`} size={56} />
         <div style={{ flex: 1 }}>
           <h2>{p.first_name} {p.last_name}</h2>
           <div className="meta">
             {p.sex || '—'} · né(e) le <b>{p.birth_date || '—'}</b>
             {age(p.birth_date) != null && ` (${age(p.birth_date)} ans)`}
             · Dossier <b>#PT-{p.id}</b>
-            {p.insurance_regime && <> · Régime <b>{p.insurance_regime}</b></>}
           </div>
         </div>
         <StatusChip value={p.status} />

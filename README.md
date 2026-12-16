@@ -80,15 +80,20 @@ Other doctors (all `doctor123`): `anis@carelink.tn` (neuro), `mehdi@carelink.tn`
 
 ## What's implemented
 
-**Admin space** — dashboard stats, abonnés, utilisateurs, assurances (companies + per-specialty/case document upload).
+**Admin space** — anonymised impact stats, account management and the doctor verification queue (entretien / validation / refus motivé). Administrators cannot open nominative clinical records.
 **Médecin space** — patients CRUD, dossier patient (clinical data with sparklines, documents + OCR fields, history with **draft system** + finalize, ordonnances from templates).
 **Examens & affectation IA** — exam catalog, doctor suggestion scored by specialty + load, assign → notifies via patient history.
 **Messagerie temps réel** — doctor-to-doctor chat over WebSocket (REST fallback).
 **Ordonnances** — per-doctor reusable templates.
+**Vérification des médicaments** — registre national algérien (5 380 présentations, MIPH, édition juin 2026) importé dans PostgreSQL, recherche par nom/AMM, lecture DataMatrix (GTIN, lot, péremption), comparaison aux alertes OMS/autorité et signalement anonyme à l'échelle de la ville. Sans partenaire fabricant signé (mPedigree / Sproxil / PharmaSecure), le résultat est « non vérifiable » : la plateforme n'invente jamais un feu vert.
+
+Voir [`backend/deploy/README.md`](backend/deploy/README.md) pour le rafraîchissement hebdomadaire, l'import des alertes et la file d'envoi des signalements. `backend/app/data/README.md` documente la source, la licence MIT et les limites réglementaires du jeu de données.
 
 ### Key integration points
 - `backend/app/routers/exams.py → suggest_doctor()` — replace the rule-based scorer with a call to your **vLLM / llama.cpp** service.
 - `backend/app/routers/patients.py → _fake_ocr()` — replace with **Tesseract / a vision model** to extract doctor name + exam date.
+- `backend/app/drugs/auth.py` — connect the signed mPedigree / Sproxil / PharmaSecure endpoint (`DRUG_AUTH_PROVIDER`, `DRUG_AUTH_BASE_URL`, `DRUG_AUTH_API_KEY`, `DRUG_AUTH_COUNTRIES`). Until then the API returns `not_configured` and the UI shows « non vérifiable ».
+- `backend/app/drugs/authority.py` — set `DRUG_REPORT_WEBHOOK_URL` so suspect reports reach the authority. Without it, reports stay in the local outbox and the UI never claims they were transmitted.
 
 ### Database configuration
 

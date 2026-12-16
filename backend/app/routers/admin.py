@@ -1,11 +1,12 @@
-from datetime import datetime
+from typing import Annotated, Literal
 
-from fastapi import APIRouter, Depends, File, Form, HTTPException, Request, UploadFile
+from fastapi import APIRouter, Depends, HTTPException, Request
 from sqlalchemy.orm import Session
+
+from pydantic import BaseModel, ConfigDict, StringConstraints
 
 from .. import models, schemas, security
 from ..database import get_db
-from ..uploads import save_upload
 
 router = APIRouter(prefix="/api/admin", tags=["admin"])
 
@@ -27,7 +28,9 @@ def create_user(data: schemas.UserCreate, request: Request,
         raise HTTPException(400, "Rôle invalide")
     security.validate_password_strength(data.password)
     u = models.User(email=email, full_name=data.full_name, role=data.role,
-                    specialty=data.specialty,
+                    specialty=data.specialty, avatar_gender=data.avatar_gender,
+                    avatar_variant=data.avatar_variant, avatar_accent=data.avatar_accent,
+                    country=data.country,
                     hashed_password=security.hash_password(data.password))
     db.add(u)
     db.commit()
@@ -37,40 +40,32 @@ def create_user(data: schemas.UserCreate, request: Request,
     return u
 
 
-# ---------------- Subscriptions ----------------
-@router.get("/subscriptions", response_model=list[schemas.SubscriptionOut])
-def list_subs(db: Session = Depends(get_db), _: models.User = Depends(security.require_admin)):
-    return db.query(models.Subscription).all()
+# ---------------- Doctor verification (ADM-01) ----------------
+class VerificationDecision(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    decision: Literal["interview", "approve", "reject"]
+    note: Annotated[str, StringConstraints(strip_whitespace=True, max_length=500)] | None = None
 
 
-# ---------------- Insurance companies + documents ----------------
-@router.get("/insurance", response_model=list[schemas.InsuranceOut])
-def list_insurance(db: Session = Depends(get_db), user: models.User = Depends(security.get_current_user)):
-    return db.query(models.InsuranceCompany).all()
-
-
-@router.get("/insurance/{cid}/documents", response_model=list[schemas.InsuranceDocOut])
-def insurance_docs(cid: int, db: Session = Depends(get_db),
-                   user: models.User = Depends(security.get_current_user)):
-    return db.query(models.InsuranceDocument).filter(
-        models.InsuranceDocument.company_id == cid).all()
-
-
-@router.post("/insurance/{cid}/documents", response_model=schemas.InsuranceDocOut, status_code=201)
-async def upload_insurance_doc(cid: int, file: UploadFile = File(...),
-                               specialty: str = Form(None), case_type: str = Form(None),
-                               db: Session = Depends(get_db),
-                               _: models.User = Depends(security.require_admin)):
-    if not db.get(models.InsuranceCompany, cid):
-        raise HTTPException(404, "Compagnie introuvable")
-    stored_path, original, _size = await save_upload(file, prefix=f"ins{cid}")
-    doc = models.InsuranceDocument(company_id=cid, filename=original,
-                                   stored_path=stored_path,
-                                   specialty=specialty, case_type=case_type)
-    db.add(doc)
+@router.post("/users/{user_id}/verification", response_model=schemas.UserOut)
+def verify_doctor(user_id: int, data: VerificationDecision, request: Request,
+                  db: Session = Depends(get_db),
+                  actor: models.User = Depends(security.require_admin)):
+    user = db.get(models.User, user_id)
+    if not user or user.role not in {"doctor", "doctor_pending"}:
+        raise HTTPException(404, "Candidature introuvable")
+    if data.decision == "reject" and not data.note:
+        raise HTTPException(400, "Précisez le motif du refus.")
+    user.verification_status = {"interview": "interview",
+                                "approve": "verified", "reject": "rejected"}[data.decision]
+    user.verification_note = data.note
+    if data.decision == "approve":
+        user.role = "doctor"
     db.commit()
-    db.refresh(doc)
-    return doc
+    db.refresh(user)
+    security.audit(db, user_id=actor.id, action=f"admin.doctor_{data.decision}",
+                   target=f"user:{user.id}", detail=data.note, request=request)
+    return user
 
 
 # ---------------- Dashboard stats ----------------
@@ -80,7 +75,6 @@ def stats(db: Session = Depends(get_db), _: models.User = Depends(security.requi
     patients = db.query(models.Patient).count()
     exams = db.query(models.Exam).count()
     assigned = db.query(models.Exam).filter(models.Exam.assigned_doctor_id.isnot(None)).count()
-    subs = db.query(models.Subscription).filter(models.Subscription.status == "active").count()
     return {
         "doctors": doctors,
         "patients": patients,
@@ -89,73 +83,8 @@ def stats(db: Session = Depends(get_db), _: models.User = Depends(security.requi
         "assigned_exams": assigned,
         "exams": exams,
         "assignment_rate": round((assigned / exams * 100) if exams else 0),
-        "active_subscriptions": subs,
-    }
-
-
-# ---------------- Admin Wallet ----------------
-@router.get("/wallet")
-def wallet(db: Session = Depends(get_db), _: models.User = Depends(security.require_admin)):
-    """Revenue summary and transaction history for the admin wallet."""
-
-    payments = (db.query(models.Payment)
-                .filter(models.Payment.status == "paid")
-                .order_by(models.Payment.created_at.desc()).all())
-
-    total_revenue = sum(p.amount for p in payments)
-    this_month_revenue = sum(
-        p.amount for p in payments
-        if p.created_at.month == datetime.utcnow().month
-        and p.created_at.year == datetime.utcnow().year
-    )
-
-    # Monthly breakdown (last 6 months)
-    from collections import defaultdict
-    monthly: dict[str, float] = defaultdict(float)
-    for p in payments:
-        key = p.created_at.strftime("%Y-%m")
-        monthly[key] += p.amount
-    monthly_series = [
-        {"month": k, "revenue": round(v, 2)}
-        for k, v in sorted(monthly.items())[-6:]
-    ]
-
-    # Method breakdown
-    method_totals: dict[str, float] = defaultdict(float)
-    for p in payments:
-        method_totals[p.method] += p.amount
-
-    # Transactions
-    transactions = []
-    for p in payments[:20]:
-        doctor = db.get(models.User, p.doctor_id)
-        plan   = db.get(models.SubscriptionPlan, p.plan_id) if p.plan_id else None
-        transactions.append({
-            "id": p.id,
-            "doctor_name": doctor.full_name if doctor else "—",
-            "plan_name": plan.name if plan else "—",
-            "amount": p.amount,
-            "currency": p.currency,
-            "method": p.method,
-            "status": p.status,
-            "ref": p.ref,
-            "description": p.description,
-            "created_at": p.created_at,
-        })
-
-    # Active doctor subscriptions count
-    active_subs = db.query(models.DoctorSubscription).filter(
-        models.DoctorSubscription.status == "active").count()
-
-    return {
-        "balance": round(total_revenue, 2),
-        "this_month": round(this_month_revenue, 2),
-        "total_transactions": len(payments),
-        "active_subs": active_subs,
-        "monthly_series": monthly_series,
-        "method_breakdown": [
-            {"method": m, "total": round(v, 2)}
-            for m, v in method_totals.items()
-        ],
-        "transactions": transactions,
+        "verified_doctors": db.query(models.User).filter_by(
+            role="doctor", is_active=True).count(),
+        "countries": db.query(models.User.country).filter(
+            models.User.country.isnot(None)).distinct().count(),
     }

@@ -19,6 +19,11 @@ os.environ["CORS_ORIGINS"] = "http://localhost:5173"
 os.environ["SEED_DEMO"] = "false"
 os.environ["RATE_LIMIT_LOGIN"] = "1000/minute"
 os.environ["RATE_LIMIT_DEFAULT"] = "10000/minute"
+os.environ["RATE_LIMIT_DRUG_SEARCH"] = "10000/minute"
+os.environ["RATE_LIMIT_DRUG_VERIFY"] = "10000/minute"
+os.environ["RATE_LIMIT_DRUG_REPORT"] = "10000/hour"
+# Tests import a tiny fixture catalogue instead of the 5k-row production export.
+os.environ["DRUG_CATALOG_AUTOLOAD"] = "false"
 
 import pytest  # noqa: E402
 from fastapi.testclient import TestClient  # noqa: E402
@@ -42,7 +47,16 @@ from app import (
     security,  # noqa: E402
 )
 from app.database import Base  # noqa: E402
+from app.drugs.catalog import import_catalog  # noqa: E402
 from app.main import app  # noqa: E402
+
+_CATALOGUE = os.path.join(os.path.dirname(__file__), "data", "drug-catalogue.csv")
+
+
+def _seed_catalogue(db) -> None:
+    if db.query(models.DrugCatalogue).first():
+        return
+    import_catalog(db, _CATALOGUE, country="dz", edition="test-edition")
 
 
 def _seed_users(db) -> None:
@@ -63,6 +77,7 @@ def _bootstrap_db():
     Base.metadata.create_all(bind=_test_engine)
     with _db.SessionLocal() as db:
         _seed_users(db)
+        _seed_catalogue(db)
     yield
     Base.metadata.drop_all(bind=_test_engine)
 

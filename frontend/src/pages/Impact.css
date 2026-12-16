@@ -1,0 +1,517 @@
+/* Page Impact — thème workspace admin (Layout.jsx / Workspace.css).
+   Préfixe `impact-` partout : aucun style du thème public (ml-*, .card…)
+   ne doit fuiter ici, et réciproquement. Les valeurs reprennent les
+   variables du workspace (--ws-green, --ws-border…) avec repli explicite. */
+
+.impact-page {
+  --impact-green: var(--ws-green, #0b382e);
+  --impact-amber: #b57f0e;
+  --impact-mint: #17785a;
+  --impact-muted: #51645c;
+  --impact-border: var(--ws-border, #e0e6de);
+  --impact-track: #e9efe9;
+  color: var(--impact-green);
+}
+
+.impact-page ::selection {
+  background: var(--ws-accent, #ffbe39);
+  color: var(--impact-green);
+}
+
+/* ── Bannière ─────────────────────────────────────────────────────────── */
+.impact-banner-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+  margin-top: 18px;
+}
+
+.impact-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--impact-green);
+  font-size: 14px;
+  font-weight: 650;
+}
+
+.impact-ghost:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.impact-banner-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin-top: 16px;
+  max-width: 62ch;
+  color: #6d4c07;
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.impact-banner-note svg {
+  flex: none;
+  margin-top: 1px;
+}
+
+/* ── Titres de section ────────────────────────────────────────────────── */
+.impact-secthead {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+  margin-bottom: 16px;
+}
+
+.impact-secthead h2 {
+  margin: 0;
+  font: 800 clamp(22px, 2vw, 28px) / 1.12 var(--font-display);
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+.impact-secthead p {
+  margin: 6px 0 0;
+  color: var(--impact-muted);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* ── Indicateurs en direct ────────────────────────────────────────────── */
+.impact-live-msg {
+  color: var(--impact-muted);
+  font-size: 14px;
+}
+
+.impact-page .impact-live-card small {
+  color: var(--impact-muted);
+  line-height: 1.5;
+}
+
+/* ── Cartes KPI (démonstration) ───────────────────────────────────────── */
+.impact-kpis {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.impact-page .impact-kpi {
+  gap: 5px;
+  align-content: start;
+}
+
+.impact-kpi-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  margin-bottom: 5px;
+  border-radius: 12px;
+  background: #e7f5eb;
+  color: var(--impact-green);
+}
+
+.impact-kpi-label {
+  color: var(--impact-muted);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.impact-kpi-value {
+  font: 800 34px / 1.05 var(--font-display);
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.impact-kpi-trend {
+  color: var(--impact-mint);
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+/* ── Cartes de contenu ────────────────────────────────────────────────── */
+.impact-charts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 16px;
+}
+
+.impact-transparency {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
+  gap: 16px;
+}
+
+.impact-page .impact-card > h3 {
+  font-size: 20px;
+}
+
+.impact-page .impact-card p {
+  margin: 0;
+}
+
+.impact-page .impact-card p a {
+  color: var(--impact-mint);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.impact-sources-card {
+  margin-top: 16px;
+}
+
+/* ── Sélecteur de période ─────────────────────────────────────────────── */
+.impact-period {
+  display: inline-flex;
+  gap: 4px;
+  padding: 4px;
+  border: 1px solid var(--impact-border);
+  border-radius: 999px;
+  background: white;
+}
+
+.impact-period button {
+  min-height: 36px;
+  padding: 8px 16px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--impact-muted);
+  font: 600 13px var(--font-ui);
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.impact-period button:hover {
+  color: var(--impact-green);
+}
+
+.impact-period button[aria-pressed="true"] {
+  background: var(--impact-green);
+  color: white;
+}
+
+/* ── Graphiques en barres ─────────────────────────────────────────────── */
+.impact-chart {
+  display: flex;
+  align-items: flex-end;
+  gap: clamp(10px, 2vw, 28px);
+  padding-top: 10px;
+  border-bottom: 2px solid var(--impact-border);
+}
+
+.impact-chart-col {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 9px;
+  min-width: 0;
+}
+
+.impact-bars {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 5px;
+  width: 100%;
+  height: 190px;
+}
+
+.impact-bar {
+  flex: 1;
+  max-width: 26px;
+  min-height: 4px;
+  border-radius: 6px 6px 0 0;
+  transition: height 0.5s cubic-bezier(0.16, 1, 0.3, 1), filter 0.15s ease;
+}
+
+.impact-bars.is-single .impact-bar {
+  max-width: 58px;
+}
+
+.impact-bar:hover {
+  filter: brightness(1.1);
+}
+
+.impact-bar.is-doctors { background: var(--impact-green); }
+.impact-bar.is-consultations { background: var(--impact-amber); }
+.impact-bar.is-patients { background: var(--impact-mint); }
+
+.impact-chart-label {
+  color: var(--impact-muted);
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.impact-legend {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 20px;
+  margin-top: 14px;
+  color: var(--impact-muted);
+  font-size: 13px;
+}
+
+.impact-legend > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.impact-swatch {
+  flex: none;
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+}
+
+.impact-swatch.is-doctors { background: var(--impact-green); }
+.impact-swatch.is-consultations { background: var(--impact-amber); }
+.impact-swatch.is-patients { background: var(--impact-mint); }
+
+/* ── Lignes de répartition ────────────────────────────────────────────── */
+.impact-break-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 112px 46px;
+  align-items: center;
+  gap: 14px;
+  padding: 11px 0;
+  border-top: 1px solid #eef2ee;
+}
+
+.impact-break-row:first-child {
+  border-top: 0;
+  padding-top: 2px;
+}
+
+.impact-break-info {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.4;
+}
+
+.impact-break-info b {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.impact-break-info small {
+  color: var(--impact-muted);
+  font-size: 12.5px;
+}
+
+.impact-break-pct {
+  text-align: right;
+  font-size: 13px;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+
+.impact-track {
+  display: block;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--impact-track);
+  overflow: hidden;
+}
+
+.impact-track.is-sm {
+  width: 90px;
+  height: 6px;
+}
+
+.impact-fill {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.impact-fill.is-green { background: var(--impact-green); }
+.impact-fill.is-amber { background: var(--impact-amber); }
+.impact-fill.is-mint { background: var(--impact-mint); }
+.impact-fill.is-warn { background: #c47600; }
+.impact-fill.is-error { background: #c62828; }
+
+/* ── Tableaux ─────────────────────────────────────────────────────────── */
+.impact-table-wrap {
+  max-width: 100%;
+  overflow-x: auto;
+  scrollbar-color: #9db8a8 transparent;
+}
+
+.impact-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+.impact-table th {
+  padding: 10px 8px;
+  border-bottom: 1px solid var(--impact-border);
+  color: var(--impact-muted);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-align: left;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.impact-table td {
+  padding: 12px 8px;
+  border-bottom: 1px solid #eef2ee;
+  color: #335146;
+  font-size: 14px;
+  line-height: 1.45;
+  white-space: nowrap;
+}
+
+.impact-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.impact-table td b {
+  color: var(--impact-green);
+}
+
+.impact-acceptance {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 600;
+}
+
+/* ── Sources & note ───────────────────────────────────────────────────── */
+.impact-sources {
+  display: grid;
+  gap: 10px;
+  list-style: none;
+}
+
+.impact-sources li {
+  position: relative;
+  padding-left: 18px;
+  color: var(--impact-muted);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.impact-sources li::before {
+  content: '';
+  position: absolute;
+  top: 9px;
+  left: 0;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--impact-amber);
+}
+
+.impact-sources strong {
+  color: var(--impact-green);
+}
+
+.impact-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: 18px;
+  padding: 14px 16px;
+  border: 1px solid #ecd9a8;
+  border-radius: 14px;
+  background: #fff8e6;
+  color: #5f4a12;
+  font-size: 13.5px;
+  line-height: 1.6;
+}
+
+.impact-note svg {
+  flex: none;
+  margin-top: 2px;
+  color: #8a6508;
+}
+
+/* ── Responsive ───────────────────────────────────────────────────────── */
+@media (max-width: 1100px) {
+  .impact-kpis {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .impact-transparency {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 860px) {
+  .impact-charts {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 560px) {
+  .impact-break-row {
+    grid-template-columns: minmax(0, 1fr) 76px 42px;
+    gap: 10px;
+  }
+
+  .impact-bars {
+    height: 160px;
+  }
+
+  .impact-chart {
+    gap: 8px;
+  }
+}
+
+@media (max-width: 480px) {
+  .impact-kpis {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .impact-kpi-value {
+    font-size: 30px;
+  }
+
+  .impact-period button {
+    padding-inline: 13px;
+  }
+}
+
+/* ── Impression & mouvement réduit ────────────────────────────────────── */
+@media print {
+  .impact-page .no-print {
+    display: none !important;
+  }
+
+  .impact-page .ws-card {
+    box-shadow: none;
+  }
+
+  .impact-bar,
+  .impact-fill {
+    transition: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .impact-bar,
+  .impact-fill,
+  .impact-period button {
+    transition: none;
+  }
+}

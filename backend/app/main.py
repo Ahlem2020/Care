@@ -17,15 +17,17 @@ from .middleware import RequestContextMiddleware, SecurityHeadersMiddleware
 from .rate_limit import limiter
 from .routers import (
     admin,
+    appointments,
     auth,
+    contacts,
     doctors,
+    drugs,
     exams,
     files,
     medgemma,
     medical_docs,
     messages,
     patients,
-    subscriptions,
 )
 
 configure_logging(settings.log_level)
@@ -40,6 +42,9 @@ async def lifespan(_: FastAPI):
         from .database import Base, engine
         Base.metadata.create_all(bind=engine)
         seed.run()
+    if settings.drug_catalog_autoload:
+        from .drugs.catalog import ensure_catalog_loaded
+        ensure_catalog_loaded()
     yield
     log.info("shutdown")
 
@@ -80,9 +85,11 @@ async def _http_exc(request: Request, exc: StarletteHTTPException):
 
 @app.exception_handler(RequestValidationError)
 async def _validation_exc(request: Request, exc: RequestValidationError):
+    # Never reflect submitted credentials or medical notes into validation responses.
+    errors = [{key: error[key] for key in ("loc", "msg", "type")} for error in exc.errors()]
     return JSONResponse(
         status_code=422,
-        content={"detail": "Données invalides", "errors": exc.errors(),
+        content={"detail": "Données invalides", "errors": errors,
                  "request_id": request_id_ctx.get()},
     )
 
@@ -100,10 +107,12 @@ app.include_router(auth.router)
 app.include_router(medgemma.router)
 app.include_router(patients.router)
 app.include_router(exams.router)
+app.include_router(contacts.router)
+app.include_router(appointments.router)
 app.include_router(doctors.router)
+app.include_router(drugs.router)
 app.include_router(admin.router)
 app.include_router(messages.router)
-app.include_router(subscriptions.router)
 app.include_router(medical_docs.router)
 app.include_router(files.router)
 

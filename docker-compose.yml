@@ -43,6 +43,23 @@ services:
       REFRESH_TOKEN_EXPIRE_DAYS: ${REFRESH_TOKEN_EXPIRE_DAYS:-14}
       RATE_LIMIT_LOGIN: ${RATE_LIMIT_LOGIN:-10/minute}
       RATE_LIMIT_DEFAULT: ${RATE_LIMIT_DEFAULT:-120/minute}
+      # nginx is the only public entrypoint; trust its X-Forwarded-For so
+      # per-client rate limits and audit IP hashes use the real client address.
+      FORWARDED_ALLOW_IPS: ${FORWARDED_ALLOW_IPS:-*}
+      DRUG_CATALOG_AUTOLOAD: ${DRUG_CATALOG_AUTOLOAD:-true}
+      DRUG_REGISTRY_SOURCE_URL: ${DRUG_REGISTRY_SOURCE_URL:-https://raw.githubusercontent.com/me-yasserzaouag/national-nomenclature-of-pharmaceutical-products/main/data/products.csv}
+      DRUG_ACTIVATED_COUNTRIES: ${DRUG_ACTIVATED_COUNTRIES:-dz}
+      DRUG_AUTH_PROVIDER: ${DRUG_AUTH_PROVIDER:-none}
+      DRUG_AUTH_BASE_URL: ${DRUG_AUTH_BASE_URL:-}
+      DRUG_AUTH_API_KEY: ${DRUG_AUTH_API_KEY:-}
+      DRUG_AUTH_COUNTRIES: ${DRUG_AUTH_COUNTRIES:-}
+      DRUG_AUTH_TIMEOUT_SECONDS: ${DRUG_AUTH_TIMEOUT_SECONDS:-6}
+      DRUG_REPORT_WEBHOOK_URL: ${DRUG_REPORT_WEBHOOK_URL:-}
+      DRUG_REPORT_WEBHOOK_TOKEN: ${DRUG_REPORT_WEBHOOK_TOKEN:-}
+      DRUG_REPORT_AUTHORITY: ${DRUG_REPORT_AUTHORITY:-ANPP}
+      RATE_LIMIT_DRUG_SEARCH: ${RATE_LIMIT_DRUG_SEARCH:-60/minute}
+      RATE_LIMIT_DRUG_VERIFY: ${RATE_LIMIT_DRUG_VERIFY:-20/minute}
+      RATE_LIMIT_DRUG_REPORT: ${RATE_LIMIT_DRUG_REPORT:-5/hour}
       WEB_CONCURRENCY: ${WEB_CONCURRENCY:-2}
     volumes:
       - uploads_data:/var/lib/carelink/uploads

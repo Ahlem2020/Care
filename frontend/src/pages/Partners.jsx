@@ -1,3 +1,5 @@
+import { PublicHeader, PublicFooter, PublicIntro } from '../components/PublicChrome';
+import cover from '../assets/medecin.webp';
 import { Link } from 'react-router-dom';
 import { Icon, Card, CardBody, CardHeader, SectionHeader, Button } from '../components/ui';
 
@@ -169,23 +171,11 @@ const OPEN_SOURCE = [
 
 export default function Partners() {
   return (
-    <div className="partners">
-      <a href="#main-content" className="skip-link">Aller au contenu principal</a>
-
-      <header className="page-header no-print">
-        <div className="container">
-          <Link to="/" className="back-link">
-            <Icon name="chevron-left" size={20} />
-            Accueil
-          </Link>
-          <h1>Nos partenaires</h1>
-          <p className="page-subtitle">
-            Une alliance institutionnelle, technique, académique et financière pour une santé accessible en Afrique.
-            Tous les partenariats sont formalisés par convention écrite.
-          </p>
-        </div>
-      </header>
-
+    <div className="partners public-home edition info-page">
+      <PublicHeader />
+      <PublicIntro label="L’association" title="Nos partenaires" cover={cover}>
+        Découvrez le rôle des institutions, universités et équipes techniques dans le projet. Les collaborations présentées sont illustratives.
+      </PublicIntro>
       <main id="main-content" className="container">
         {/* Institutional */}
         <section aria-labelledby="institutional-title">
@@ -333,11 +323,7 @@ export default function Partners() {
         </section>
       </main>
 
-      <footer className="page-footer no-print">
-        <div className="container">
-          <p><Link to="/">Accueil</Link> · <Link to="/impact">Impact</Link> · <Link to="/don">Faire un don</Link> · <a href="mailto:partenariats@medinafrica.org">partenariats@medinafrica.org</a></p>
-        </div>
-      </footer>
+      <PublicFooter />
     </div>
   );
 }

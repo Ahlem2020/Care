@@ -66,7 +66,6 @@ export default function Patients() {
                   <th>Patient</th>
                   <th>Âge</th>
                   <th>Motif / maladie</th>
-                  <th>Régime</th>
                   <th>Statut</th>
                 </tr>
               </thead>
@@ -79,7 +78,7 @@ export default function Patients() {
                   >
                     <td>
                       <div className="nm">
-                        <Avatar name={`${p.first_name} ${p.last_name}`} size={34} />
+                        <Avatar role="patient" gender={p.sex} name={`${p.first_name} ${p.last_name}`} size={34} />
                         <div>
                           <b>{p.first_name} {p.last_name}</b>
                           <small>{p.sex || '—'} · {p.birth_date || '—'}</small>
@@ -89,11 +88,6 @@ export default function Patients() {
                     <td>{age(p.birth_date) != null ? `${age(p.birth_date)} ans` : '—'}</td>
                     <td style={{ maxWidth: 200 }}>
                       <span style={{ color: 'var(--color-ink-soft)' }}>{p.condition || '—'}</span>
-                    </td>
-                    <td>
-                      {p.insurance_regime
-                        ? <span className="chip c-act" style={{ fontSize: 11 }}><span className="sd" />{p.insurance_regime}</span>
-                        : <span style={{ color: 'var(--color-ink-muted)', fontSize: 12 }}>—</span>}
                     </td>
                     <td><StatusChip value={p.status} /></td>
                   </tr>
@@ -122,7 +116,7 @@ export default function Patients() {
 function CreatePatient({ onClose, onSaved }) {
   const [f, setF] = useState({
     first_name: '', last_name: '', birth_date: '',
-    sex: 'F', condition: '', insurance_regime: '',
+    sex: 'F', condition: '',
   });
   const [busy, setBusy] = useState(false);
   const [err, setErr]   = useState('');
@@ -167,7 +161,6 @@ function CreatePatient({ onClose, onSaved }) {
           </div>
         </div>
         <div className="field"><label>Motif / maladie</label><input value={f.condition} onChange={set('condition')} placeholder="Hypertension, diabète…" /></div>
-        <div className="field"><label>Régime d'assurance (optionnel)</label><input value={f.insurance_regime} onChange={set('insurance_regime')} placeholder="CNAM, STAR, Allianz…" /></div>
         <div className="modal-actions">
           <button className="btn gh" onClick={onClose}>Annuler</button>
           <button className="btn" disabled={busy || !f.first_name || !f.last_name} onClick={save}>

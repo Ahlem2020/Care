@@ -1,3 +1,12 @@
+import mobile from '../assets/mobile.webp';
+import tablette from '../assets/tablette.webp';
+import verification from '../assets/verification.webp';
+import appel from '../assets/appel.webp';
+import ethique from '../assets/ethique.webp';
+import confidentialite from '../assets/confidentialite.webp';
+import famille from '../assets/famille.webp';
+import medecin from '../assets/medecin.webp';
+
 // Shared public blog fixtures (no full body content supplied yet).
 export const BLOG_POSTS = [
   {
@@ -9,7 +18,7 @@ export const BLOG_POSTS = [
     date: '2026-12-01',
     category: 'Lancement',
     readTime: '5 min',
-    image: null,
+    image: mobile,
     featured: true,
   },
   {
@@ -21,7 +30,7 @@ export const BLOG_POSTS = [
     date: '2026-11-28',
     category: 'IA & Santé',
     readTime: '7 min',
-    image: null,
+    image: tablette,
     featured: false,
   },
   {
@@ -33,7 +42,7 @@ export const BLOG_POSTS = [
     date: '2026-11-20',
     category: 'Sécurité',
     readTime: '6 min',
-    image: null,
+    image: verification,
     featured: false,
   },
   {
@@ -45,7 +54,7 @@ export const BLOG_POSTS = [
     date: '2026-11-15',
     category: 'Guide pratique',
     readTime: '4 min',
-    image: null,
+    image: appel,
     featured: false,
   },
   {
@@ -57,7 +66,7 @@ export const BLOG_POSTS = [
     date: '2026-11-10',
     category: 'Éthique',
     readTime: '8 min',
-    image: null,
+    image: ethique,
     featured: false,
   },
   {
@@ -69,7 +78,7 @@ export const BLOG_POSTS = [
     date: '2026-11-05',
     category: 'Sécurité',
     readTime: '6 min',
-    image: null,
+    image: confidentialite,
     featured: false,
   },
   {
@@ -81,7 +90,7 @@ export const BLOG_POSTS = [
     date: '2026-10-28',
     category: 'Témoignages',
     readTime: '5 min',
-    image: null,
+    image: famille,
     featured: false,
   },
   {
@@ -93,7 +102,7 @@ export const BLOG_POSTS = [
     date: '2026-10-20',
     category: 'Guide pratique',
     readTime: '7 min',
-    image: null,
+    image: medecin,
     featured: false,
   },
 ];

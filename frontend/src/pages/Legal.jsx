@@ -1,6 +1,7 @@
-import { useParams } from 'react-router-dom';
-import { Link } from 'react-router-dom';
-import { Icon, Card, CardBody, CardHeader, SectionHeader } from '../components/ui';
+import { PublicHeader, PublicFooter } from '../components/PublicChrome';
+import { Link, useNavigate, useParams } from 'react-router-dom';
+import { Icon } from '../components/ui';
+import './Legal.css';
 
 const LEGAL_PAGES = {
   mentions: {
@@ -262,73 +263,119 @@ const LEGAL_PAGES = {
   },
 };
 
+function getLegalSections(content) {
+  return [...content.matchAll(/<h3>(.*?)<\/h3>/g)].map(([, title], index) => ({
+    id: `legal-section-${index + 1}`,
+    title,
+  }));
+}
+
+function addLegalMarkup(content) {
+  let sectionIndex = 0;
+  return content
+    .replace(/<h3>(.*?)<\/h3>/g, (_, title) => `<h3 id="legal-section-${++sectionIndex}">${title}</h3>`)
+    .replace(/<table\b/g, '<div class="legal-table-wrap"><table')
+    .replace(/<\/table>/g, '</table></div>');
+}
+
 export default function Legal() {
   const { page } = useParams();
+  const navigate = useNavigate();
   const legalPage = LEGAL_PAGES[page];
 
   if (!legalPage) {
     return (
-      <div className="legal">
-        <div className="container" style={{ textAlign: 'center', padding: 'var(--spacing-16) var(--spacing-4)' }}>
-          <Icon name="alert-circle" size={64} style={{ color: 'var(--color-warn)', marginBottom: 'var(--spacing-4)' }} />
+      <div className="legal public-home edition info-page legal-page">
+        <PublicHeader />
+        <main id="main-content" className="legal-not-found">
+          <Icon name="alert-circle" size={40} aria-hidden="true" />
           <h1>Page juridique non trouvée</h1>
-          <p style={{ color: 'var(--color-ink-soft)', marginBottom: 'var(--spacing-6)' }}>
-            La page demandée n'existe pas.
-          </p>
-          <Link to="/legal/mentions" className="btn btn-primary">
+          <p>La page demandée n'existe pas.</p>
+          <Link to="/legal/mentions" className="ml-button">
             <Icon name="chevron-left" size={16} />
             Mentions légales
           </Link>
-        </div>
+        </main>
+        <PublicFooter />
       </div>
     );
   }
 
-  return (
-    <div className="legal">
-      <a href="#main-content" className="skip-link">Aller au contenu principal</a>
+  const sections = getLegalSections(legalPage.content);
 
-      <header className="page-header no-print">
-        <div className="container">
-          <Link to="/" className="back-link">
-            <Icon name="chevron-left" size={20} />
-            Accueil
-          </Link>
-          <h1>{legalPage.title}</h1>
-          <p className="page-subtitle">Dernière mise à jour : {new Date(legalPage.lastUpdated).toLocaleDateString('fr-FR', { day: '2-digit', month: 'long', year: 'numeric' })}</p>
+  return (
+    <div className="legal public-home edition info-page legal-page">
+      <PublicHeader />
+      <header className="legal-masthead">
+        <div className="ml-wrap">
+          <div className="legal-heading">
+            <h1>{legalPage.title}</h1>
+            <p className="legal-updated">
+              <span>Dernière mise à jour</span>
+              <time dateTime={legalPage.lastUpdated}>
+                {new Date(legalPage.lastUpdated).toLocaleDateString('fr-FR', {
+                  day: '2-digit',
+                  month: 'long',
+                  year: 'numeric',
+                })}
+              </time>
+            </p>
+          </div>
+          <span className="legal-masthead-mark" aria-hidden="true">
+            <Icon name="file-text" size={56} />
+          </span>
         </div>
       </header>
-
-      <main id="main-content" className="container">
-        <article className="card legal-content">
-          <CardBody>
-            <div dangerouslySetInnerHTML={{ __html: legalPage.content }} />
-          </CardBody>
-        </article>
-
-        <nav className="legal-nav card" style={{ marginTop: 'var(--spacing-8)' }}>
-          <CardHeader>
-            <h3>Autres pages juridiques</h3>
-          </CardHeader>
-          <CardBody>
-            <ul className="legal-nav-list">
+      <main id="main-content" className="container legal-main">
+        <div className="legal-layout">
+          <aside className="legal-rail">
+            <nav aria-label="Documents juridiques">
+              <h2>Documents</h2>
+              <ul className="legal-doc-list">
               {Object.entries(LEGAL_PAGES).map(([key, value]) => (
                 <li key={key}>
-                  <Link to={`/legal/${key}`} className={key === page ? 'active' : ''}>
+                  <Link
+                    to={`/legal/${key}`}
+                    className={key === page ? 'active' : ''}
+                    aria-current={key === page ? 'page' : undefined}
+                  >
                     {value.title}
                   </Link>
                 </li>
               ))}
-            </ul>
-          </CardBody>
-        </nav>
-      </main>
-
-      <footer className="page-footer no-print">
-        <div className="container">
-          <p><Link to="/">Accueil</Link> · <Link to="/legal/mentions">Mentions légales</Link> · <Link to="/legal/confidentialite">Confidentialité</Link> · <Link to="/legal/cgu">CGU</Link> · <Link to="/legal/charte-ia">Charte IA</Link> · <Link to="/legal/cookies">Cookies</Link></p>
+              </ul>
+              <label className="legal-doc-select">
+                <span>Choisir un document juridique</span>
+                <select
+                  aria-label="Choisir un document juridique"
+                  value={page}
+                  onChange={event => navigate(`/legal/${event.target.value}`)}
+                >
+                  {Object.entries(LEGAL_PAGES).map(([key, value]) => (
+                    <option key={key} value={key}>{value.title}</option>
+                  ))}
+                </select>
+              </label>
+            </nav>
+            {sections.length > 0 && (
+              <details className="legal-toc">
+                <summary>Dans cette page</summary>
+                <ol>
+                  {sections.map(section => (
+                    <li key={section.id}>
+                      <a href={`#${section.id}`}>{section.title}</a>
+                    </li>
+                  ))}
+                </ol>
+              </details>
+            )}
+          </aside>
+          <article className="legal-content" aria-label={legalPage.title}>
+            <div dangerouslySetInnerHTML={{ __html: addLegalMarkup(legalPage.content) }} />
+          </article>
         </div>
-      </footer>
+      </main>
+      <PublicFooter />
     </div>
   );
 }

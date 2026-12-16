@@ -165,7 +165,7 @@ export default function AIAssign() {
                   return (
                     <div key={s.doctor_id} style={{ marginBottom: 10 }}>
                       <div className="sugg">
-                        <Avatar name={s.full_name} size={38} />
+                        <Avatar role="doctor" gender={s.avatar_gender} variant={s.avatar_variant} accent={s.avatar_accent} name={s.full_name} size={38} />
                         <div>
                           <b style={{ fontSize: 13.5, display: 'block' }}>{s.full_name}</b>
                           <small style={{ color: 'var(--color-ink-muted)', fontSize: 12 }}>

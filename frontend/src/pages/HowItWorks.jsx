@@ -1,281 +1,88 @@
-import { Link } from 'react-router-dom';
-import { Icon, Card, CardBody, SectionHeader, Button } from '../components/ui';
+import { useSearchParams, Link } from 'react-router-dom';
+import { useState } from 'react';
+import { PublicHeader, PublicFooter } from '../components/PublicChrome';
+import { Icon } from '../components/ui';
+import { useAuth, dashboardPath } from '../auth';
+import patient from '../assets/appel.webp';
+import doctor from '../assets/medecin.webp';
 
-const PATIENT_JOURNEY = [
-  {
-    step: '01',
-    title: 'Inscription par téléphone',
-    desc: 'Entrez votre numéro, recevez un code SMS (OTP). L\'email est facultatif. Aucune donnée bancaire demandée.',
-    icon: 'phone',
-    details: [
-      'Authentification forte par SMS',
-      'Profil créé en 30 secondes',
-      'Choix de la langue (FR/EN/AR)',
-    ],
-  },
-  {
-    step: '02',
-    title: 'Consentements séparés',
-    desc: 'Deux consentements distincts et révocables : traitement des données de santé, et usage de l\'IA (MedGemma 2).',
-    icon: 'shield-check',
-    details: [
-      'Consentement données (RGPD + lois locales)',
-      'Consentement IA (transparent, révocable)',
-      'Modifiables à tout moment dans le dossier',
-    ],
-  },
-  {
-    step: '03',
-    title: 'Recherche de médecin',
-    desc: 'Filtrez par spécialité, langue, pays, disponibilité immédiate. Tous les médecins sont vérifiés par leur Ordre national.',
-    icon: 'search',
-    details: [
-      '16+ spécialités disponibles',
-      '10+ langues dont langues africaines',
-      'Disponibilité temps réel',
-      'Fiche médecin complète (diplômes, avis)',
-    ],
-  },
-  {
-    step: '04',
-    title: 'Pré-triage IA (optionnel)',
-    desc: 'Questionnaire guidé par l\'IA avant le rendez-vous. Orientation immédiate vers les urgences si signe d\'alerte (règles déterministes prioritaires).',
-    icon: 'brain',
-    details: [
-      'Niveau d\'urgence 1 à 4',
-      'Résumé pour le médecin',
-      'Règles d\'alerte codées en dur',
-      'Jamais de diagnostic autonome',
-    ],
-  },
-  {
-    step: '05',
-    title: 'Prise de rendez-vous',
-    desc: 'Choisissez un créneau ou rejoignez la file « premier médecin disponible ». Confirmation et rappels par SMS/WhatsApp (J-1 et H-1).',
-    icon: 'calendar-check',
-    details: [
-      'Créneaux bénévoles récurrents',
-      'File d\'attente prioritaire',
-      'Rappels SMS + WhatsApp',
-      'Report/annulation en 1 clic',
-    ],
-  },
-  {
-    step: '06',
-    title: 'Téléconsultation',
-    desc: 'Vidéo HD, bascule auto en audio, puis messagerie si la connexion chute. Aucune donnée enregistrée par défaut. Chiffrement DTLS-SRTP.',
-    icon: 'video',
-    details: [
-      'Audio utilisable à 64 kbit/s (3G)',
-      'Envoi photos/documents pendant la consultation',
-      'Notes structurées (motif, examen, diagnostic, conduite)',
-      'Assistant IA intégré (MedGemma 2)',
-    ],
-  },
-  {
-    step: '07',
-    title: 'Ordonnance & suivi',
-    desc: 'Ordonnance numérique signée avec QR code vérifiable par le pharmacien. Base de médicaments par pays avec alertes d\'interaction et dosage.',
-    icon: 'pill',
-    details: [
-      'PDF signé + QR code vérifiable',
-      'Base médicaments par pays',
-      'Alertes interactions/dosages',
-      'Dossier médical accessible hors ligne',
-    ],
-  },
+const patientSteps = [
+  ['Trouvez un médecin', 'Choisissez une spécialité, un pays ou une langue dans l’annuaire. Ouvrez une fiche pour découvrir le parcours du médecin. Les profils du pilote sont des exemples.', '/medecins', 'Explorer l’annuaire'],
+  ['Créez votre espace', 'Renseignez votre nom, votre adresse e-mail et un mot de passe. Votre portrait reste facultatif. Une fois connecté, retrouvez vos outils dans votre espace personnel.', '/register', 'Créer mon compte'],
+  ['Préparez votre échange', 'Notez ce qui vous amène, depuis quand et les questions que vous souhaitez poser. Gardez vos documents à portée de main. Choisissez un endroit calme où vous pouvez parler librement.'],
+  ['Découvrez la téléconsultation', 'Dans la démonstration, passez de la vidéo à l’audio pour voir comment adapter l’appel à votre connexion. Cet aperçu ne réserve aucun rendez-vous et ne vous met pas en relation avec un médecin.', '/#parcours', 'Essayer la démo'],
+];
+const doctorSteps = [
+  ['Présentez votre activité', 'Commencez votre candidature avec vos coordonnées professionnelles, votre spécialité et vos langues de consultation.', '/je-suis-medecin', 'Commencer ma candidature'],
+  ['Préparez vos justificatifs', 'Rassemblez les pièces demandées pendant l’inscription. Vérifiez que vos coordonnées et les informations sur vos documents concordent.'],
+  ['Envoyez votre candidature', 'Relisez vos informations avant l’envoi. L’équipe examine votre dossier avant de vous donner accès à l’espace médecin.'],
+  ['Découvrez les outils du médecin', 'Après validation, connectez-vous pour accéder à votre espace. Les suggestions de l’assistant IA restent sous votre responsabilité. Vous décidez de leur utilisation.', '/legal/charte-ia', 'Lire la charte IA'],
 ];
 
-const DOCTOR_JOURNEY = [
-  {
-    step: '01',
-    title: 'Inscription guidée',
-    desc: 'Formulaire en 4 étapes : infos, diplômes/justificatifs (chiffrés), exercice, révision. Pièces : diplôme, pièce d\'identité, attestation Ordre (< 3 mois).',
-    icon: 'user-plus',
-  },
-  {
-    step: '02',
-    title: 'Vérification par le pays',
-    desc: 'File de vérification par pays. Visio d\'entretien 15 min avec un vérificateur pays. Statuts : en attente → entretien → validé / refusé (motif).',
-    icon: 'shield-check',
-  },
-  {
-    step: '03',
-    title: 'Profil public & agenda',
-    desc: 'Profil visible dans l\'annuaire (spécialités, langues, pays, badge vérifié). Agenda : créneaux bénévoles récurrents, fuseaux horaires, statut « dispo maintenant ».',
-    icon: 'calendar',
-  },
-  {
-    step: '04',
-    title: 'Salle d\'attente virtuelle',
-    desc: 'Résumé du pré-triage IA, niveau d\'urgence, documents du patient. Le médecin prépare la consultation avant d\'entrer.',
-    icon: 'users',
-  },
-  {
-    step: '05',
-    title: 'Consultation assistée par IA',
-    desc: 'Vidéo/audio/chat. Notes structurées. Assistant IA : résumé clinique, aide à la décision (sources OMS/ministères), scores/dosages (outils déterministes), pré-lecture images, dictée.',
-    icon: 'spark',
-  },
-  {
-    step: '06',
-    title: 'Ordonnance & télé-expertise',
-    desc: 'E-prescription depuis base pays (alertes interactions). Demande d\'avis asynchrone à un confrère. Attestation de bénévolat générée automatiquement.',
-    icon: 'clipboard-check',
-  },
-];
-
-const TECH_HIGHLIGHTS = [
-  { icon: 'wifi-off', title: 'Hors ligne d\'abord', desc: 'PWA < 300 Ko, service worker, dossier/ordonnances/RV consultables offline, envois en file d\'attente.' },
-  { icon: 'lock', title: 'Données souveraines', desc: 'Base santé hébergée dans la région du pays, chiffrement champ par champ (AES-256), clés en KMS, rotation annuelle.' },
-  { icon: 'shield', title: 'Audit immuable', desc: 'Journal d\'audit append-only (acteur, action, ressource, motif, IP), trigger PostgreSQL interdisant MAJ/SUP, export quotidien hors système.' },
-  { icon: 'languages', title: 'Multilingue & RTL', desc: 'FR/EN/AR au pilote (RTL natif), swahili/haoussa/wolof ensuite. Pictogrammes + audio pour faible alphabétisation.' },
-  { icon: 'zap', title: 'IA éthique', desc: 'MedGemma 2 (26B cloud / E4B local). 8 cas d\'usage. Règles d\'urgence déterministes prioritaires. Docteur dans la boucle. Évaluation 300 cas avant pilote.' },
-  { icon: 'pill', title: 'Médicaments sûrs', desc: '3 résultats seulement : authentifié / non vérifiable / suspect+signalement. Jamais « faux ». Anonyme, ville seule. API mPedigree/Sproxil/PharmaSecure + registre national + alertes OMS.' },
-];
+function Steps({ doctorView }) {
+  const [active, setActive] = useState(0);
+  const { user } = useAuth();
+  const steps = doctorView ? doctorSteps : patientSteps;
+  return <section className="ml-wrap guide-body">
+    <div>
+      <div className="ml-label"><i /> {doctorView ? 'Parcours médecin' : 'Parcours patient'}</div>
+      <h2>{doctorView ? 'Rejoindre le réseau' : 'Ma première consultation'}</h2>
+      {steps.map(([title, description, to, action], index) => {
+        const open = active === index;
+        const account = user && to === '/register';
+        return <div className="guide-step" key={title}>
+          <h3><button aria-expanded={open} aria-controls={'step-' + index} onClick={() => setActive(open ? -1 : index)}>
+            <span>0{index + 1}</span>{title}<Icon name="chevron-down" size={21} />
+          </button></h3>
+          <div id={'step-' + index} hidden={!open}>
+            <p>{description}</p>
+            {to && <Link className="ml-more" to={account ? dashboardPath[user.role] : to}>
+              {account ? 'Mon espace' : action} <Icon name="arrow-right" size={18} />
+            </Link>}
+          </div>
+        </div>;
+      })}
+    </div>
+    <aside className="guide-note">
+      <Icon name={doctorView ? 'shield-check' : 'video'} size={40} />
+      <h2>{doctorView ? 'Avec l’accord du patient' : 'Connexion limitée ?'}</h2>
+      <p>{doctorView ? 'Expliquez le rôle de l’assistant et recueillez le consentement du patient avant de l’utiliser.' : 'Essayez le mode audio de la démo. Fermer les autres applications et brancher des écouteurs peut aussi faciliter l’échange.'}</p>
+      <Link className="ml-button" to={doctorView ? '/legal/confidentialite' : '/#parcours'}>
+        {doctorView ? 'Confidentialité' : 'Tester l’appel'} <Icon name="arrow-right" size={17} />
+      </Link>
+    </aside>
+  </section>;
+}
 
 export default function HowItWorks() {
-  return (
-    <div className="how-it-works">
-      <a href="#main-content" className="skip-link">Aller au contenu principal</a>
-
-      <header className="page-header no-print">
-        <div className="container">
-          <Link to="/" className="back-link">
-            <Icon name="chevron-left" size={20} />
-            Accueil
-          </Link>
-          <h1>Comment ça marche</h1>
-          <p className="page-subtitle">
-            Quatre parcours pour comprendre Med'in Africa : patient, médecin, technique, et les principes qui nous guident.
-          </p>
-        </div>      </header>
-
-      <main id="main-content" className="container">
-        {/* Patient Journey */}
-        <section aria-labelledby="patient-journey-title">
-          <SectionHeader id="patient-journey-title" title="Parcours patient" subtitle="De l'inscription à l'ordonnance, en 7 étapes simples" />
-          <div className="journey-timeline">
-            {PATIENT_JOURNEY.map((step, index) => (
-              <article key={step.step} className="journey-step">
-                <div className="step-marker">
-                  <span className="step-number">{step.step}</span>
-                  <div className="step-line" />
-                </div>
-                <div className="step-content">
-                  <div className="step-icon">
-                    <Icon name={step.icon} size={24} />
-                  </div>
-                  <div className="step-text">
-                    <h3>{step.title}</h3>
-                    <p>{step.desc}</p>
-                    <ul className="step-details">
-                      {step.details.map((detail, i) => (
-                        <li key={i}>
-                          <Icon name="check" size={14} style={{ color: 'var(--color-ok)' }} />
-                          {detail}
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                </div>
-              </article>
-            ))}
+  const [params, setParams] = useSearchParams();
+  const doctorView = params.get('parcours') === 'medecin';
+  return <div className="public-home edition">
+    <PublicHeader />
+    <main id="main-content">
+      <section className="guide-intro">
+        <div className="ml-wrap edition-split">
+          <div>
+            <div className="ml-label"><i /> Le guide Med’in Africa</div>
+            <h1>Comment<br />ça marche<span> ?</span></h1>
+            <p>Découvrez les étapes de la téléconsultation solidaire, côté patient ou côté médecin.</p>
+            <div className="guide-options" role="group" aria-label="Choisir mon parcours">
+              <button aria-pressed={!doctorView} onClick={() => setParams({})}><Icon name="user" size={19} /> Patient</button>
+              <button aria-pressed={doctorView} onClick={() => setParams({ parcours: 'medecin' })}><Icon name="stethoscope" size={19} /> Médecin</button>
+            </div>
           </div>
-        </section>
-
-        {/* Doctor Journey */}
-        <section aria-labelledby="doctor-journey-title" style={{ marginTop: 'var(--spacing-16)' }}>
-          <SectionHeader id="doctor-journey-title" title="Parcours médecin" subtitle="De l'inscription à la consultation, en 6 étapes" />
-          <div className="journey-grid">
-            {DOCTOR_JOURNEY.map((step) => (
-              <article key={step.step} className="card journey-card">
-                <CardBody>
-                  <div className="journey-step-header">
-                    <span className="journey-step-number">{step.step}</span>
-                    <div className="journey-step-icon">
-                      <Icon name={step.icon} size={24} />
-                    </div>
-                  </div>
-                  <h3>{step.title}</h3>
-                  <p>{step.desc}</p>
-                </CardBody>
-              </article>
-            ))}
+          <div className="guide-picture">
+            <img key={String(doctorView)} src={doctorView ? doctor : patient} alt="" />
+            <svg aria-hidden="true" viewBox="0 0 220 106"><path d="M5 65H55L70 44 86 78 109 8 127 99 145 52 154 65H215" /></svg>
           </div>
-        </section>
-
-        {/* Technical Highlights */}
-        <section aria-labelledby="tech-title" style={{ marginTop: 'var(--spacing-16)' }}>
-          <SectionHeader id="tech-title" title="Choix techniques forts" subtitle="Six décisions d'architecture qui font la différence" />
-          <div className="grid-3">
-            {TECH_HIGHLIGHTS.map((item) => (
-              <article key={item.title} className="card tech-card">
-                <CardBody>
-                  <div className="tech-icon">
-                    <Icon name={item.icon} size={28} />
-                  </div>
-                  <h3>{item.title}</h3>
-                  <p>{item.desc}</p>
-                </CardBody>
-              </article>
-            ))}
-          </div>
-        </section>
-
-        {/* Principles */}
-        <section aria-labelledby="principles-title" style={{ marginTop: 'var(--spacing-16)' }}>
-          <SectionHeader id="principles-title" title="Nos principes directeurs" subtitle="Ce qui guide chaque décision produit et technique" />
-          <div className="grid-3">
-            {[
-              { icon: 'gift', title: 'Gratuité radicale', desc: 'Aucun frais pour patients ni médecins. Soutenu par dons, subventions, partenariats institutionnels. Pas de publicité, pas de vente de données.' },
-              { icon: 'user-check', title: 'Médecin dans la boucle', desc: 'L\'IA propose, le médecin dispose. Règles de sécurité déterministes toujours prioritaires sur le modèle. Aucune décision clinique autonome.' },
-              { icon: 'smartphone', title: 'Mobile & faible connexion d\'abord', desc: 'Conçu pour Android 2 Go RAM sur 3G instable. PWA < 300 Ko. Audio seul à 64 kbit/s. Mode hors ligne natif.' },
-              { icon: 'database', title: 'Données de santé souveraines', desc: 'Hébergement local par pays. Chiffrement au repos + champ par champ. Audit trail complet. Aucune surveillance, aucun profilage.' },
-              { icon: 'accessibility', title: 'Accessibilité par défaut', desc: 'WCAG 2.2 AA. RTL (arabe). Pictogrammes + audio pour faible alphabétisation. Testé sur terminaux d\'entrée de gamme.' },
-              { icon: 'github', title: 'Open source & transparence', desc: 'AGPL-3.0. Code auditable. Pas de dépendance payante irremplaçable. Gouvernance associative. Rapports d\'impact publics.' },
-            ].map((principle) => (
-              <article key={principle.title} className="card principle-card">
-                <CardBody>
-                  <div className="principle-icon">
-                    <Icon name={principle.icon} size={28} />
-                  </div>
-                  <h3>{principle.title}</h3>
-                  <p>{principle.desc}</p>
-                </CardBody>
-              </article>
-            ))}
-          </div>
-        </section>
-
-        {/* CTA */}
-        <section className="how-cta" style={{ marginTop: 'var(--spacing-16)', textAlign: 'center' }}>
-          <h2>Prêt à essayer ?</h2>
-          <p style={{ color: 'var(--color-ink-soft)', marginBottom: 'var(--spacing-6)', maxWidth: '600px', margin: '0 auto var(--spacing-6)' }}>
-            Rejoignez des milliers de patients et médecins sur Med'in Africa.
-          </p>
-          <div style={{ display: 'flex', gap: 'var(--spacing-3)', justifyContent: 'center', flexWrap: 'wrap' }}>
-            <Link to="/medecins" className="btn btn-primary btn-lg">
-              <Icon name="users" size={18} />
-              Trouver un médecin
-            </Link>
-            <Link to="/je-suis-medecin" className="btn btn-secondary btn-lg">
-              <Icon name="user-plus" size={18} />
-              Devenir médecin bénévole
-            </Link>
-            <Link to="/verifier-medicament" className="btn btn-accent btn-lg">
-              <Icon name="pill" size={18} />
-              Vérifier un médicament
-            </Link>
-          </div>
-        </section>
-      </main>
-
-      <footer className="page-footer no-print">
-        <div className="container">
-          <p><Link to="/">Accueil</Link> · <Link to="/medecins">Annuaire</Link> · <Link to="/verifier-medicament">Vérifier médicament</Link> · <Link to="/legal/charte-ia">Charte IA</Link></p>
         </div>
-      </footer>
-    </div>
-  );
+      </section>
+      <Steps key={String(doctorView)} doctorView={doctorView} />
+      <section className="edition-banner"><div className="ml-wrap">
+        <h2>Qui peut accéder à mes données ?</h2>
+        <Link className="ml-button" to="/legal/confidentialite">Lire la politique de confidentialité <Icon name="arrow-right" size={17} /></Link>
+      </div></section>
+    </main>
+    <PublicFooter />
+  </div>;
 }

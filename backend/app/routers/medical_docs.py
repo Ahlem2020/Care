@@ -20,7 +20,7 @@ DOC_TYPES = {
 
 @router.get("")
 def list_docs(db: Session = Depends(get_db),
-              user: models.User = Depends(security.get_current_user)):
+              user: models.User = Depends(security.require_doctor)):
     rows = (db.query(models.MedicalDocument)
             .filter(models.MedicalDocument.doctor_id == user.id)
             .order_by(models.MedicalDocument.created_at.desc()).all())
@@ -29,7 +29,7 @@ def list_docs(db: Session = Depends(get_db),
 
 @router.post("", status_code=201)
 def create_doc(body: dict, db: Session = Depends(get_db),
-               user: models.User = Depends(security.get_current_user)):
+               user: models.User = Depends(security.require_doctor)):
     doc_type = body.get("doc_type")
     if doc_type not in DOC_TYPES:
         raise HTTPException(400, f"Type invalide. Valeurs acceptées : {', '.join(DOC_TYPES)}")
@@ -56,7 +56,7 @@ def create_doc(body: dict, db: Session = Depends(get_db),
 
 @router.get("/{doc_id}")
 def get_doc(doc_id: int, db: Session = Depends(get_db),
-            user: models.User = Depends(security.get_current_user)):
+            user: models.User = Depends(security.require_doctor)):
     doc = db.get(models.MedicalDocument, doc_id)
     if not doc or doc.doctor_id != user.id:
         raise HTTPException(404, "Document introuvable")
@@ -65,7 +65,7 @@ def get_doc(doc_id: int, db: Session = Depends(get_db),
 
 @router.put("/{doc_id}")
 def update_doc(doc_id: int, body: dict, db: Session = Depends(get_db),
-               user: models.User = Depends(security.get_current_user)):
+               user: models.User = Depends(security.require_doctor)):
     doc = db.get(models.MedicalDocument, doc_id)
     if not doc or doc.doctor_id != user.id:
         raise HTTPException(404, "Document introuvable")
@@ -82,7 +82,7 @@ def update_doc(doc_id: int, body: dict, db: Session = Depends(get_db),
 
 @router.delete("/{doc_id}", status_code=204)
 def delete_doc(doc_id: int, db: Session = Depends(get_db),
-               user: models.User = Depends(security.get_current_user)):
+               user: models.User = Depends(security.require_doctor)):
     doc = db.get(models.MedicalDocument, doc_id)
     if not doc or doc.doctor_id != user.id:
         raise HTTPException(404, "Document introuvable")

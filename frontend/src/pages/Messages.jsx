@@ -86,7 +86,7 @@ export default function Messages() {
               className={`crow ${active?.id === d.id ? 'on' : ''}`}
               onClick={() => setActive(d)}
             >
-              <Avatar name={d.full_name} size={34} />
+              <Avatar role={d.role} gender={d.avatar_gender} variant={d.avatar_variant} accent={d.avatar_accent} name={d.full_name} size={34} />
               <div style={{ flex: 1, minWidth: 0 }}>
                 <b>{d.full_name}</b>
                 <small>{d.specialty || 'Médecin'}</small>
@@ -105,7 +105,7 @@ export default function Messages() {
           {active ? (
             <>
               <div className="chh">
-                <Avatar name={active.full_name} size={34} />
+                <Avatar role={active.role} gender={active.avatar_gender} variant={active.avatar_variant} accent={active.avatar_accent} name={active.full_name} size={34} />
                 <div>
                   <b style={{ fontSize: 14, display: 'block' }}>{active.full_name}</b>
                   <span style={{ fontSize: 11.5, color: 'var(--color-ink-muted)' }}>

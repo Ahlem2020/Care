@@ -1,6 +1,9 @@
+import { PublicHeader, PublicFooter, PublicIntro } from '../components/PublicChrome';
+import cover from '../assets/famille.webp';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { Icon, Button, Card, CardBody, CardHeader, SectionHeader, Input, KPICard } from '../components/ui';
+import { useAuth } from '../auth';
 
 const DONATION_TIERS = [
   { amount: 10, label: 'Un rendez-vous', desc: 'Finance une téléconsultation complète pour un patient', icon: 'calendar-check' },
@@ -49,6 +52,7 @@ const TESTIMONIALS = [
 ];
 
 export default function Donate() {
+  const { user } = useAuth();
   const [selectedTier, setSelectedTier] = useState(null);
   const [customAmount, setCustomAmount] = useState('');
   const [frequency, setFrequency] = useState('once'); // 'once' | 'monthly'
@@ -98,14 +102,13 @@ export default function Donate() {
           <div className="success-icon" style={{ marginBottom: 'var(--spacing-6)' }}>
             <Icon name="check-circle" size={80} style={{ color: 'var(--color-ok)' }} />
           </div>
-          <h1>Merci pour votre don !</h1>
+          <h1>Simulation terminée</h1>
           <p style={{ color: 'var(--color-ink-soft)', marginBottom: 'var(--spacing-6)', maxWidth: '500px', margin: '0 auto var(--spacing-6)' }}>
-            Votre don de <strong>{frequency === 'monthly' ? amount + ' €/mois' : amount + ' €'}</strong> a été enregistré.
-            {frequency === 'monthly' ? 'Il sera prélevé automatiquement chaque mois.' : 'Un reçu fiscal vous sera envoyé par email sous 24h.'}
+            Montant simulé de <strong>{frequency === 'monthly' ? amount + ' €/mois' : amount + ' €'}</strong>. Aucun prélèvement ni envoi de reçu ne sera effectué.
           </p>
           <div className="card" style={{ textAlign: 'left', marginBottom: 'var(--spacing-6)' }}>
             <CardBody>
-              <h4 style={{ marginBottom: 'var(--spacing-3)' }}>Votre don finance :</h4>
+              <h4 style={{ marginBottom: 'var(--spacing-3)' }}>Exemples de dépenses</h4>
               <ul style={{ display: 'flex', flexDirection: 'column', gap: 'var(--spacing-2)', color: 'var(--color-ink-soft)' }}>
                 <li><Icon name="check" size={16} style={{ color: 'var(--color-ok)' }} /> Infrastructure cloud pays pilotes</li>
                 <li><Icon name="check" size={16} style={{ color: 'var(--color-ok)' }} /> Inférence IA MedGemma 2</li>
@@ -115,10 +118,12 @@ export default function Donate() {
             </CardBody>
           </div>
           <div style={{ display: 'flex', gap: 'var(--spacing-3)', justifyContent: 'center', flexWrap: 'wrap' }}>
-            <Link to="/impact" className="btn btn-primary btn-lg">
-              <Icon name="trending-up" size={18} />
-              Voir l'impact
-            </Link>
+            {user?.role === 'admin' && (
+              <Link to="/impact" className="btn btn-primary btn-lg">
+                <Icon name="globe" size={18} />
+                Voir l'impact
+              </Link>
+            )}
             <Link to="/" className="btn btn-secondary btn-lg">
               <Icon name="home" size={18} />
               Retour à l'accueil
@@ -130,27 +135,15 @@ export default function Donate() {
   }
 
   return (
-    <div className="donate">
-      <a href="#main-content" className="skip-link">Aller au contenu principal</a>
-
-      <header className="page-header no-print">
-        <div className="container">
-          <Link to="/" className="back-link">
-            <Icon name="chevron-left" size={20} />
-            Accueil
-          </Link>
-          <h1>Soutenir Med'in Africa</h1>
-          <p className="page-subtitle">
-            100% de votre don finance la plateforme : infrastructure, IA, vérification médicaments, visio.
-            Association loi 1901 — Reçu fiscal automatique (France) — Comptes publics.
-          </p>
-        </div>
-      </header>
-
+    <div className="donate public-home edition info-page">
+      <PublicHeader />
+      <PublicIntro label="L’association" title="Soutenir Med’in Africa" cover={cover}>
+        Simulez un don pour découvrir comment soutenir la téléconsultation solidaire. Utilisez des coordonnées fictives. Aucun paiement ne sera effectué.
+      </PublicIntro>
       <main id="main-content" className="container">
         {/* Impact KPIs */}
         <section aria-labelledby="impact-title">
-          <SectionHeader id="impact-title" title="Votre impact en chiffres" subtitle="Données 2024 — Comptes certifiés par expert-comptable" />
+          <SectionHeader id="impact-title" title="Votre impact en chiffres" subtitle="Exemple de bilan financier annuel" />
           <div className="grid-4">
             {IMPACT_STATS.map((kpi) => (
               <KPICard key={kpi.label} {...kpi} />
@@ -257,7 +250,7 @@ export default function Donate() {
         {/* Step 2: Details */}
         {step === 'details' && (
           <section aria-labelledby="details-title" style={{ marginTop: 'var(--spacing-12)' }}>
-            <SectionHeader id="details-title" title="Vos coordonnées" subtitle="Pour le reçu fiscal et la confirmation" />
+            <SectionHeader id="details-title" title="Vos coordonnées" subtitle="Utilisez des données fictives pour la simulation" />
             <form onSubmit={handleSubmit} className="card">
               <CardBody>
                 <div className="donation-summary">
@@ -335,7 +328,7 @@ export default function Donate() {
                   </Button>
                   <Button type="submit" variant="primary" loading={processing}>
                     <Icon name="credit-card" size={16} />
-                    {processing ? 'Traitement…' : `Payer ${frequency === 'monthly' ? amount + ' €/mois' : amount + ' €'}`}
+                    {processing ? 'Traitement…' : `Simuler ${frequency === 'monthly' ? amount + ' €/mois' : amount + ' €'}`}
                   </Button>
                 </div>
               </CardFooter>
@@ -345,7 +338,7 @@ export default function Donate() {
 
         {/* Financial Transparency */}
         <section aria-labelledby="transparency-title" style={{ marginTop: 'var(--spacing-16)' }}>
-          <SectionHeader id="transparency-title" title="Transparence financière" subtitle="Répartition des dépenses 2024 — Comptes certifiés" />
+          <SectionHeader id="transparency-title" title="Transparence financière" subtitle="Exemple de répartition des dépenses" />
           <div className="grid-2">
             <article className="card">
               <CardBody>
@@ -444,11 +437,7 @@ export default function Donate() {
         </section>
       </main>
 
-      <footer className="page-footer no-print">
-        <div className="container">
-          <p>Association loi 1901 — SIRET : XXXXXXXXXXXX — <Link to="/legal/mentions">Mentions légales</Link> · <a href="mailto:dons@medinafrica.org">dons@medinafrica.org</a></p>
-        </div>
-      </footer>
+      <PublicFooter />
     </div>
   );
 }

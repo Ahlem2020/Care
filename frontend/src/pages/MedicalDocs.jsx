@@ -14,8 +14,6 @@ const DOC_TYPES = [
 
 const TYPE_MAP = Object.fromEntries(DOC_TYPES.map((t) => [t.key, t]));
 
-const METHOD_ICONS = { konnect: '💳', d17: '📱', orange_money: '🟠' };
-
 export default function MedicalDocs() {
   const { user } = useAuth();
   const toast = useToast();
@@ -311,10 +309,6 @@ function DocFields({ docType, fields, set }) {
         <F label="Acte(s) réalisé(s)" k="act" placeholder="Consultation + ECG" />
         <F label="Date de soins" k="date" type="date" />
       </div>
-      <div className="row2">
-        <F label="Montant (TND)" k="amount" type="number" placeholder="85" />
-        <F label="Organisme assureur" k="insurance" placeholder="CNAM, STAR…" />
-      </div>
     </>
   );
 
@@ -479,8 +473,6 @@ function PrintContent({ docType, c }) {
       <div style={{ fontSize: 15, lineHeight: 1.8, marginBottom: 16 }}>
         Je soussigné(e) atteste avoir dispensé les soins suivants :
         <b> {c.act || '…'}</b>, en date du <b>{c.date || '…'}</b>.
-        Montant des honoraires : <b>{c.amount || '…'} TND</b>.
-        Organisme assureur : <b>{c.insurance || '—'}</b>.
       </div>
     </>
   );

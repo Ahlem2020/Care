@@ -28,6 +28,7 @@ pwd_context = CryptContext(
     bcrypt__rounds=12,
 )
 oauth2_scheme = OAuth2PasswordBearer(tokenUrl="/api/auth/login")
+oauth2_optional = OAuth2PasswordBearer(tokenUrl="/api/auth/login", auto_error=False)
 
 ACCESS_TOKEN_TYPE = "access"
 REFRESH_TOKEN_TYPE = "refresh"
@@ -201,6 +202,21 @@ def get_current_user(user: models.User = Depends(get_account)) -> models.User:
     if user.role not in {"doctor", "admin"}:
         raise HTTPException(403, "Accès réservé aux professionnels autorisés.")
     return user
+
+
+def get_optional_account(token: str | None = Depends(oauth2_optional),
+                         db: Session = Depends(get_db)) -> models.User | None:
+    """Public endpoints (drug reports) may enrich a request when signed in."""
+    if not token:
+        return None
+    try:
+        payload = jwt.decode(token, settings.secret_key, algorithms=["HS256"])
+        if payload.get("type") != ACCESS_TOKEN_TYPE:
+            return None
+        user = db.get(models.User, int(payload.get("sub")))
+    except (jwt.PyJWTError, TypeError, ValueError):
+        return None
+    return user if user and user.is_active else None
 
 
 def require_doctor(user: models.User = Depends(get_current_user)) -> models.User:

@@ -1,0 +1,4 @@
+registration_number,code,brand_name,international_common_name,form,dosage,packaging,list,laboratories_holding_the_registration_decision,country_of_the_laboratory_holding_the_registration_decision,initial_registration_date,final_registration_date,type,status,shelf_life,id
+352/01 A 003/06/22,1234567,PARACETAMOL TEST,Paracétamol,Comprimé,500 mg,Boîte de 20,B,SAIDAL,Algérie,2022-06-01,2027-06-01,GE,F,36 mois,1
+352/01 A 004/06/22,1234568,AMOXICILLINE TEST,Amoxicilline,Gélule,1 g,Boîte de 16,A,BIOPHARM,Algérie,2022-06-01,2027-06-01,GE,F,24 mois,2
+352/01 A 005/06/22,1234569,METFORMINE TEST,Metformine,Comprimé,850 mg,Boîte de 30,B,EL KENDI,Algérie,2022-06-01,2027-06-01,GE,F,36 mois,3

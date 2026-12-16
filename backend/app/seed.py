@@ -11,35 +11,35 @@ def run():
         if db.query(models.User).first():
             if not db.query(models.User).filter_by(email="patient@carelink.tn").first():
                 db.add(models.User(
-                    email="patient@carelink.tn", full_name="Nour Ben Salem",
+                    email="patient@carelink.tn", avatar_gender="M", full_name="Nour Ben Salem",
                     role="patient", hashed_password=security.hash_password("patient123")))
                 db.commit()
             return  # already seeded
 
         # ─── Users ────────────────────────────────────────────────────────
         admin = models.User(
-            email="admin@carelink.tn", full_name="Mariem Khalil",
+            email="admin@carelink.tn", avatar_gender="F", full_name="Mariem Khalil",
             role="admin", hashed_password=security.hash_password("admin123"))
         patient_demo = models.User(
-            email="patient@carelink.tn", full_name="Nour Ben Salem",
+            email="patient@carelink.tn", avatar_gender="M", full_name="Nour Ben Salem",
             role="patient", hashed_password=security.hash_password("patient123"))
         cardio = models.User(
-            email="salma@carelink.tn", full_name="Dr. Salma Riahi",
+            email="salma@carelink.tn", avatar_gender="F", full_name="Dr. Salma Riahi",
             role="doctor", specialty="Cardiologie",
             phone="+216 71 234 567", address="12 Av. Habib Bourguiba, Tunis",
             hashed_password=security.hash_password("doctor123"))
         neuro = models.User(
-            email="anis@carelink.tn", full_name="Dr. Anis Trabelsi",
+            email="anis@carelink.tn", avatar_gender="M", full_name="Dr. Anis Trabelsi",
             role="doctor", specialty="Neurologie",
             phone="+216 73 456 789", address="Rue Ibn Khaldoun, Sfax",
             hashed_password=security.hash_password("doctor123"))
         gp = models.User(
-            email="mehdi@carelink.tn", full_name="Dr. Mehdi Gharbi",
+            email="mehdi@carelink.tn", avatar_gender="M", full_name="Dr. Mehdi Gharbi",
             role="doctor", specialty="Médecine générale",
             phone="+216 75 678 901", address="Avenue de Carthage, Sousse",
             hashed_password=security.hash_password("doctor123"))
         radio = models.User(
-            email="ines@carelink.tn", full_name="Dr. Inès Boukadida",
+            email="ines@carelink.tn", avatar_gender="F", full_name="Dr. Inès Boukadida",
             role="doctor", specialty="Radiologie",
             phone="+216 74 321 098", address="Clinique Pasteur, Tunis",
             hashed_password=security.hash_password("doctor123"))
@@ -70,40 +70,34 @@ def run():
         patients = [
             models.Patient(first_name="Fatma",    last_name="Belhadj",
                 birth_date=date(1971, 4, 12), sex="F",
-                condition="HTA · suspicion arythmie", insurance_regime="CNAM",
+                condition="HTA · suspicion arythmie",
                 status="active", doctor_id=cardio.id),
             models.Patient(first_name="Youssef",  last_name="Mansour",
                 birth_date=date(1987, 9, 3), sex="M",
-                condition="Migraines chroniques · suivi neuro",
-                insurance_regime="STAR", status="exam", doctor_id=cardio.id),
+                condition="Migraines chroniques · suivi neuro", status="exam", doctor_id=cardio.id),
             models.Patient(first_name="Hela",     last_name="Khelifi",
                 birth_date=date(1997, 1, 21), sex="F",
                 condition="Diabète type 2 — suivi glycémique",
                 status="stable", doctor_id=cardio.id),
             models.Patient(first_name="Mohamed",  last_name="Ben Ali",
                 birth_date=date(1958, 7, 14), sex="M",
-                condition="Insuffisance cardiaque congestive",
-                insurance_regime="CNAM", status="active", doctor_id=cardio.id),
+                condition="Insuffisance cardiaque congestive", status="active", doctor_id=cardio.id),
             models.Patient(first_name="Amira",    last_name="Chaouachi",
                 birth_date=date(1983, 3, 28), sex="F",
-                condition="Hypertension artérielle essentielle",
-                insurance_regime="Allianz", status="active", doctor_id=cardio.id),
+                condition="Hypertension artérielle essentielle", status="active", doctor_id=cardio.id),
             models.Patient(first_name="Tarek",    last_name="Haddad",
                 birth_date=date(1975, 11, 5), sex="M",
-                condition="Arythmie — flutter auriculaire",
-                insurance_regime="GAT", status="active", doctor_id=cardio.id),
+                condition="Arythmie — flutter auriculaire", status="active", doctor_id=cardio.id),
             models.Patient(first_name="Sonia",    last_name="Mrad",
                 birth_date=date(1966, 6, 17), sex="F",
-                condition="Angine de poitrine stable",
-                insurance_regime="CNAM", status="stable", doctor_id=cardio.id),
+                condition="Angine de poitrine stable", status="stable", doctor_id=cardio.id),
             models.Patient(first_name="Khaled",   last_name="Bouchriha",
                 birth_date=date(1991, 2, 9), sex="M",
                 condition="Dyslipidémie — LDL élevé",
                 status="exam", doctor_id=cardio.id),
             models.Patient(first_name="Rim",      last_name="Zouari",
                 birth_date=date(1979, 8, 30), sex="F",
-                condition="Valvulopathie mitrale légère",
-                insurance_regime="STAR", status="active", doctor_id=cardio.id),
+                condition="Valvulopathie mitrale légère", status="active", doctor_id=cardio.id),
             models.Patient(first_name="Bilel",    last_name="Jomaa",
                 birth_date=date(2001, 12, 3), sex="M",
                 condition="Palpitations — investigation en cours",
@@ -283,111 +277,8 @@ def run():
                     "act": "Consultation cardiologique + ECG",
                     "date": date.today().strftime("%d/%m/%Y"),
                     "amount": "85 TND",
-                    "insurance": "CNAM",
                 })),
         ])
-
-        # ─── Insurance companies ──────────────────────────────────────────
-        cnam = models.InsuranceCompany(name="CNAM", regime="public")
-        star = models.InsuranceCompany(name="Assurances STAR", regime="private")
-        gat  = models.InsuranceCompany(name="GAT Assurances", regime="private")
-        db.add_all([cnam, star, gat])
-
-        # ─── Legacy subscriptions (admin view) ───────────────────────────
-        db.add_all([
-            models.Subscription(name="Cabinet Dr. Riahi", plan="Pro · annuel", seats=3,
-                status="active", renews_on=date(2027, 3, 14)),
-            models.Subscription(name="Dr. Anis Trabelsi", plan="Starter · mensuel", seats=1,
-                status="expiring", renews_on=date(2026, 6, 30)),
-            models.Subscription(name="Polyclinique Nord", plan="Entreprise", seats=21,
-                status="active", renews_on=date(2027, 1, 1)),
-            models.Subscription(name="Dr. Emna Bouzid", plan="Essai · 14 j", seats=1,
-                status="trial", renews_on=date(2026, 6, 22)),
-            models.Subscription(name="Cabinet Médical Al Amal", plan="Pro · mensuel", seats=5,
-                status="active", renews_on=date(2026, 8, 15)),
-            models.Subscription(name="Dr. Mehdi Gharbi", plan="Starter · mensuel", seats=1,
-                status="active", renews_on=date(2026, 7, 10)),
-        ])
-
-        # ─── Subscription plans ───────────────────────────────────────────
-        plan_starter = models.SubscriptionPlan(
-            slug="starter", name="Starter",
-            price_monthly=29.0, price_yearly=290.0,
-            max_patients=50, max_templates=5,
-            features=json.dumps([
-                "Jusqu'à 50 patients",
-                "5 modèles d'ordonnance",
-                "Dossier médical numérique",
-                "Documents médicaux de base",
-                "Support par email",
-            ]))
-        plan_pro = models.SubscriptionPlan(
-            slug="pro", name="Pro",
-            price_monthly=69.0, price_yearly=690.0,
-            max_patients=-1, max_templates=-1,
-            features=json.dumps([
-                "Patients illimités",
-                "Modèles illimités",
-                "Affectation IA prioritaire",
-                "OCR automatique des documents",
-                "Messagerie temps réel",
-                "Certificats & arrêts de travail",
-                "Support prioritaire",
-            ]))
-        plan_enterprise = models.SubscriptionPlan(
-            slug="enterprise", name="Entreprise",
-            price_monthly=149.0, price_yearly=1490.0,
-            max_patients=-1, max_templates=-1,
-            features=json.dumps([
-                "Tout Pro inclus",
-                "Multi-médecins (jusqu'à 20 sièges)",
-                "Tableau de bord administrateur",
-                "Statistiques avancées",
-                "Intégration CNAM / assurances",
-                "API & webhooks",
-                "Compte dédié & SLA 99.9%",
-            ]))
-        db.add_all([plan_starter, plan_pro, plan_enterprise])
-        db.commit()
-
-        # ─── Doctor subscriptions ─────────────────────────────────────────
-        db.add_all([
-            models.DoctorSubscription(
-                doctor_id=cardio.id, plan_id=plan_pro.id,
-                billing="yearly", status="active",
-                started_at=datetime(2026, 3, 14),
-                expires_at=date(2027, 3, 14), auto_renew=True),
-            models.DoctorSubscription(
-                doctor_id=neuro.id, plan_id=plan_starter.id,
-                billing="monthly", status="active",
-                started_at=datetime(2026, 5, 30),
-                expires_at=date(2026, 6, 30), auto_renew=True),
-            models.DoctorSubscription(
-                doctor_id=gp.id, plan_id=plan_starter.id,
-                billing="monthly", status="trial",
-                started_at=datetime(2026, 6, 15),
-                expires_at=date(2026, 6, 29), auto_renew=False),
-        ])
-
-        # ─── Payments (history) ───────────────────────────────────────────
-        payment_methods = ["konnect", "d17", "konnect", "orange_money", "konnect", "konnect", "d17"]
-        payment_data = [
-            (cardio.id, plan_pro.id,    690.0,  "Abonnement Pro — annuel 2026–2027",   -370),
-            (neuro.id,  plan_starter.id, 29.0,  "Abonnement Starter — juin 2026",       -30),
-            (gp.id,     plan_starter.id, 29.0,  "Abonnement Starter — essai 14j",       -14),
-            (cardio.id, plan_pro.id,    690.0,  "Abonnement Pro — annuel 2025–2026",   -735),
-            (neuro.id,  plan_starter.id, 29.0,  "Abonnement Starter — mai 2026",        -60),
-            (neuro.id,  plan_starter.id, 29.0,  "Abonnement Starter — avril 2026",      -90),
-            (radio.id,  plan_starter.id, 29.0,  "Abonnement Starter — mars 2026",      -120),
-        ]
-        for i, (did, pid, amt, desc, days) in enumerate(payment_data):
-            db.add(models.Payment(
-                doctor_id=did, plan_id=pid, amount=amt,
-                method=payment_methods[i], status="paid",
-                ref=f"KNT-2026-{1000 + i}",
-                description=desc,
-                created_at=datetime.utcnow() + timedelta(days=days),
-            ))
 
         # ─── Messages ────────────────────────────────────────────────────
         db.add_all([
@@ -404,7 +295,7 @@ def run():
         ])
 
         db.commit()
-        print("✅ Seed complete — 10 patients, 4 doctors, plans, subscriptions, payments.")
+        print("✅ Seed complete — 10 patients, 4 doctors.")
         print("   Logins: admin@carelink.tn/admin123 · salma@carelink.tn/doctor123 · "
               "patient@carelink.tn/patient123")
     finally:

@@ -1,3 +1,11 @@
+import { useState } from 'react';
+import portraits from '../assets/portraits.webp';
+import portraits2 from '../assets/portraits-2.webp';
+import portraits3 from '../assets/portraits-3.webp';
+import portraits4 from '../assets/portraits-4.webp';
+
+const sheets = [portraits, portraits2, portraits3, portraits4];
+
 // Lightweight inline-SVG icon set + UI helpers for Med'in Africa
 const S = { fill: 'none', stroke: 'currentColor', strokeWidth: 2, strokeLinecap: 'round', strokeLinejoin: 'round' };
 
@@ -160,14 +168,53 @@ const COLORS = [
 export const colorFor = (key = '') =>
   COLORS[[...String(key)].reduce((a, c) => a + c.charCodeAt(0), 0) % COLORS.length];
 
-export const Avatar = ({ name, size = 40, bg, className = '' }) => (
-  <span
-    className={`avatar ${className}`}
-    style={{ width: size, height: size, background: bg || colorFor(name), color: '#FDFBF5', fontSize: Math.round(size * 0.35) }}
-  >
-    {initials(name)}
-  </span>
-);
+// Center the painted circles inside their white gutters on the 3 × 2 sprite.
+const accents = { azure: '#2679cb', gold: '#e29a19', teal: '#008575', coral: '#e15b46', plum: '#9a4a88', indigo: '#5259b7' };
+const columns = { patient: 4, doctor: 50, doctor_pending: 50, admin: 95 };
+
+export function Avatar({ name = '', size = 40, bg, className = '', role, gender, variant = 1, accent, src }) {
+  const [failed, setFailed] = useState(null);
+  const style = { width: size, height: size, flexShrink: 0, borderRadius: '50%' };
+  if (Object.hasOwn(accents, accent)) {
+    style.boxShadow = '0 0 0 2px white, 0 0 0 4px ' + accents[accent];
+  }
+  if (src && src !== failed) {
+    return <img className={className} alt={name} src={src} onError={() => setFailed(src)}
+      style={{ ...style, objectFit: 'cover', display: 'block' }} />;
+  }
+  const column = columns[role];
+  const hasPortrait = Number.isInteger(column) && (gender === 'M' || gender === 'F');
+  const background = hasPortrait
+    ? `url("${sheets[variant - 1] || portraits}") ${column}% ${gender === 'F' ? 93 : 8}% / 350% 233.33% no-repeat`
+    : bg || colorFor(name);
+  return <span aria-hidden="true" className={`avatar ${className}`}
+    style={{ ...style, background, color: '#fff', fontSize: Math.round(size * 0.35) }}>
+    {!hasPortrait && initials(name)}
+  </span>;
+}
+
+export const DoctorAvatar = ({ size = 56, ...props }) => <Avatar {...props} role="doctor" size={size} />;
+
+export function PortraitPicker({ role, name, value = {}, onChange, disabled }) {
+  const { avatar_gender: selected, avatar_variant: number = 1 } = value;
+  return <fieldset className="portrait-picker" disabled={disabled}>
+    <legend>Avatar du profil</legend>
+    <button type="button" className="portrait-initials" aria-pressed={!selected}
+      onClick={() => onChange({ avatar_gender: null, avatar_variant: 1 })}>
+      <Avatar name={name || 'A B'} size={30} /> Initiales
+    </button>
+    {[['F', 'Femme'], ['M', 'Homme']].map(([gender, label]) =>
+      <div className="portrait-group" key={gender}>
+        <span>{label}</span>
+        {[1, 2, 3, 4].map(variant =>
+          <button key={variant} type="button" aria-label={label + ' ' + variant}
+            aria-pressed={gender === selected && variant === number}
+            onClick={() => onChange({ avatar_gender: gender, avatar_variant: variant })}>
+            <Avatar role={role} gender={gender} variant={variant} size={54} />
+          </button>)}
+      </div>)}
+  </fieldset>;
+}
 
 const CHIP_MAP = {
   active:      { class: 'chip-success', label: 'Actif' },
@@ -311,10 +358,10 @@ export const KPICard = ({ label, value, trend, icon, className = '' }) => (
 );
 
 // Section header component
-export const SectionHeader = ({ title, subtitle, action, className = '' }) => (
+export const SectionHeader = ({ id, title, subtitle, action, className = '' }) => (
   <div className={`section-header ${className}`}>
     <div>
-      <h2>{title}</h2>
+      <h2 id={id}>{title}</h2>
       {subtitle && <p className="sub">{subtitle}</p>}
     </div>
     {action && <div style={{ marginLeft: 'auto' }}>{action}</div>}

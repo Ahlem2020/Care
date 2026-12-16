@@ -1,5 +1,5 @@
 import { createContext, useContext, useEffect, useState } from 'react';
-import { api, getAccess, setTokens, clearTokens } from './api';
+import { api, setAccess, tryRefresh } from './api';
 
 export const dashboardPath = {
   admin: '/admin',
@@ -22,28 +22,31 @@ export function AuthProvider({ children }) {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    if (!getAccess()) { setLoading(false); return; }
-    api.me()
-      .then(setUser)
-      .catch(() => clearTokens())
-      .finally(() => setLoading(false));
+    (async () => {
+      try {
+        if (await tryRefresh()) setUser(await api.me());
+      } catch (_e) { /* no session */ }
+      setLoading(false);
+    })();
   }, []);
 
   const login = async (email, password) => {
     const res = await api.login(email, password);
-    setTokens(res.access_token, res.refresh_token);
+    setAccess(res.access_token);
     setUser(res.user);
     return res.user;
   };
 
+  const updateAvatar = async portrait => setUser(await api.updateAvatar(portrait));
+
   const logout = async () => {
     try { await api.logout(); } catch (_e) { /* ignore */ }
-    clearTokens();
+    setAccess(null);
     setUser(null);
     location.href = '/login';
   };
 
-  return <AuthCtx.Provider value={{ user, loading, login, logout }}>{children}</AuthCtx.Provider>;
+  return <AuthCtx.Provider value={{ user, loading, login, logout, updateAvatar }}>{children}</AuthCtx.Provider>;
 }
 
 export const useAuth = () => useContext(AuthCtx);

@@ -2,7 +2,7 @@ import json
 import re
 from datetime import datetime
 
-from fastapi import APIRouter, Depends, File, HTTPException, UploadFile
+from fastapi import APIRouter, Depends, File, HTTPException, Request, UploadFile
 from sqlalchemy.orm import Session
 
 from .. import models, schemas, security
@@ -14,7 +14,7 @@ router = APIRouter(prefix="/api/patients", tags=["patients"])
 
 # ---------------- Patients CRUD ----------------
 @router.get("", response_model=list[schemas.PatientOut])
-def list_patients(db: Session = Depends(get_db), user: models.User = Depends(security.get_current_user)):
+def list_patients(db: Session = Depends(get_db), user: models.User = Depends(security.require_doctor)):
     q = db.query(models.Patient)
     if user.role == "doctor":
         q = q.filter(models.Patient.doctor_id == user.id)
@@ -22,8 +22,8 @@ def list_patients(db: Session = Depends(get_db), user: models.User = Depends(sec
 
 
 @router.post("", response_model=schemas.PatientOut, status_code=201)
-def create_patient(data: schemas.PatientCreate, db: Session = Depends(get_db),
-                   user: models.User = Depends(security.get_current_user)):
+def create_patient(data: schemas.PatientCreate, request: Request, db: Session = Depends(get_db),
+                   user: models.User = Depends(security.require_doctor)):
     p = models.Patient(**data.model_dump(), doctor_id=user.id)
     db.add(p)
     db.commit()
@@ -32,6 +32,7 @@ def create_patient(data: schemas.PatientCreate, db: Session = Depends(get_db),
                                title="Création du dossier patient",
                                detail=f"Patient enregistré par {user.full_name}."))
     db.commit()
+    security.audit(db, user_id=user.id, action="patient.created", target=str(p.id), request=request)
     return p
 
 
@@ -45,24 +46,25 @@ def _get_patient(pid: int, db: Session, user: models.User) -> models.Patient:
 
 
 @router.get("/{pid}", response_model=schemas.PatientOut)
-def get_patient(pid: int, db: Session = Depends(get_db), user: models.User = Depends(security.get_current_user)):
+def get_patient(pid: int, db: Session = Depends(get_db), user: models.User = Depends(security.require_doctor)):
     return _get_patient(pid, db, user)
 
 
 @router.put("/{pid}", response_model=schemas.PatientOut)
-def update_patient(pid: int, data: schemas.PatientCreate, db: Session = Depends(get_db),
-                   user: models.User = Depends(security.get_current_user)):
+def update_patient(pid: int, data: schemas.PatientCreate, request: Request, db: Session = Depends(get_db),
+                   user: models.User = Depends(security.require_doctor)):
     p = _get_patient(pid, db, user)
     for k, v in data.model_dump().items():
         setattr(p, k, v)
     db.commit()
     db.refresh(p)
+    security.audit(db, user_id=user.id, action="patient.updated", target=str(pid), request=request)
     return p
 
 
 # ---------------- Clinical records ----------------
 @router.get("/{pid}/clinical", response_model=list[schemas.ClinicalOut])
-def list_clinical(pid: int, db: Session = Depends(get_db), user: models.User = Depends(security.get_current_user)):
+def list_clinical(pid: int, db: Session = Depends(get_db), user: models.User = Depends(security.require_doctor)):
     _get_patient(pid, db, user)
     return (db.query(models.ClinicalRecord)
             .filter(models.ClinicalRecord.patient_id == pid)
@@ -70,19 +72,20 @@ def list_clinical(pid: int, db: Session = Depends(get_db), user: models.User = D
 
 
 @router.post("/{pid}/clinical", response_model=schemas.ClinicalOut, status_code=201)
-def add_clinical(pid: int, data: schemas.ClinicalCreate, db: Session = Depends(get_db),
-                 user: models.User = Depends(security.get_current_user)):
+def add_clinical(pid: int, data: schemas.ClinicalCreate, request: Request, db: Session = Depends(get_db),
+                 user: models.User = Depends(security.require_doctor)):
     _get_patient(pid, db, user)
     rec = models.ClinicalRecord(patient_id=pid, **data.model_dump())
     db.add(rec)
     db.commit()
     db.refresh(rec)
+    security.audit(db, user_id=user.id, action="clinical.added", target=str(pid), request=request)
     return rec
 
 
 # ---------------- History (with draft system) ----------------
 @router.get("/{pid}/history", response_model=list[schemas.HistoryOut])
-def list_history(pid: int, db: Session = Depends(get_db), user: models.User = Depends(security.get_current_user)):
+def list_history(pid: int, db: Session = Depends(get_db), user: models.User = Depends(security.require_doctor)):
     _get_patient(pid, db, user)
     return (db.query(models.HistoryEntry)
             .filter(models.HistoryEntry.patient_id == pid)
@@ -90,19 +93,20 @@ def list_history(pid: int, db: Session = Depends(get_db), user: models.User = De
 
 
 @router.post("/{pid}/history", response_model=schemas.HistoryOut, status_code=201)
-def add_history(pid: int, data: schemas.HistoryCreate, db: Session = Depends(get_db),
-                user: models.User = Depends(security.get_current_user)):
+def add_history(pid: int, data: schemas.HistoryCreate, request: Request, db: Session = Depends(get_db),
+                user: models.User = Depends(security.require_doctor)):
     _get_patient(pid, db, user)
     h = models.HistoryEntry(patient_id=pid, author_id=user.id, **data.model_dump())
     db.add(h)
     db.commit()
     db.refresh(h)
+    security.audit(db, user_id=user.id, action="history.added", target=str(pid), request=request)
     return h
 
 
 @router.post("/{pid}/history/{hid}/finalize", response_model=schemas.HistoryOut)
-def finalize_draft(pid: int, hid: int, db: Session = Depends(get_db),
-                   user: models.User = Depends(security.get_current_user)):
+def finalize_draft(pid: int, hid: int, request: Request, db: Session = Depends(get_db),
+                   user: models.User = Depends(security.require_doctor)):
     _get_patient(pid, db, user)
     h = db.get(models.HistoryEntry, hid)
     if not h or h.patient_id != pid:
@@ -110,6 +114,7 @@ def finalize_draft(pid: int, hid: int, db: Session = Depends(get_db),
     h.is_draft = False
     db.commit()
     db.refresh(h)
+    security.audit(db, user_id=user.id, action="history.finalized", target=str(hid), request=request)
     return h
 
 
@@ -126,14 +131,14 @@ def _fake_ocr(filename: str) -> dict:
 
 
 @router.get("/{pid}/documents", response_model=list[schemas.DocumentOut])
-def list_documents(pid: int, db: Session = Depends(get_db), user: models.User = Depends(security.get_current_user)):
+def list_documents(pid: int, db: Session = Depends(get_db), user: models.User = Depends(security.require_doctor)):
     _get_patient(pid, db, user)
     return db.query(models.Document).filter(models.Document.patient_id == pid).all()
 
 
 @router.post("/{pid}/documents", response_model=schemas.DocumentOut, status_code=201)
-async def upload_document(pid: int, file: UploadFile = File(...), db: Session = Depends(get_db),
-                          user: models.User = Depends(security.get_current_user)):
+async def upload_document(pid: int, request: Request, file: UploadFile = File(...), db: Session = Depends(get_db),
+                          user: models.User = Depends(security.require_doctor)):
     _get_patient(pid, db, user)
     stored_path, original, _size = await save_upload(file, prefix=f"p{pid}")
     ocr = _fake_ocr(original)
@@ -142,26 +147,28 @@ async def upload_document(pid: int, file: UploadFile = File(...), db: Session = 
     db.add(doc)
     db.commit()
     db.refresh(doc)
+    security.audit(db, user_id=user.id, action="document.uploaded", target=str(pid), request=request)
     return doc
 
 
 # ---------------- Prescriptions ----------------
 @router.get("/{pid}/prescriptions", response_model=list[schemas.PrescriptionOut])
-def list_prescriptions(pid: int, db: Session = Depends(get_db), user: models.User = Depends(security.get_current_user)):
+def list_prescriptions(pid: int, db: Session = Depends(get_db), user: models.User = Depends(security.require_doctor)):
     _get_patient(pid, db, user)
     rows = db.query(models.Prescription).filter(models.Prescription.patient_id == pid).all()
     return [_rx_out(r) for r in rows]
 
 
 @router.post("/{pid}/prescriptions", response_model=schemas.PrescriptionOut, status_code=201)
-def add_prescription(pid: int, data: schemas.PrescriptionCreate, db: Session = Depends(get_db),
-                     user: models.User = Depends(security.get_current_user)):
+def add_prescription(pid: int, data: schemas.PrescriptionCreate, request: Request, db: Session = Depends(get_db),
+                     user: models.User = Depends(security.require_doctor)):
     _get_patient(pid, db, user)
     rx = models.Prescription(patient_id=pid, doctor_id=user.id, template_name=data.template_name,
                              lines=json.dumps(data.lines), is_draft=data.is_draft)
     db.add(rx)
     db.commit()
     db.refresh(rx)
+    security.audit(db, user_id=user.id, action="prescription.added", target=str(pid), request=request)
     return _rx_out(rx)
 
 

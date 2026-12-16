@@ -67,6 +67,10 @@ class SecurityHeadersMiddleware(BaseHTTPMiddleware):
         response.headers.setdefault(
             "Cross-Origin-Resource-Policy", "same-site"
         )
+        response.headers.setdefault(
+            "Content-Security-Policy",
+            "default-src 'none'; frame-ancestors 'none'; base-uri 'none'",
+        )
         if self.is_production:
             response.headers.setdefault(
                 "Strict-Transport-Security",

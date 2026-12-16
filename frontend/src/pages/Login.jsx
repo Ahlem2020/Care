@@ -1,7 +1,8 @@
 import { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { dashboardPath, useAuth } from '../auth';
 import { api } from '../api';
+import RegistrationPortrait from '../components/RegistrationPortrait';
 import { Icon } from '../components/ui';
 import doctor from '../assets/teleconsultation.webp';
 import family from '../assets/famille.webp';
@@ -31,8 +32,12 @@ export function PasswordField({ creating = false }) {
 }
 
 export default function Login({ register = false }) {
+  const [patientName, setPatientName] = useState('');
+  const [portrait, setPortrait] = useState({});
   const { login } = useAuth();
   const nav = useNavigate();
+  const { state } = useLocation();
+  const returnTo = /^\/medecin\/praticien-\d+$/.test(state?.returnTo) ? state.returnTo : null;
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
 
@@ -46,10 +51,10 @@ export default function Login({ register = false }) {
     setBusy(true);
     try {
       if (register) {
-        await api.register({ full_name: form.get('name').trim(), email, password });
+        await api.register({ full_name: form.get('name').trim(), email, password, ...portrait });
       }
       const user = await login(email, password);
-      nav(dashboardPath[user.role] || '/', { replace: true });
+      nav((user.role === 'patient' && returnTo) || dashboardPath[user.role] || '/', { replace: true, state: { mode: state?.mode, slot: state?.slot } });
     } catch (err) {
       setError(err instanceof TypeError ? 'Connexion au service impossible. Réessayez.' : err.message);
     } finally {
@@ -58,20 +63,21 @@ export default function Login({ register = false }) {
   }
 
   return (
-    <main className="access-page">
+    <main className={register ? "access-page access-register" : "access-page"}>
       <section className="access-panel">
         <Link className="access-logo" to="/"><Icon name="shield-check" size={27} />Med’in Africa</Link>
         <div className="access-content">
-          <h1>{register ? 'Mon compte patient' : 'Bienvenue'}</h1>
-          <p>{register ? 'Créez votre espace personnel gratuit.' : 'Connectez-vous à votre espace Med’in Africa.'}</p>
+          <h1>{register ? 'Créer mon compte' : 'Bienvenue'}</h1>
+          <p>{register ? 'Votre espace patient gratuit sur Med’in Africa.' : 'Connectez-vous à votre espace Med’in Africa.'}</p>
           <form onSubmit={submit} key={register ? 'signup' : 'login'} id="login-form">
             {register && <label className="access-field">Nom complet
-              <input name="name" autoComplete="name" minLength={2} maxLength={160} required />
+              <input name="name" placeholder="Prénom et nom" value={patientName} onChange={e => setPatientName(e.target.value)} autoComplete="name" minLength={2} maxLength={160} required />
             </label>}
             <label className="access-field">Adresse e-mail
               <input type="email" id="login-email" name="email" autoComplete="email" maxLength={160} required placeholder="vous@exemple.com" />
             </label>
             <PasswordField creating={register} />
+            {register && <RegistrationPortrait role="patient" name={patientName} value={portrait} onChange={setPortrait} />}
             {register && <p className="access-privacy">Consultez notre <Link to="/legal/confidentialite">politique de confidentialité</Link> avant de créer votre compte.</p>}
             {error && <p className="access-error" role="alert">{error}</p>}
             <button className="access-submit" disabled={busy}>
@@ -89,13 +95,13 @@ export default function Login({ register = false }) {
           </form>
           <p className="access-switch">
             {register ? 'Déjà inscrit ? ' : 'Nouveau patient ? '}
-            <Link to={register ? '/login' : '/register'}>{register ? 'Se connecter' : 'Créer un compte'}</Link>
+            <Link state={state} to={register ? '/login' : '/register'}>{register ? 'Se connecter' : 'Créer un compte'}</Link>
           </p>
           <Link className="access-doctor" to="/je-suis-medecin">Médecin bénévole · Préinscription <Icon name="arrow-right" size={16} /></Link>
         </div>
         <Link className="access-back" to="/"><Icon name="arrow-left" size={16} /> Retour à l’accueil</Link>
       </section>
-      <aside className="access-print">
+      <aside className={register ? "access-print access-family" : "access-print"}>
         <h2>{register ? 'Votre santé, à portée de main.' : 'Un médecin, où que vous soyez.'}</h2>
         <img src={register ? family : doctor} alt="" />
       </aside>

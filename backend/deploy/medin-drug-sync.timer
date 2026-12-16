@@ -1,0 +1,10 @@
+[Unit]
+Description=Weekly Med'in Africa medicines-registry refresh (MDC-03)
+
+[Timer]
+OnCalendar=Mon 03:30
+Persistent=true
+RandomizedDelaySec=15m
+
+[Install]
+WantedBy=timers.target

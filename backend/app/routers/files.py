@@ -35,7 +35,7 @@ def _serve(stored_path: str, download_name: str) -> FileResponse:
 @router.get("/documents/{doc_id}")
 def download_patient_document(doc_id: int,
                               db: Session = Depends(get_db),
-                              user: models.User = Depends(security.get_current_user)):
+                              user: models.User = Depends(security.require_doctor)):
     doc = db.get(models.Document, doc_id)
     if not doc:
         raise HTTPException(404, "Document introuvable")
@@ -44,14 +44,4 @@ def download_patient_document(doc_id: int,
         raise HTTPException(404, "Document introuvable")
     if user.role == "doctor" and patient.doctor_id != user.id:
         raise HTTPException(403, "Accès non autorisé")
-    return _serve(doc.stored_path, doc.filename or os.path.basename(doc.stored_path))
-
-
-@router.get("/insurance/{doc_id}")
-def download_insurance_document(doc_id: int,
-                                db: Session = Depends(get_db),
-                                user: models.User = Depends(security.get_current_user)):
-    doc = db.get(models.InsuranceDocument, doc_id)
-    if not doc:
-        raise HTTPException(404, "Document introuvable")
     return _serve(doc.stored_path, doc.filename or os.path.basename(doc.stored_path))

@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { api } from '../api';
 import { dashboardPath, useAuth } from '../auth';
+import RegistrationPortrait from '../components/RegistrationPortrait';
 import { Icon } from '../components/ui';
 import { PasswordField } from './Login';
 import doctor from '../assets/teleconsultation.webp';
@@ -18,6 +19,7 @@ const steps = ['Identité', 'Spécialité', 'Justificatifs', 'Confirmation'];
 const documents = ['Pièce d’identité', 'Diplôme de médecine', 'Attestation d’inscription à l’Ordre'];
 
 export default function DoctorSignup() {
+  const [preferences, setPreferences] = useState({});
   const [step, setStep] = useState(0);
   const [form, setForm] = useState({ name: '', email: '', specialty: '', ready: [] });
   const [error, setError] = useState('');
@@ -44,6 +46,7 @@ export default function DoctorSignup() {
     try {
       await api.register({
         account: 'applicant',
+        ...form.portrait,
         email: form.email.trim(),
         full_name: form.name.trim(),
         specialty: form.specialty,
@@ -101,6 +104,7 @@ export default function DoctorSignup() {
                 <strong>{form.name}</strong><span>{form.email}</span><span>{form.specialty}</span>
                 <button type="button" disabled={busy} onClick={() => changeStep(0)}>Modifier</button>
               </div>
+              <RegistrationPortrait role="doctor" preferences={preferences} onPreferencesChange={setPreferences} name={form.name} value={form.portrait} onChange={portrait => setForm({ ...form, portrait })} />
               <PasswordField creating />
               <label className="application-check"><input type="checkbox" required />
                 <span>J’accepte les <Link to="/legal/cgu" target="_blank">conditions d’utilisation</Link> et la <Link to="/legal/charte-ia" target="_blank">charte IA</Link>.</span>

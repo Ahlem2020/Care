@@ -1,24 +1,21 @@
-import { lazy, Suspense } from 'react';
-import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
+import { lazy, Suspense, useLayoutEffect } from 'react';
+import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import { AuthProvider, useAuth, dashboardPath } from './auth';
 import { ToastProvider } from './components/Toast';
 import Layout from './components/Layout';
+import { ContactsContext, useContacts } from './components/useContacts';
 import Landing from './pages/Landing';
 const Dashboard = lazy(() => import('./pages/Dashboard'));
 const Login = lazy(() => import('./pages/Login'));
-const adminPage = name => lazy(() => import('./pages/Admin').then(module => ({ default: module[name] })));
-const AdminDashboard = adminPage('AdminDashboard');
-const Subscribers = adminPage('Subscribers');
-const Users = adminPage('Users');
-const Insurance = adminPage('Insurance');
+const Users = lazy(() => import('./pages/Admin').then(module => ({ default: module.Users })));
 const Patients = lazy(() => import('./pages/Patients'));
 const PatientDetail = lazy(() => import('./pages/PatientDetail'));
 const AIAssign = lazy(() => import('./pages/AIAssign'));
+const Agenda = lazy(() => import('./pages/Agenda'));
+const Contacts = lazy(() => import('./pages/Contacts'));
 const Messages = lazy(() => import('./pages/Messages'));
 const Ordonnances = lazy(() => import('./pages/Ordonnances'));
 const MedicalDocs = lazy(() => import('./pages/MedicalDocs'));
-const Subscription = lazy(() => import('./pages/Subscription'));
-const Wallet = lazy(() => import('./pages/Wallet'));
 
 // New Med'in Africa pages
 const DoctorDirectory = lazy(() => import('./pages/DoctorDirectory'));
@@ -41,12 +38,29 @@ function Protected({ children, roles }) {
   return <Layout>{children}</Layout>;
 }
 
+function PageScroll() {
+  const { pathname, hash } = useLocation();
+  useLayoutEffect(() => {
+    if (!hash) window.scrollTo(0, 0);
+    else if (pathname === '/') document.getElementById(hash.slice(1))?.scrollIntoView();
+  }, [pathname, hash]);
+  return null;
+}
+
+function ContactNotifications({ children }) {
+  const { user } = useAuth();
+  const contacts = useContacts(user);
+  return <ContactsContext.Provider value={contacts}>{children}</ContactsContext.Provider>;
+}
+
 export default function App() {
   return (
     <AuthProvider>
       <ToastProvider>
+      <ContactNotifications>
       <BrowserRouter>
         <Suspense fallback={<div className="center" role="status">Chargement…</div>}>
+        <PageScroll />
         <Routes>
           {/* Public site (Persuade mode) */}
           <Route path="/" element={<Landing />} />
@@ -55,7 +69,6 @@ export default function App() {
           <Route path="/verifier-medicament" element={<DrugVerification />} />
           <Route path="/je-suis-medecin" element={<DoctorSignup />} />
           <Route path="/comment-ca-marche" element={<HowItWorks />} />
-          <Route path="/impact" element={<Impact />} />
           <Route path="/partenaires" element={<Partners />} />
           <Route path="/don" element={<Donate />} />
           <Route path="/blog" element={<Blog />} />
@@ -64,33 +77,32 @@ export default function App() {
 
           {/* Auth */}
           <Route path="/login" element={<Login />} />
-          <Route path="/register" element={<Login register />} />
-          {['patient', 'doctor', 'doctor_pending'].map(role => (
+          <Route path="/register" element={<Login key="register" register />} />
+          {['patient', 'doctor', 'doctor_pending', 'admin'].map(role => (
             <Route key={role} path={dashboardPath[role]} element={
               <Protected roles={[role]}><Dashboard /></Protected>
             } />
           ))}
 
-          {/* Admin (legacy CareLink - keep for now) */}
-          <Route path="/admin"              element={<Protected roles={['admin']}><AdminDashboard /></Protected>} />
-          <Route path="/admin/subscribers"  element={<Protected roles={['admin']}><Subscribers /></Protected>} />
+          {/* Platform back-office */}
           <Route path="/admin/users"        element={<Protected roles={['admin']}><Users /></Protected>} />
-          <Route path="/admin/insurance"    element={<Protected roles={['admin']}><Insurance /></Protected>} />
-          <Route path="/admin/wallet"       element={<Protected roles={['admin']}><Wallet /></Protected>} />
+          <Route path="/impact"             element={<Protected roles={['admin']}><Impact /></Protected>} />
 
-          {/* Doctor (legacy CareLink - keep for now) */}
+          {/* Doctor workspace */}
           <Route path="/patients"           element={<Protected roles={['doctor']}><Patients /></Protected>} />
           <Route path="/patients/:id"       element={<Protected roles={['doctor']}><PatientDetail /></Protected>} />
           <Route path="/ai"                 element={<Protected roles={['doctor']}><AIAssign /></Protected>} />
-          <Route path="/messages"           element={<Protected roles={['doctor']}><Messages /></Protected>} />
+          <Route path="/agenda" element={<Protected roles={['doctor','patient']}><Agenda /></Protected>} />
+          <Route path="/contacts"  element={<Protected roles={['doctor', 'patient']}><Contacts /></Protected>} />
+          <Route path="/messages"            element={<Protected roles={['doctor']}><Messages /></Protected>} />
           <Route path="/ordonnances"        element={<Protected roles={['doctor']}><Ordonnances /></Protected>} />
           <Route path="/documents"          element={<Protected roles={['doctor']}><MedicalDocs /></Protected>} />
-          <Route path="/subscription"       element={<Protected roles={['doctor']}><Subscription /></Protected>} />
 
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
         </Suspense>
       </BrowserRouter>
+      </ContactNotifications>
       </ToastProvider>
     </AuthProvider>
   );

@@ -1,34 +1,25 @@
 const BASE = (import.meta.env.VITE_API_URL || '').replace(/\/+$/, '');
 
-const ACCESS_KEY = 'cl_token';
-const REFRESH_KEY = 'cl_refresh';
+// Access token lives in memory only (never localStorage, never a cookie);
+// the refresh token is an httpOnly SameSite=Strict cookie set by the backend.
+let accessToken = null;
 
-export function getAccess()  { return localStorage.getItem(ACCESS_KEY); }
-export function getRefresh() { return localStorage.getItem(REFRESH_KEY); }
-export function setTokens(a, r) {
-  if (a) localStorage.setItem(ACCESS_KEY, a); else localStorage.removeItem(ACCESS_KEY);
-  if (r) localStorage.setItem(REFRESH_KEY, r); else localStorage.removeItem(REFRESH_KEY);
-}
-export function clearTokens() {
-  localStorage.removeItem(ACCESS_KEY);
-  localStorage.removeItem(REFRESH_KEY);
-}
+export function getAccess()  { return accessToken; }
+export function setAccess(a)  { accessToken = a || null; }
+export function clearTokens() { accessToken = null; }
 
 let refreshing = null;
 
-async function tryRefresh() {
+export async function tryRefresh() {
   if (refreshing) return refreshing;
-  const rt = getRefresh();
-  if (!rt) return null;
   refreshing = fetch(`${BASE}/api/auth/refresh`, {
     method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ refresh_token: rt }),
+    credentials: 'include',
   })
     .then(async (r) => {
       if (!r.ok) throw new Error('refresh_failed');
       const j = await r.json();
-      setTokens(j.access_token, j.refresh_token);
+      setAccess(j.access_token);
       return j.access_token;
     })
     .catch(() => null)
@@ -74,6 +65,16 @@ async function request(path, { method = 'GET', body, isForm = false } = {}) {
 }
 
 export const api = {
+  agenda: () => request('/appointments'),
+  available: id => request('/appointments/available/' + id),
+  publish: starts => request('/appointments', {method: 'POST', body: {starts}}),
+  book: (id, replace_id, doctor_id, start) => request('/appointments/' + id + '/book', {method:'POST', body:{replace_id, doctor_id, start}}),
+  cancelAppointment: (id, expected) => request('/appointments/' + id + (expected ? '?expected=' + expected : ''), {method:'DELETE'}),
+  directory: () => request('/contacts/directory'),
+  contacts: () => request('/contacts'),
+  contactHistory: (id, before) => request('/contacts/' + id + (before ? '?before=' + before : '')),
+  contactRead: (id, through) => request('/contacts/' + id + '/read/' + through, { method: 'POST' }),
+  contactSend: (id, kind, body = '') => request('/contacts/' + id, { method: 'POST', body: { kind, body } }),
   register: data => request('/auth/register', { method: 'POST', body: data }),
   modelStatus: () => request('/medgemma/status'),
   draftNotes: notes => request('/medgemma/draft', { method: 'POST', body: { notes } }),
@@ -96,6 +97,7 @@ export const api = {
     });
   },
   logout: () => request('/auth/logout', { method: 'POST' }),
+  updateAvatar: portrait => request('/auth/me/avatar', { method: 'PATCH', body: portrait }),
   me: () => request('/auth/me'),
 
   // patients
@@ -134,23 +136,21 @@ export const api = {
   stats: () => request('/admin/stats'),
   users: () => request('/admin/users'),
   createUser: (data) => request('/admin/users', { method: 'POST', body: data }),
-  subscriptions: () => request('/admin/subscriptions'),
-  insurance: () => request('/admin/insurance'),
-  insuranceDocs: (cid) => request(`/admin/insurance/${cid}/documents`),
-  wallet: () => request('/admin/wallet'),
-
-  // subscriptions (doctor)
-  plans: () => request('/subscriptions/plans'),
-  mySubscription: () => request('/subscriptions/me'),
-  myPayments: () => request('/subscriptions/payments/me'),
-  initiatePayment: (data) => request('/subscriptions/initiate-payment', { method: 'POST', body: data }),
-  cancelSubscription: () => request('/subscriptions/cancel', { method: 'POST' }),
-
+  verifyUser: (id, data) => request(`/admin/users/${id}/verification`, { method: 'POST', body: data }),
   // medical documents
   medicalDocs: () => request('/medical-docs'),
   createMedicalDoc: (data) => request('/medical-docs', { method: 'POST', body: data }),
   updateMedicalDoc: (id, data) => request(`/medical-docs/${id}`, { method: 'PUT', body: data }),
   deleteMedicalDoc: (id) => request(`/medical-docs/${id}`, { method: 'DELETE' }),
+
+  // drugs / medicine verification
+  drugMeta: () => request('/drugs/meta'),
+  drugSearch: ({ q, country = 'dz', limit = 12, offset = 0 }) => {
+    const params = new URLSearchParams({ q, country, limit: String(limit), offset: String(offset) });
+    return request(`/drugs/search?${params}`);
+  },
+  drugVerify: data => request('/drugs/verify', { method: 'POST', body: data }),
+  drugReport: formData => request('/drugs/reports', { method: 'POST', body: formData, isForm: true }),
 
   // messages
   conversation: (otherId) => request(`/messages/with/${otherId}`),

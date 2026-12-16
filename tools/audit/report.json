@@ -1,0 +1,6096 @@
+[
+  {
+    "name": "mobile-320",
+    "width": 320,
+    "height": 5068,
+    "dpr": 2,
+    "mobile": true,
+    "url": "/",
+    "viewport": 320,
+    "overflowX": 0,
+    "offenders": [],
+    "smallTargets": [
+      {
+        "el": "div.motion-landing > header.ml-nav > div.ml-wrap > a.ml-brand",
+        "label": "Med’in Africa",
+        "w": 150,
+        "h": 29
+      },
+      {
+        "el": "div.motion-landing > header.ml-nav > div.ml-wrap > a.ml-button",
+        "label": "Connexion",
+        "w": 86,
+        "h": 38
+      },
+      {
+        "el": "section.ml-hero > div.ml-wrap > form > button.ml-button",
+        "label": "Rechercher",
+        "w": 271,
+        "h": 44
+      },
+      {
+        "el": "section.ml-impact > div.ml-wrap > div.ml-impact-text > a.ml-more",
+        "label": "Voir les indicateurs",
+        "w": 169,
+        "h": 39
+      },
+      {
+        "el": "main > section.ml-doctors > div.ml-wrap > a.ml-more",
+        "label": "Voir tous les médecins",
+        "w": 193,
+        "h": 39
+      },
+      {
+        "el": "footer.ml-foot > div.ml-wrap > div > a.ml-brand",
+        "label": "Med’in Africa",
+        "w": 150,
+        "h": 29
+      },
+      {
+        "el": "footer.ml-foot > div.ml-wrap > div > a.ml-more",
+        "label": "Retour en haut ↑",
+        "w": 124,
+        "h": 39
+      },
+      {
+        "el": "footer.ml-foot > div.ml-wrap > div > a",
+        "label": "Annuaire des médecins",
+        "w": 155,
+        "h": 21
+      },
+      {
+        "el": "footer.ml-foot > div.ml-wrap > div > a",
+        "label": "Vérifier un médicament",
+        "w": 154,
+        "h": 21
+      },
+      {
+        "el": "footer.ml-foot > div.ml-wrap > div > a",
+        "label": "Devenir médecin",
+        "w": 111,
+        "h": 21
+      },
+      {
+        "el": "footer.ml-foot > div.ml-wrap > div > a",
+        "label": "Comment ça marche",
+        "w": 138,
+        "h": 21
+      },
+      {
+        "el": "footer.ml-foot > div.ml-wrap > div > a",
+        "label": "Impact",
+        "w": 45,
+        "h": 21
+      },
+      {
+        "el": "footer.ml-foot > div.ml-wrap > div > a",
+        "label": "Partenaires",
+        "w": 75,
+        "h": 21
+      },
+      {
+        "el": "footer.ml-foot > div.ml-wrap > div > a",
+        "label": "Blog santé",
+        "w": 70,
+        "h": 21
+      },
+      {
+        "el": "footer.ml-foot > div.ml-wrap > div > a",
+        "label": "Faire un don",
+        "w": 82,
+        "h": 21
+      },
+      {
+        "el": "footer.ml-foot > div.ml-wrap > div > a",
+        "label": "Mentions légales",
+        "w": 112,
+        "h": 21
+      },
+      {
+        "el": "footer.ml-foot > div.ml-wrap > div > a",
+        "label": "Confidentialité",
+        "w": 96,
+        "h": 21
+      },
+      {
+        "el": "footer.ml-foot > div.ml-wrap > div > a",
+        "label": "CGU",
+        "w": 31,
+        "h": 21
+      },
+      {
+        "el": "footer.ml-foot > div.ml-wrap > div > a",
+        "label": "Charte IA",
+        "w": 62,
+        "h": 21
+      }
+    ],
+    "lowContrast": [],
+    "h1": [
+      "Un médecin, à votre écoute."
+    ],
+    "headings": [
+      1,
+      2,
+      3,
+      3,
+      3,
+      2,
+      2,
+      3,
+      3,
+      3,
+      2
+    ],
+    "headingJump": null,
+    "landmarks": {
+      "main": 1,
+      "header": 1,
+      "footer": 1,
+      "nav": 1
+    },
+    "skipLink": true,
+    "mainTarget": true,
+    "imgNoAlt": [],
+    "imgNoDim": 8,
+    "inputsNoLabel": [],
+    "emptyLinks": [],
+    "minFont": 13,
+    "tinyTextCount": 0,
+    "bodyLineHeight": "24.8px",
+    "bodyFont": "Inter, sans-serif",
+    "maxMeasureChars": 18,
+    "horizontalScrollInside": [],
+    "brokenAnchorTargets": []
+  },
+  {
+    "name": "mobile-320",
+    "width": 320,
+    "height": 4347,
+    "dpr": 2,
+    "mobile": true,
+    "url": "/medecins",
+    "viewport": 320,
+    "overflowX": 0,
+    "offenders": [],
+    "smallTargets": [
+      {
+        "el": "div.doctor-directory.public-home > header.lp-nav.no-print > div.container.lp-nav-inner > a.lp-logo",
+        "label": "Med'in Africa - Accueil",
+        "w": 182,
+        "h": 36
+      },
+      {
+        "el": "div.doctor-directory.public-home > header.lp-nav.no-print > div.container.lp-nav-inner > button.lp-hamburger",
+        "label": "Ouvrir le menu",
+        "w": 40,
+        "h": 40
+      },
+      {
+        "el": "div.container > div.page-header-content > div > a.directory-home",
+        "label": "← Accueil",
+        "w": 72,
+        "h": 39
+      },
+      {
+        "el": "div.container > div.search-section > div.search-bar > input",
+        "label": "Rechercher par nom, spécialité, ville…",
+        "w": 234,
+        "h": 20
+      },
+      {
+        "el": "div.container > div.lp-footer-grid > div.lp-footer-brand > a.lp-logo.lp-footer-logo",
+        "label": "Med'in Africa - Accueil",
+        "w": 288,
+        "h": 36
+      },
+      {
+        "el": "div.container > div.lp-footer-grid > div.lp-footer-brand > a.lp-footer-action",
+        "label": "Soutenir le projet",
+        "w": 145,
+        "h": 23
+      },
+      {
+        "el": "footer.lp-footer.no-print > div.container > div.lp-footer-bottom > a",
+        "label": "Retour en haut",
+        "w": 90,
+        "h": 16
+      }
+    ],
+    "lowContrast": [
+      {
+        "el": "a.doctor-card-link > div.doctor-card-body > div.doctor-footer > span.chip.chip-success",
+        "text": "Disponible maintenant",
+        "ratio": 2.2,
+        "min": 4.5,
+        "size": 11.2,
+        "color": "rgb(31, 183, 124)"
+      },
+      {
+        "el": "a.doctor-card-link > div.doctor-card-body > div.doctor-footer > span.chip.chip-warn",
+        "text": "Sur rendez-vous",
+        "ratio": 3.21,
+        "min": 4.5,
+        "size": 11.2,
+        "color": "rgb(196, 118, 0)"
+      },
+      {
+        "el": "a.doctor-card-link > div.doctor-card-body > div.doctor-footer > span.chip.chip-success",
+        "text": "Disponible maintenant",
+        "ratio": 2.2,
+        "min": 4.5,
+        "size": 11.2,
+        "color": "rgb(31, 183, 124)"
+      },
+      {
+        "el": "a.doctor-card-link > div.doctor-card-body > div.doctor-footer > span.chip.chip-success",
+        "text": "Disponible maintenant",
+        "ratio": 2.2,
+        "min": 4.5,
+        "size": 11.2,
+        "color": "rgb(31, 183, 124)"
+      },
+      {
+        "el": "a.doctor-card-link > div.doctor-card-body > div.doctor-footer > span.chip.chip-warn",
+        "text": "Sur rendez-vous",
+        "ratio": 3.21,
+        "min": 4.5,
+        "size": 11.2,
+        "color": "rgb(196, 118, 0)"
+      },
+      {
+        "el": "a.doctor-card-link > div.doctor-card-body > div.doctor-footer > span.chip.chip-success",
+        "text": "Disponible maintenant",
+        "ratio": 2.2,
+        "min": 4.5,
+        "size": 11.2,
+        "color": "rgb(31, 183, 124)"
+      }
+    ],
+    "h1": [
+      "Trouver un médecin"
+    ],
+    "headings": [
+      1,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      4,
+      4,
+      4,
+      4
+    ],
+    "headingJump": "h2 -> h4",
+    "landmarks": {
+      "main": 1,
+      "header": 2,
+      "footer": 1,
+      "nav": 2
+    },
+    "skipLink": true,
+    "mainTarget": true,
+    "imgNoAlt": [],
+    "imgNoDim": 3,
+    "inputsNoLabel": [],
+    "emptyLinks": [],
+    "minFont": 11.2,
+    "tinyTextCount": 6,
+    "bodyLineHeight": "22.5px",
+    "bodyFont": "Inter, sans-serif",
+    "maxMeasureChars": 22,
+    "horizontalScrollInside": [],
+    "brokenAnchorTargets": []
+  },
+  {
+    "name": "mobile-320",
+    "width": 320,
+    "height": 2024,
+    "dpr": 2,
+    "mobile": true,
+    "url": "/verifier-medicament",
+    "viewport": 320,
+    "overflowX": 0,
+    "offenders": [],
+    "smallTargets": [
+      {
+        "el": "div.drug-verification.public-home > header.lp-nav.no-print > div.container.lp-nav-inner > a.lp-logo",
+        "label": "Med'in Africa - Accueil",
+        "w": 182,
+        "h": 36
+      },
+      {
+        "el": "div.drug-verification.public-home > header.lp-nav.no-print > div.container.lp-nav-inner > button.lp-hamburger",
+        "label": "Ouvrir le menu",
+        "w": 40,
+        "h": 40
+      },
+      {
+        "el": "main.container > section.card.verification-form > div.form-actions > button.btn.btn-secondary",
+        "label": "DEMO-001",
+        "w": 246,
+        "h": 41
+      },
+      {
+        "el": "main.container > section.card.verification-form > div.form-actions > button.btn.btn-secondary",
+        "label": "DEMO-002",
+        "w": 246,
+        "h": 41
+      },
+      {
+        "el": "main.container > section.card.verification-form > div.form-actions > button.btn.btn-secondary",
+        "label": "DEMO-003",
+        "w": 246,
+        "h": 41
+      },
+      {
+        "el": "section.card.verification-form > form.verification-form-fields > label.field > input.field-input",
+        "label": "INPUT",
+        "w": 246,
+        "h": 44
+      },
+      {
+        "el": "section.card.verification-form > form.verification-form-fields > div.form-actions > button.btn.btn-primary",
+        "label": "Simuler la vérification",
+        "w": 246,
+        "h": 41
+      },
+      {
+        "el": "section.card.verification-form > form.verification-form-fields > div.form-actions > button.btn.btn-ghost",
+        "label": "Effacer",
+        "w": 246,
+        "h": 41
+      },
+      {
+        "el": "div.container > div.lp-footer-grid > div.lp-footer-brand > a.lp-logo.lp-footer-logo",
+        "label": "Med'in Africa - Accueil",
+        "w": 288,
+        "h": 36
+      },
+      {
+        "el": "div.container > div.lp-footer-grid > div.lp-footer-brand > a.lp-footer-action",
+        "label": "Soutenir le projet",
+        "w": 145,
+        "h": 23
+      },
+      {
+        "el": "footer.lp-footer.no-print > div.container > div.lp-footer-bottom > a",
+        "label": "Retour en haut",
+        "w": 90,
+        "h": 16
+      }
+    ],
+    "lowContrast": [],
+    "h1": [
+      "Vérifier un médicament"
+    ],
+    "headings": [
+      1,
+      2,
+      4,
+      4,
+      4,
+      4
+    ],
+    "headingJump": "h2 -> h4",
+    "landmarks": {
+      "main": 1,
+      "header": 2,
+      "footer": 1,
+      "nav": 2
+    },
+    "skipLink": true,
+    "mainTarget": true,
+    "imgNoAlt": [],
+    "imgNoDim": 0,
+    "inputsNoLabel": [],
+    "emptyLinks": [],
+    "minFont": 13,
+    "tinyTextCount": 0,
+    "bodyLineHeight": "22.5px",
+    "bodyFont": "Inter, sans-serif",
+    "maxMeasureChars": 22,
+    "horizontalScrollInside": [],
+    "brokenAnchorTargets": []
+  },
+  {
+    "name": "mobile-320",
+    "width": 320,
+    "height": 747,
+    "dpr": 2,
+    "mobile": true,
+    "url": "/je-suis-medecin",
+    "viewport": 320,
+    "overflowX": 0,
+    "offenders": [],
+    "smallTargets": [
+      {
+        "el": "div > main.access-page.application-page > section.access-panel > a.access-logo",
+        "label": "Med’in Africa",
+        "w": 282,
+        "h": 27
+      },
+      {
+        "el": "div > main.access-page.application-page > section.access-panel > a.access-back",
+        "label": "Retour à l’accueil",
+        "w": 282,
+        "h": 21
+      }
+    ],
+    "lowContrast": [],
+    "h1": [
+      "Devenir médecin bénévole"
+    ],
+    "headings": [
+      1,
+      2,
+      2
+    ],
+    "headingJump": null,
+    "landmarks": {
+      "main": 1,
+      "header": 0,
+      "footer": 0,
+      "nav": 0
+    },
+    "skipLink": false,
+    "mainTarget": true,
+    "imgNoAlt": [],
+    "imgNoDim": 1,
+    "inputsNoLabel": [],
+    "emptyLinks": [],
+    "minFont": 0,
+    "tinyTextCount": 4,
+    "bodyLineHeight": "24px",
+    "bodyFont": "Inter, sans-serif",
+    "maxMeasureChars": 19,
+    "horizontalScrollInside": [],
+    "brokenAnchorTargets": []
+  },
+  {
+    "name": "mobile-320",
+    "width": 320,
+    "height": 9870,
+    "dpr": 2,
+    "mobile": true,
+    "url": "/comment-ca-marche",
+    "viewport": 320,
+    "overflowX": 0,
+    "offenders": [],
+    "smallTargets": [
+      {
+        "el": "div.how-it-works > header.page-header.no-print > div.container > a.back-link",
+        "label": "Accueil",
+        "w": 94,
+        "h": 36
+      }
+    ],
+    "lowContrast": [
+      {
+        "el": "div.journey-timeline > article.journey-step > div.step-marker > span.step-number",
+        "text": "01",
+        "ratio": 1.72,
+        "min": 4.5,
+        "size": 18,
+        "color": "rgb(240, 164, 0)"
+      },
+      {
+        "el": "div.journey-timeline > article.journey-step > div.step-marker > span.step-number",
+        "text": "02",
+        "ratio": 1.72,
+        "min": 4.5,
+        "size": 18,
+        "color": "rgb(240, 164, 0)"
+      },
+      {
+        "el": "div.journey-timeline > article.journey-step > div.step-marker > span.step-number",
+        "text": "03",
+        "ratio": 1.72,
+        "min": 4.5,
+        "size": 18,
+        "color": "rgb(240, 164, 0)"
+      },
+      {
+        "el": "div.journey-timeline > article.journey-step > div.step-marker > span.step-number",
+        "text": "04",
+        "ratio": 1.72,
+        "min": 4.5,
+        "size": 18,
+        "color": "rgb(240, 164, 0)"
+      },
+      {
+        "el": "div.journey-timeline > article.journey-step > div.step-marker > span.step-number",
+        "text": "05",
+        "ratio": 1.72,
+        "min": 4.5,
+        "size": 18,
+        "color": "rgb(240, 164, 0)"
+      },
+      {
+        "el": "div.journey-timeline > article.journey-step > div.step-marker > span.step-number",
+        "text": "06",
+        "ratio": 1.72,
+        "min": 4.5,
+        "size": 18,
+        "color": "rgb(240, 164, 0)"
+      },
+      {
+        "el": "div.journey-timeline > article.journey-step > div.step-marker > span.step-number",
+        "text": "07",
+        "ratio": 1.72,
+        "min": 4.5,
+        "size": 18,
+        "color": "rgb(240, 164, 0)"
+      },
+      {
+        "el": "article.card.journey-card > div.card-body > div.journey-step-header > span.journey-step-number",
+        "text": "01",
+        "ratio": 1.72,
+        "min": 4.5,
+        "size": 15,
+        "color": "rgb(240, 164, 0)"
+      },
+      {
+        "el": "article.card.journey-card > div.card-body > div.journey-step-header > span.journey-step-number",
+        "text": "02",
+        "ratio": 1.72,
+        "min": 4.5,
+        "size": 15,
+        "color": "rgb(240, 164, 0)"
+      },
+      {
+        "el": "article.card.journey-card > div.card-body > div.journey-step-header > span.journey-step-number",
+        "text": "03",
+        "ratio": 1.72,
+        "min": 4.5,
+        "size": 15,
+        "color": "rgb(240, 164, 0)"
+      },
+      {
+        "el": "article.card.journey-card > div.card-body > div.journey-step-header > span.journey-step-number",
+        "text": "04",
+        "ratio": 1.72,
+        "min": 4.5,
+        "size": 15,
+        "color": "rgb(240, 164, 0)"
+      },
+      {
+        "el": "article.card.journey-card > div.card-body > div.journey-step-header > span.journey-step-number",
+        "text": "05",
+        "ratio": 1.72,
+        "min": 4.5,
+        "size": 15,
+        "color": "rgb(240, 164, 0)"
+      },
+      {
+        "el": "article.card.journey-card > div.card-body > div.journey-step-header > span.journey-step-number",
+        "text": "06",
+        "ratio": 1.72,
+        "min": 4.5,
+        "size": 15,
+        "color": "rgb(240, 164, 0)"
+      }
+    ],
+    "h1": [
+      "Comment ça marche"
+    ],
+    "headings": [
+      1,
+      2,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      2,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      2,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      2,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      2
+    ],
+    "headingJump": null,
+    "landmarks": {
+      "main": 1,
+      "header": 1,
+      "footer": 1,
+      "nav": 0
+    },
+    "skipLink": true,
+    "mainTarget": true,
+    "imgNoAlt": [],
+    "imgNoDim": 0,
+    "inputsNoLabel": [],
+    "emptyLinks": [],
+    "minFont": 13,
+    "tinyTextCount": 0,
+    "bodyLineHeight": "22.5px",
+    "bodyFont": "Inter, sans-serif",
+    "maxMeasureChars": 22,
+    "horizontalScrollInside": [],
+    "brokenAnchorTargets": []
+  },
+  {
+    "name": "mobile-320",
+    "width": 320,
+    "height": 6224,
+    "dpr": 2,
+    "mobile": true,
+    "url": "/impact",
+    "viewport": 320,
+    "overflowX": 0,
+    "offenders": [],
+    "smallTargets": [
+      {
+        "el": "div.impact > header.page-header.no-print > div.container > a.back-link",
+        "label": "Accueil",
+        "w": 94,
+        "h": 36
+      },
+      {
+        "el": "div.grid-3 > article.card > div.card-body > button.btn.btn-ghost",
+        "label": "Télécharger le dernier rapport",
+        "w": 216,
+        "h": 34
+      },
+      {
+        "el": "div.grid-3 > article.card > div.card-body > button.btn.btn-ghost",
+        "label": "Voir le dernier audit",
+        "w": 160,
+        "h": 34
+      },
+      {
+        "el": "div.grid-3 > article.card > div.card-body > button.btn.btn-ghost",
+        "label": "Voir la gouvernance",
+        "w": 162,
+        "h": 34
+      }
+    ],
+    "lowContrast": [
+      {
+        "el": "section > div.grid-4 > div.kpi-card > div.kpi-trend.up",
+        "text": "+12 ce mois",
+        "ratio": 2.23,
+        "min": 4.5,
+        "size": 11.2,
+        "color": "rgb(31, 183, 124)"
+      },
+      {
+        "el": "section > div.grid-4 > div.kpi-card > div.kpi-trend.up",
+        "text": "+342 ce mois",
+        "ratio": 2.23,
+        "min": 4.5,
+        "size": 11.2,
+        "color": "rgb(31, 183, 124)"
+      },
+      {
+        "el": "section > div.grid-4 > div.kpi-card > div.kpi-trend.up",
+        "text": "+287 ce mois",
+        "ratio": 2.23,
+        "min": 4.5,
+        "size": 11.2,
+        "color": "rgb(31, 183, 124)"
+      },
+      {
+        "el": "section > div.grid-4 > div.kpi-card > div.kpi-trend.up",
+        "text": "Sénégal, Côte d'Ivoire",
+        "ratio": 2.23,
+        "min": 4.5,
+        "size": 11.2,
+        "color": "rgb(31, 183, 124)"
+      },
+      {
+        "el": "section > div.grid-4 > div.kpi-card > div.kpi-trend.up",
+        "text": "+1 203 ce mois",
+        "ratio": 2.23,
+        "min": 4.5,
+        "size": 11.2,
+        "color": "rgb(31, 183, 124)"
+      },
+      {
+        "el": "section > div.grid-4 > div.kpi-card > div.kpi-trend.up",
+        "text": "5 ce mois",
+        "ratio": 2.23,
+        "min": 4.5,
+        "size": 11.2,
+        "color": "rgb(31, 183, 124)"
+      },
+      {
+        "el": "section > div.grid-4 > div.kpi-card > div.kpi-trend.up",
+        "text": "+156 h ce mois",
+        "ratio": 2.23,
+        "min": 4.5,
+        "size": 11.2,
+        "color": "rgb(31, 183, 124)"
+      },
+      {
+        "el": "section > div.grid-4 > div.kpi-card > div.kpi-trend.up",
+        "text": "Stable",
+        "ratio": 2.23,
+        "min": 4.5,
+        "size": 11.2,
+        "color": "rgb(31, 183, 124)"
+      },
+      {
+        "el": "table.table > thead > tr > th",
+        "text": "Pays",
+        "ratio": 4.13,
+        "min": 4.5,
+        "size": 11.2,
+        "color": "rgb(90, 112, 102)"
+      },
+      {
+        "el": "table.table > thead > tr > th",
+        "text": "Médecins",
+        "ratio": 4.13,
+        "min": 4.5,
+        "size": 11.2,
+        "color": "rgb(90, 112, 102)"
+      },
+      {
+        "el": "table.table > thead > tr > th",
+        "text": "Consultations",
+        "ratio": 4.13,
+        "min": 4.5,
+        "size": 11.2,
+        "color": "rgb(90, 112, 102)"
+      },
+      {
+        "el": "table.table > thead > tr > th",
+        "text": "Patients",
+        "ratio": 4.13,
+        "min": 4.5,
+        "size": 11.2,
+        "color": "rgb(90, 112, 102)"
+      },
+      {
+        "el": "table.table > thead > tr > th",
+        "text": "Cas d'usage",
+        "ratio": 4.13,
+        "min": 4.5,
+        "size": 11.2,
+        "color": "rgb(90, 112, 102)"
+      },
+      {
+        "el": "table.table > thead > tr > th",
+        "text": "Utilisations",
+        "ratio": 4.13,
+        "min": 4.5,
+        "size": 11.2,
+        "color": "rgb(90, 112, 102)"
+      },
+      {
+        "el": "table.table > thead > tr > th",
+        "text": "Taux acceptation",
+        "ratio": 4.13,
+        "min": 4.5,
+        "size": 11.2,
+        "color": "rgb(90, 112, 102)"
+      }
+    ],
+    "h1": [
+      "Tableau de bord d'impact"
+    ],
+    "headings": [
+      1,
+      2,
+      2,
+      3,
+      3,
+      2,
+      3,
+      3,
+      3,
+      3,
+      2,
+      3,
+      3,
+      3,
+      2
+    ],
+    "headingJump": null,
+    "landmarks": {
+      "main": 1,
+      "header": 1,
+      "footer": 1,
+      "nav": 0
+    },
+    "skipLink": true,
+    "mainTarget": true,
+    "imgNoAlt": [],
+    "imgNoDim": 0,
+    "inputsNoLabel": [],
+    "emptyLinks": [],
+    "minFont": 11.2,
+    "tinyTextCount": 31,
+    "bodyLineHeight": "22.5px",
+    "bodyFont": "Inter, sans-serif",
+    "maxMeasureChars": 22,
+    "horizontalScrollInside": [
+      "body"
+    ],
+    "brokenAnchorTargets": []
+  },
+  {
+    "name": "mobile-320",
+    "width": 320,
+    "height": 6849,
+    "dpr": 2,
+    "mobile": true,
+    "url": "/partenaires",
+    "viewport": 320,
+    "overflowX": 0,
+    "offenders": [],
+    "smallTargets": [
+      {
+        "el": "div.partners > header.page-header.no-print > div.container > a.back-link",
+        "label": "Accueil",
+        "w": 94,
+        "h": 36
+      }
+    ],
+    "lowContrast": [
+      {
+        "el": "div.partners-grid > article.card.partner-card > div.card-body > span.partner-type.technical",
+        "text": "Technique",
+        "ratio": 1.72,
+        "min": 4.5,
+        "size": 11.2,
+        "color": "rgb(240, 164, 0)"
+      },
+      {
+        "el": "div.partners-grid > article.card.partner-card > div.card-body > span.partner-type.technical",
+        "text": "Technique",
+        "ratio": 1.72,
+        "min": 4.5,
+        "size": 11.2,
+        "color": "rgb(240, 164, 0)"
+      },
+      {
+        "el": "div.partners-grid > article.card.partner-card > div.card-body > span.partner-type.technical",
+        "text": "Technique",
+        "ratio": 1.72,
+        "min": 4.5,
+        "size": 11.2,
+        "color": "rgb(240, 164, 0)"
+      },
+      {
+        "el": "div.partners-grid > article.card.partner-card > div.card-body > span.partner-type.technical",
+        "text": "Technique",
+        "ratio": 1.72,
+        "min": 4.5,
+        "size": 11.2,
+        "color": "rgb(240, 164, 0)"
+      },
+      {
+        "el": "div.partners-grid > article.card.partner-card > div.card-body > span.partner-type.technical",
+        "text": "Technique",
+        "ratio": 1.72,
+        "min": 4.5,
+        "size": 11.2,
+        "color": "rgb(240, 164, 0)"
+      },
+      {
+        "el": "div.partners-grid > article.card.partner-card > div.card-body > span.partner-type.technical",
+        "text": "Technique",
+        "ratio": 1.72,
+        "min": 4.5,
+        "size": 11.2,
+        "color": "rgb(240, 164, 0)"
+      },
+      {
+        "el": "div.partners-grid > article.card.partner-card > div.card-body > span.partner-type.financial",
+        "text": "Financier",
+        "ratio": 2.2,
+        "min": 4.5,
+        "size": 11.2,
+        "color": "rgb(31, 183, 124)"
+      },
+      {
+        "el": "div.partners-grid > article.card.partner-card > div.card-body > span.partner-type.financial",
+        "text": "Financier",
+        "ratio": 2.2,
+        "min": 4.5,
+        "size": 11.2,
+        "color": "rgb(31, 183, 124)"
+      },
+      {
+        "el": "div.partners-grid > article.card.partner-card > div.card-body > span.partner-type.financial",
+        "text": "Financier",
+        "ratio": 2.2,
+        "min": 4.5,
+        "size": 11.2,
+        "color": "rgb(31, 183, 124)"
+      },
+      {
+        "el": "div.partners-grid > article.card.partner-card > div.card-body > span.partner-type.financial",
+        "text": "Financier",
+        "ratio": 2.2,
+        "min": 4.5,
+        "size": 11.2,
+        "color": "rgb(31, 183, 124)"
+      },
+      {
+        "el": "div.transparency-content > div > p > a",
+        "text": "GitHub",
+        "ratio": 1.81,
+        "min": 4.5,
+        "size": 13,
+        "color": "rgb(240, 164, 0)"
+      },
+      {
+        "el": "div.partners-grid > article.card.partner-card > div.card-body > span.partner-type.academic",
+        "text": "Académique",
+        "ratio": 3.21,
+        "min": 4.5,
+        "size": 11.2,
+        "color": "rgb(196, 118, 0)"
+      },
+      {
+        "el": "div.partners-grid > article.card.partner-card > div.card-body > span.partner-type.academic",
+        "text": "Académique",
+        "ratio": 3.21,
+        "min": 4.5,
+        "size": 11.2,
+        "color": "rgb(196, 118, 0)"
+      },
+      {
+        "el": "div.partners-grid > article.card.partner-card > div.card-body > span.partner-type.academic",
+        "text": "Académique",
+        "ratio": 3.21,
+        "min": 4.5,
+        "size": 11.2,
+        "color": "rgb(196, 118, 0)"
+      }
+    ],
+    "h1": [
+      "Nos partenaires"
+    ],
+    "headings": [
+      1,
+      2,
+      3,
+      3,
+      3,
+      3,
+      3,
+      2,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      2,
+      3,
+      3,
+      3,
+      3,
+      4,
+      2,
+      3,
+      3,
+      3,
+      2,
+      3,
+      3,
+      3,
+      3,
+      3,
+      2,
+      3
+    ],
+    "headingJump": null,
+    "landmarks": {
+      "main": 1,
+      "header": 1,
+      "footer": 1,
+      "nav": 0
+    },
+    "skipLink": true,
+    "mainTarget": true,
+    "imgNoAlt": [],
+    "imgNoDim": 0,
+    "inputsNoLabel": [],
+    "emptyLinks": [],
+    "minFont": 11.2,
+    "tinyTextCount": 41,
+    "bodyLineHeight": "22.5px",
+    "bodyFont": "Inter, sans-serif",
+    "maxMeasureChars": 22,
+    "horizontalScrollInside": [],
+    "brokenAnchorTargets": []
+  },
+  {
+    "name": "mobile-320",
+    "width": 320,
+    "height": 6151,
+    "dpr": 2,
+    "mobile": true,
+    "url": "/don",
+    "viewport": 320,
+    "overflowX": 0,
+    "offenders": [],
+    "smallTargets": [
+      {
+        "el": "div.donate > header.page-header.no-print > div.container > a.back-link",
+        "label": "Accueil",
+        "w": 94,
+        "h": 36
+      },
+      {
+        "el": "div.card-body > div.frequency-options > label.frequency-option.selected > input",
+        "label": "once",
+        "w": 13,
+        "h": 13
+      },
+      {
+        "el": "div.card-body > div.frequency-options > label.frequency-option > input",
+        "label": "monthly",
+        "w": 13,
+        "h": 13
+      }
+    ],
+    "lowContrast": [
+      {
+        "el": "section > div.grid-4 > div.kpi-card > div.kpi-trend.up",
+        "text": "+23% vs 2023",
+        "ratio": 2.23,
+        "min": 4.5,
+        "size": 11.2,
+        "color": "rgb(31, 183, 124)"
+      },
+      {
+        "el": "section > div.grid-4 > div.kpi-card > div.kpi-trend.up",
+        "text": "+412 ce mois",
+        "ratio": 2.23,
+        "min": 4.5,
+        "size": 11.2,
+        "color": "rgb(31, 183, 124)"
+      },
+      {
+        "el": "section > div.grid-4 > div.kpi-card > div.kpi-trend.up",
+        "text": "Stable",
+        "ratio": 2.23,
+        "min": 4.5,
+        "size": 11.2,
+        "color": "rgb(31, 183, 124)"
+      },
+      {
+        "el": "section > div.grid-4 > div.kpi-card > div.kpi-trend.up",
+        "text": "Optimisé -12%",
+        "ratio": 2.23,
+        "min": 4.5,
+        "size": 11.2,
+        "color": "rgb(31, 183, 124)"
+      },
+      {
+        "el": "div.card-body > ul.commitments-list > li > a",
+        "text": "GitHub",
+        "ratio": 1.63,
+        "min": 4.5,
+        "size": 15,
+        "color": "rgb(240, 164, 0)"
+      },
+      {
+        "el": "article.card.testimonial-card > div.card-body > div.testimonial-header > div.avatar",
+        "text": "AB",
+        "ratio": 1.72,
+        "min": 4.5,
+        "size": 13,
+        "color": "rgb(240, 164, 0)"
+      },
+      {
+        "el": "article.card.testimonial-card > div.card-body > div.testimonial-header > div.avatar",
+        "text": "FS",
+        "ratio": 1.72,
+        "min": 4.5,
+        "size": 13,
+        "color": "rgb(240, 164, 0)"
+      },
+      {
+        "el": "article.card.testimonial-card > div.card-body > div.testimonial-header > div.avatar",
+        "text": "PK",
+        "ratio": 1.72,
+        "min": 4.5,
+        "size": 13,
+        "color": "rgb(240, 164, 0)"
+      }
+    ],
+    "h1": [
+      "Soutenir Med'in Africa"
+    ],
+    "headings": [
+      1,
+      2,
+      2,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      4,
+      2,
+      4,
+      4,
+      2,
+      2,
+      3,
+      3,
+      3
+    ],
+    "headingJump": "h2 -> h4",
+    "landmarks": {
+      "main": 1,
+      "header": 1,
+      "footer": 1,
+      "nav": 0
+    },
+    "skipLink": true,
+    "mainTarget": true,
+    "imgNoAlt": [],
+    "imgNoDim": 0,
+    "inputsNoLabel": [],
+    "emptyLinks": [],
+    "minFont": 11.2,
+    "tinyTextCount": 6,
+    "bodyLineHeight": "22.5px",
+    "bodyFont": "Inter, sans-serif",
+    "maxMeasureChars": 22,
+    "horizontalScrollInside": [
+      "body"
+    ],
+    "brokenAnchorTargets": []
+  },
+  {
+    "name": "mobile-320",
+    "width": 320,
+    "height": 5897,
+    "dpr": 2,
+    "mobile": true,
+    "url": "/blog",
+    "viewport": 320,
+    "overflowX": 0,
+    "offenders": [],
+    "smallTargets": [
+      {
+        "el": "div.blog > header.page-header.no-print > div.container > a.back-link",
+        "label": "Accueil",
+        "w": 94,
+        "h": 36
+      },
+      {
+        "el": "div.filters-row > div.search-wrapper > div.search-bar > input",
+        "label": "INPUT",
+        "w": 192,
+        "h": 20
+      },
+      {
+        "el": "article.card.blog-post > div.card-body > h3 > a",
+        "label": "Vérifier un médicament : mode d'emploi complet",
+        "w": 214,
+        "h": 44
+      }
+    ],
+    "lowContrast": [
+      {
+        "el": "div.featured-grid > div.featured-content > div.post-meta > span.post-category",
+        "text": "Lancement",
+        "ratio": 1.72,
+        "min": 4.5,
+        "size": 11.2,
+        "color": "rgb(240, 164, 0)"
+      },
+      {
+        "el": "article.card.blog-post > div.card-body > div.post-meta > span.post-category",
+        "text": "IA & Santé",
+        "ratio": 1.72,
+        "min": 4.5,
+        "size": 11.2,
+        "color": "rgb(240, 164, 0)"
+      },
+      {
+        "el": "article.card.blog-post > div.card-body > div.post-author > span.avatar",
+        "text": "KD",
+        "ratio": 3.54,
+        "min": 4.5,
+        "size": 13,
+        "color": "rgb(255, 255, 255)"
+      },
+      {
+        "el": "article.card.blog-post > div.card-body > div.post-meta > span.post-category",
+        "text": "Sécurité",
+        "ratio": 1.72,
+        "min": 4.5,
+        "size": 11.2,
+        "color": "rgb(240, 164, 0)"
+      },
+      {
+        "el": "article.card.blog-post > div.card-body > div.post-author > span.avatar",
+        "text": "FK",
+        "ratio": 2.97,
+        "min": 4.5,
+        "size": 13,
+        "color": "rgb(255, 255, 255)"
+      },
+      {
+        "el": "article.card.blog-post > div.card-body > div.post-meta > span.post-category",
+        "text": "Guide pratique",
+        "ratio": 1.72,
+        "min": 4.5,
+        "size": 11.2,
+        "color": "rgb(240, 164, 0)"
+      },
+      {
+        "el": "article.card.blog-post > div.card-body > div.post-author > span.avatar",
+        "text": "ÉT",
+        "ratio": 2.21,
+        "min": 4.5,
+        "size": 13,
+        "color": "rgb(255, 255, 255)"
+      },
+      {
+        "el": "article.card.blog-post > div.card-body > div.post-meta > span.post-category",
+        "text": "Éthique",
+        "ratio": 1.72,
+        "min": 4.5,
+        "size": 11.2,
+        "color": "rgb(240, 164, 0)"
+      },
+      {
+        "el": "article.card.blog-post > div.card-body > div.post-meta > span.post-category",
+        "text": "Sécurité",
+        "ratio": 1.72,
+        "min": 4.5,
+        "size": 11.2,
+        "color": "rgb(240, 164, 0)"
+      },
+      {
+        "el": "article.card.blog-post > div.card-body > div.post-meta > span.post-category",
+        "text": "Témoignages",
+        "ratio": 1.72,
+        "min": 4.5,
+        "size": 11.2,
+        "color": "rgb(240, 164, 0)"
+      },
+      {
+        "el": "article.card.blog-post > div.card-body > div.post-author > span.avatar",
+        "text": "ÉI",
+        "ratio": 2.21,
+        "min": 4.5,
+        "size": 13,
+        "color": "rgb(255, 255, 255)"
+      },
+      {
+        "el": "article.card.blog-post > div.card-body > div.post-meta > span.post-category",
+        "text": "Guide pratique",
+        "ratio": 1.72,
+        "min": 4.5,
+        "size": 11.2,
+        "color": "rgb(240, 164, 0)"
+      },
+      {
+        "el": "article.card.blog-post > div.card-body > div.post-author > span.avatar",
+        "text": "SB",
+        "ratio": 3.54,
+        "min": 4.5,
+        "size": 13,
+        "color": "rgb(255, 255, 255)"
+      }
+    ],
+    "h1": [
+      "Blog santé"
+    ],
+    "headings": [
+      1,
+      2,
+      2,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3
+    ],
+    "headingJump": null,
+    "landmarks": {
+      "main": 1,
+      "header": 1,
+      "footer": 1,
+      "nav": 0
+    },
+    "skipLink": true,
+    "mainTarget": true,
+    "imgNoAlt": [],
+    "imgNoDim": 8,
+    "inputsNoLabel": [],
+    "emptyLinks": [],
+    "minFont": 11.2,
+    "tinyTextCount": 32,
+    "bodyLineHeight": "22.5px",
+    "bodyFont": "Inter, sans-serif",
+    "maxMeasureChars": 22,
+    "horizontalScrollInside": [],
+    "brokenAnchorTargets": []
+  },
+  {
+    "name": "mobile-320",
+    "width": 320,
+    "height": 1767,
+    "dpr": 2,
+    "mobile": true,
+    "url": "/legal/mentions",
+    "viewport": 320,
+    "overflowX": 0,
+    "offenders": [],
+    "smallTargets": [
+      {
+        "el": "div.legal > header.page-header.no-print > div.container > a.back-link",
+        "label": "Accueil",
+        "w": 94,
+        "h": 36
+      }
+    ],
+    "lowContrast": [
+      {
+        "el": "div.card-body > div > p > a",
+        "text": "github.com/medinafrica",
+        "ratio": 1.81,
+        "min": 4.5,
+        "size": 13,
+        "color": "rgb(240, 164, 0)"
+      },
+      {
+        "el": "div.card-body > div > p > a",
+        "text": "contact@medinafrica.org",
+        "ratio": 1.81,
+        "min": 4.5,
+        "size": 13,
+        "color": "rgb(240, 164, 0)"
+      },
+      {
+        "el": "div.card-body > div > p > a",
+        "text": "dpo@medinafrica.org",
+        "ratio": 1.81,
+        "min": 4.5,
+        "size": 13,
+        "color": "rgb(240, 164, 0)"
+      }
+    ],
+    "h1": [
+      "Mentions légales"
+    ],
+    "headings": [
+      1,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3
+    ],
+    "headingJump": "h1 -> h3",
+    "landmarks": {
+      "main": 1,
+      "header": 1,
+      "footer": 1,
+      "nav": 1
+    },
+    "skipLink": true,
+    "mainTarget": true,
+    "imgNoAlt": [],
+    "imgNoDim": 0,
+    "inputsNoLabel": [],
+    "emptyLinks": [],
+    "minFont": 13,
+    "tinyTextCount": 0,
+    "bodyLineHeight": "22.5px",
+    "bodyFont": "Inter, sans-serif",
+    "maxMeasureChars": 22,
+    "horizontalScrollInside": [],
+    "brokenAnchorTargets": []
+  },
+  {
+    "name": "mobile-320",
+    "width": 320,
+    "height": 720,
+    "dpr": 2,
+    "mobile": true,
+    "url": "/login",
+    "viewport": 320,
+    "overflowX": 0,
+    "offenders": [],
+    "smallTargets": [
+      {
+        "el": "div > main.access-page > section.access-panel > a.access-logo",
+        "label": "Med’in Africa",
+        "w": 282,
+        "h": 27
+      },
+      {
+        "el": "div.access-content > form > details.access-demos > summary",
+        "label": "Comptes de démonstration",
+        "w": 282,
+        "h": 21
+      },
+      {
+        "el": "div.access-content > form > details.access-demos > button",
+        "label": "BUTTON",
+        "w": 83,
+        "h": 41
+      },
+      {
+        "el": "div.access-content > form > details.access-demos > button",
+        "label": "BUTTON",
+        "w": 121,
+        "h": 41
+      },
+      {
+        "el": "div.access-content > form > details.access-demos > button",
+        "label": "BUTTON",
+        "w": 72,
+        "h": 41
+      },
+      {
+        "el": "main.access-page > section.access-panel > div.access-content > a.access-doctor",
+        "label": "Médecin bénévole · Préinscription",
+        "w": 282,
+        "h": 21
+      },
+      {
+        "el": "div > main.access-page > section.access-panel > a.access-back",
+        "label": "Retour à l’accueil",
+        "w": 282,
+        "h": 21
+      }
+    ],
+    "lowContrast": [],
+    "h1": [
+      "Bienvenue"
+    ],
+    "headings": [
+      1,
+      2
+    ],
+    "headingJump": null,
+    "landmarks": {
+      "main": 1,
+      "header": 0,
+      "footer": 0,
+      "nav": 0
+    },
+    "skipLink": false,
+    "mainTarget": true,
+    "imgNoAlt": [],
+    "imgNoDim": 1,
+    "inputsNoLabel": [],
+    "emptyLinks": [
+      "div.access-content > form > details.access-demos > button",
+      "div.access-content > form > details.access-demos > button",
+      "div.access-content > form > details.access-demos > button"
+    ],
+    "minFont": 14,
+    "tinyTextCount": 0,
+    "bodyLineHeight": "24px",
+    "bodyFont": "Inter, sans-serif",
+    "maxMeasureChars": 19,
+    "horizontalScrollInside": [],
+    "brokenAnchorTargets": []
+  },
+  {
+    "name": "mobile-390",
+    "width": 390,
+    "height": 4994,
+    "dpr": 2,
+    "mobile": true,
+    "url": "/",
+    "viewport": 390,
+    "overflowX": 0,
+    "offenders": [],
+    "smallTargets": [
+      {
+        "el": "div.motion-landing > header.ml-nav > div.ml-wrap > a.ml-brand",
+        "label": "Med’in Africa",
+        "w": 150,
+        "h": 29
+      },
+      {
+        "el": "div.motion-landing > header.ml-nav > div.ml-wrap > a.ml-button",
+        "label": "Connexion",
+        "w": 96,
+        "h": 40
+      },
+      {
+        "el": "section.ml-hero > div.ml-wrap > form > input",
+        "label": "Nom, spécialité ou ville",
+        "w": 218,
+        "h": 24
+      },
+      {
+        "el": "section.ml-hero > div.ml-wrap > form > button.ml-button",
+        "label": "Rechercher",
+        "w": 101,
+        "h": 44
+      },
+      {
+        "el": "section.ml-impact > div.ml-wrap > div.ml-impact-text > a.ml-more",
+        "label": "Voir les indicateurs",
+        "w": 169,
+        "h": 39
+      },
+      {
+        "el": "main > section.ml-doctors > div.ml-wrap > a.ml-more",
+        "label": "Voir tous les médecins",
+        "w": 193,
+        "h": 39
+      },
+      {
+        "el": "footer.ml-foot > div.ml-wrap > div > a.ml-brand",
+        "label": "Med’in Africa",
+        "w": 150,
+        "h": 29
+      },
+      {
+        "el": "footer.ml-foot > div.ml-wrap > div > a.ml-more",
+        "label": "Retour en haut ↑",
+        "w": 124,
+        "h": 39
+      },
+      {
+        "el": "footer.ml-foot > div.ml-wrap > div > a",
+        "label": "Annuaire des médecins",
+        "w": 155,
+        "h": 21
+      },
+      {
+        "el": "footer.ml-foot > div.ml-wrap > div > a",
+        "label": "Vérifier un médicament",
+        "w": 154,
+        "h": 21
+      },
+      {
+        "el": "footer.ml-foot > div.ml-wrap > div > a",
+        "label": "Devenir médecin",
+        "w": 111,
+        "h": 21
+      },
+      {
+        "el": "footer.ml-foot > div.ml-wrap > div > a",
+        "label": "Comment ça marche",
+        "w": 138,
+        "h": 21
+      },
+      {
+        "el": "footer.ml-foot > div.ml-wrap > div > a",
+        "label": "Impact",
+        "w": 45,
+        "h": 21
+      },
+      {
+        "el": "footer.ml-foot > div.ml-wrap > div > a",
+        "label": "Partenaires",
+        "w": 75,
+        "h": 21
+      },
+      {
+        "el": "footer.ml-foot > div.ml-wrap > div > a",
+        "label": "Blog santé",
+        "w": 70,
+        "h": 21
+      },
+      {
+        "el": "footer.ml-foot > div.ml-wrap > div > a",
+        "label": "Faire un don",
+        "w": 82,
+        "h": 21
+      },
+      {
+        "el": "footer.ml-foot > div.ml-wrap > div > a",
+        "label": "Mentions légales",
+        "w": 112,
+        "h": 21
+      },
+      {
+        "el": "footer.ml-foot > div.ml-wrap > div > a",
+        "label": "Confidentialité",
+        "w": 96,
+        "h": 21
+      },
+      {
+        "el": "footer.ml-foot > div.ml-wrap > div > a",
+        "label": "CGU",
+        "w": 31,
+        "h": 21
+      },
+      {
+        "el": "footer.ml-foot > div.ml-wrap > div > a",
+        "label": "Charte IA",
+        "w": 62,
+        "h": 21
+      }
+    ],
+    "lowContrast": [],
+    "h1": [
+      "Un médecin, à votre écoute."
+    ],
+    "headings": [
+      1,
+      2,
+      3,
+      3,
+      3,
+      2,
+      2,
+      3,
+      3,
+      3,
+      2
+    ],
+    "headingJump": null,
+    "landmarks": {
+      "main": 1,
+      "header": 1,
+      "footer": 1,
+      "nav": 1
+    },
+    "skipLink": true,
+    "mainTarget": true,
+    "imgNoAlt": [],
+    "imgNoDim": 8,
+    "inputsNoLabel": [],
+    "emptyLinks": [],
+    "minFont": 13,
+    "tinyTextCount": 0,
+    "bodyLineHeight": "24.8px",
+    "bodyFont": "Inter, sans-serif",
+    "maxMeasureChars": 22,
+    "horizontalScrollInside": [],
+    "brokenAnchorTargets": []
+  },
+  {
+    "name": "mobile-390",
+    "width": 390,
+    "height": 4255,
+    "dpr": 2,
+    "mobile": true,
+    "url": "/medecins",
+    "viewport": 390,
+    "overflowX": 0,
+    "offenders": [],
+    "smallTargets": [
+      {
+        "el": "div.doctor-directory.public-home > header.lp-nav.no-print > div.container.lp-nav-inner > a.lp-logo",
+        "label": "Med'in Africa - Accueil",
+        "w": 182,
+        "h": 36
+      },
+      {
+        "el": "div.doctor-directory.public-home > header.lp-nav.no-print > div.container.lp-nav-inner > button.lp-hamburger",
+        "label": "Ouvrir le menu",
+        "w": 40,
+        "h": 40
+      },
+      {
+        "el": "div.container > div.page-header-content > div > a.directory-home",
+        "label": "← Accueil",
+        "w": 73,
+        "h": 39
+      },
+      {
+        "el": "div.container > div.search-section > div.search-bar > input",
+        "label": "Rechercher par nom, spécialité, ville…",
+        "w": 304,
+        "h": 20
+      },
+      {
+        "el": "div.container > div.lp-footer-grid > div.lp-footer-brand > a.lp-logo.lp-footer-logo",
+        "label": "Med'in Africa - Accueil",
+        "w": 358,
+        "h": 36
+      },
+      {
+        "el": "div.container > div.lp-footer-grid > div.lp-footer-brand > a.lp-footer-action",
+        "label": "Soutenir le projet",
+        "w": 146,
+        "h": 23
+      },
+      {
+        "el": "footer.lp-footer.no-print > div.container > div.lp-footer-bottom > a",
+        "label": "Retour en haut",
+        "w": 91,
+        "h": 16
+      }
+    ],
+    "lowContrast": [
+      {
+        "el": "a.doctor-card-link > div.doctor-card-body > div.doctor-footer > span.chip.chip-success",
+        "text": "Disponible maintenant",
+        "ratio": 2.2,
+        "min": 4.5,
+        "size": 11.4,
+        "color": "rgb(31, 183, 124)"
+      },
+      {
+        "el": "a.doctor-card-link > div.doctor-card-body > div.doctor-footer > span.chip.chip-warn",
+        "text": "Sur rendez-vous",
+        "ratio": 3.21,
+        "min": 4.5,
+        "size": 11.4,
+        "color": "rgb(196, 118, 0)"
+      },
+      {
+        "el": "a.doctor-card-link > div.doctor-card-body > div.doctor-footer > span.chip.chip-success",
+        "text": "Disponible maintenant",
+        "ratio": 2.2,
+        "min": 4.5,
+        "size": 11.4,
+        "color": "rgb(31, 183, 124)"
+      },
+      {
+        "el": "a.doctor-card-link > div.doctor-card-body > div.doctor-footer > span.chip.chip-success",
+        "text": "Disponible maintenant",
+        "ratio": 2.2,
+        "min": 4.5,
+        "size": 11.4,
+        "color": "rgb(31, 183, 124)"
+      },
+      {
+        "el": "a.doctor-card-link > div.doctor-card-body > div.doctor-footer > span.chip.chip-warn",
+        "text": "Sur rendez-vous",
+        "ratio": 3.21,
+        "min": 4.5,
+        "size": 11.4,
+        "color": "rgb(196, 118, 0)"
+      },
+      {
+        "el": "a.doctor-card-link > div.doctor-card-body > div.doctor-footer > span.chip.chip-success",
+        "text": "Disponible maintenant",
+        "ratio": 2.2,
+        "min": 4.5,
+        "size": 11.4,
+        "color": "rgb(31, 183, 124)"
+      }
+    ],
+    "h1": [
+      "Trouver un médecin"
+    ],
+    "headings": [
+      1,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      4,
+      4,
+      4,
+      4
+    ],
+    "headingJump": "h2 -> h4",
+    "landmarks": {
+      "main": 1,
+      "header": 2,
+      "footer": 1,
+      "nav": 2
+    },
+    "skipLink": true,
+    "mainTarget": true,
+    "imgNoAlt": [],
+    "imgNoDim": 3,
+    "inputsNoLabel": [],
+    "emptyLinks": [],
+    "minFont": 11.4,
+    "tinyTextCount": 6,
+    "bodyLineHeight": "22.8281px",
+    "bodyFont": "Inter, sans-serif",
+    "maxMeasureChars": 27,
+    "horizontalScrollInside": [],
+    "brokenAnchorTargets": []
+  },
+  {
+    "name": "mobile-390",
+    "width": 390,
+    "height": 1960,
+    "dpr": 2,
+    "mobile": true,
+    "url": "/verifier-medicament",
+    "viewport": 390,
+    "overflowX": 0,
+    "offenders": [],
+    "smallTargets": [
+      {
+        "el": "div.drug-verification.public-home > header.lp-nav.no-print > div.container.lp-nav-inner > a.lp-logo",
+        "label": "Med'in Africa - Accueil",
+        "w": 182,
+        "h": 36
+      },
+      {
+        "el": "div.drug-verification.public-home > header.lp-nav.no-print > div.container.lp-nav-inner > button.lp-hamburger",
+        "label": "Ouvrir le menu",
+        "w": 40,
+        "h": 40
+      },
+      {
+        "el": "main.container > section.card.verification-form > div.form-actions > button.btn.btn-secondary",
+        "label": "DEMO-001",
+        "w": 316,
+        "h": 41
+      },
+      {
+        "el": "main.container > section.card.verification-form > div.form-actions > button.btn.btn-secondary",
+        "label": "DEMO-002",
+        "w": 316,
+        "h": 41
+      },
+      {
+        "el": "main.container > section.card.verification-form > div.form-actions > button.btn.btn-secondary",
+        "label": "DEMO-003",
+        "w": 316,
+        "h": 41
+      },
+      {
+        "el": "section.card.verification-form > form.verification-form-fields > label.field > input.field-input",
+        "label": "INPUT",
+        "w": 316,
+        "h": 44
+      },
+      {
+        "el": "section.card.verification-form > form.verification-form-fields > div.form-actions > button.btn.btn-primary",
+        "label": "Simuler la vérification",
+        "w": 316,
+        "h": 41
+      },
+      {
+        "el": "section.card.verification-form > form.verification-form-fields > div.form-actions > button.btn.btn-ghost",
+        "label": "Effacer",
+        "w": 316,
+        "h": 41
+      },
+      {
+        "el": "div.container > div.lp-footer-grid > div.lp-footer-brand > a.lp-logo.lp-footer-logo",
+        "label": "Med'in Africa - Accueil",
+        "w": 358,
+        "h": 36
+      },
+      {
+        "el": "div.container > div.lp-footer-grid > div.lp-footer-brand > a.lp-footer-action",
+        "label": "Soutenir le projet",
+        "w": 146,
+        "h": 23
+      },
+      {
+        "el": "footer.lp-footer.no-print > div.container > div.lp-footer-bottom > a",
+        "label": "Retour en haut",
+        "w": 91,
+        "h": 16
+      }
+    ],
+    "lowContrast": [],
+    "h1": [
+      "Vérifier un médicament"
+    ],
+    "headings": [
+      1,
+      2,
+      4,
+      4,
+      4,
+      4
+    ],
+    "headingJump": "h2 -> h4",
+    "landmarks": {
+      "main": 1,
+      "header": 2,
+      "footer": 1,
+      "nav": 2
+    },
+    "skipLink": true,
+    "mainTarget": true,
+    "imgNoAlt": [],
+    "imgNoDim": 0,
+    "inputsNoLabel": [],
+    "emptyLinks": [],
+    "minFont": 13.2,
+    "tinyTextCount": 0,
+    "bodyLineHeight": "22.8281px",
+    "bodyFont": "Inter, sans-serif",
+    "maxMeasureChars": 27,
+    "horizontalScrollInside": [],
+    "brokenAnchorTargets": []
+  },
+  {
+    "name": "mobile-390",
+    "width": 390,
+    "height": 844,
+    "dpr": 2,
+    "mobile": true,
+    "url": "/je-suis-medecin",
+    "viewport": 390,
+    "overflowX": 0,
+    "offenders": [],
+    "smallTargets": [
+      {
+        "el": "div > main.access-page.application-page > section.access-panel > a.access-logo",
+        "label": "Med’in Africa",
+        "w": 343,
+        "h": 27
+      },
+      {
+        "el": "div > main.access-page.application-page > section.access-panel > a.access-back",
+        "label": "Retour à l’accueil",
+        "w": 343,
+        "h": 21
+      }
+    ],
+    "lowContrast": [],
+    "h1": [
+      "Devenir médecin bénévole"
+    ],
+    "headings": [
+      1,
+      2,
+      2
+    ],
+    "headingJump": null,
+    "landmarks": {
+      "main": 1,
+      "header": 0,
+      "footer": 0,
+      "nav": 0
+    },
+    "skipLink": false,
+    "mainTarget": true,
+    "imgNoAlt": [],
+    "imgNoDim": 1,
+    "inputsNoLabel": [],
+    "emptyLinks": [],
+    "minFont": 0,
+    "tinyTextCount": 4,
+    "bodyLineHeight": "24.35px",
+    "bodyFont": "Inter, sans-serif",
+    "maxMeasureChars": 23,
+    "horizontalScrollInside": [],
+    "brokenAnchorTargets": []
+  },
+  {
+    "name": "mobile-390",
+    "width": 390,
+    "height": 8851,
+    "dpr": 2,
+    "mobile": true,
+    "url": "/comment-ca-marche",
+    "viewport": 390,
+    "overflowX": 0,
+    "offenders": [],
+    "smallTargets": [
+      {
+        "el": "div.how-it-works > header.page-header.no-print > div.container > a.back-link",
+        "label": "Accueil",
+        "w": 95,
+        "h": 36
+      }
+    ],
+    "lowContrast": [
+      {
+        "el": "div.journey-timeline > article.journey-step > div.step-marker > span.step-number",
+        "text": "01",
+        "ratio": 1.72,
+        "min": 4.5,
+        "size": 18.4,
+        "color": "rgb(240, 164, 0)"
+      },
+      {
+        "el": "div.journey-timeline > article.journey-step > div.step-marker > span.step-number",
+        "text": "02",
+        "ratio": 1.72,
+        "min": 4.5,
+        "size": 18.4,
+        "color": "rgb(240, 164, 0)"
+      },
+      {
+        "el": "div.journey-timeline > article.journey-step > div.step-marker > span.step-number",
+        "text": "03",
+        "ratio": 1.72,
+        "min": 4.5,
+        "size": 18.4,
+        "color": "rgb(240, 164, 0)"
+      },
+      {
+        "el": "div.journey-timeline > article.journey-step > div.step-marker > span.step-number",
+        "text": "04",
+        "ratio": 1.72,
+        "min": 4.5,
+        "size": 18.4,
+        "color": "rgb(240, 164, 0)"
+      },
+      {
+        "el": "div.journey-timeline > article.journey-step > div.step-marker > span.step-number",
+        "text": "05",
+        "ratio": 1.72,
+        "min": 4.5,
+        "size": 18.4,
+        "color": "rgb(240, 164, 0)"
+      },
+      {
+        "el": "div.journey-timeline > article.journey-step > div.step-marker > span.step-number",
+        "text": "06",
+        "ratio": 1.72,
+        "min": 4.5,
+        "size": 18.4,
+        "color": "rgb(240, 164, 0)"
+      },
+      {
+        "el": "div.journey-timeline > article.journey-step > div.step-marker > span.step-number",
+        "text": "07",
+        "ratio": 1.72,
+        "min": 4.5,
+        "size": 18.4,
+        "color": "rgb(240, 164, 0)"
+      },
+      {
+        "el": "article.card.journey-card > div.card-body > div.journey-step-header > span.journey-step-number",
+        "text": "01",
+        "ratio": 1.72,
+        "min": 4.5,
+        "size": 15.2,
+        "color": "rgb(240, 164, 0)"
+      },
+      {
+        "el": "article.card.journey-card > div.card-body > div.journey-step-header > span.journey-step-number",
+        "text": "02",
+        "ratio": 1.72,
+        "min": 4.5,
+        "size": 15.2,
+        "color": "rgb(240, 164, 0)"
+      },
+      {
+        "el": "article.card.journey-card > div.card-body > div.journey-step-header > span.journey-step-number",
+        "text": "03",
+        "ratio": 1.72,
+        "min": 4.5,
+        "size": 15.2,
+        "color": "rgb(240, 164, 0)"
+      },
+      {
+        "el": "article.card.journey-card > div.card-body > div.journey-step-header > span.journey-step-number",
+        "text": "04",
+        "ratio": 1.72,
+        "min": 4.5,
+        "size": 15.2,
+        "color": "rgb(240, 164, 0)"
+      },
+      {
+        "el": "article.card.journey-card > div.card-body > div.journey-step-header > span.journey-step-number",
+        "text": "05",
+        "ratio": 1.72,
+        "min": 4.5,
+        "size": 15.2,
+        "color": "rgb(240, 164, 0)"
+      },
+      {
+        "el": "article.card.journey-card > div.card-body > div.journey-step-header > span.journey-step-number",
+        "text": "06",
+        "ratio": 1.72,
+        "min": 4.5,
+        "size": 15.2,
+        "color": "rgb(240, 164, 0)"
+      }
+    ],
+    "h1": [
+      "Comment ça marche"
+    ],
+    "headings": [
+      1,
+      2,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      2,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      2,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      2,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      2
+    ],
+    "headingJump": null,
+    "landmarks": {
+      "main": 1,
+      "header": 1,
+      "footer": 1,
+      "nav": 0
+    },
+    "skipLink": true,
+    "mainTarget": true,
+    "imgNoAlt": [],
+    "imgNoDim": 0,
+    "inputsNoLabel": [],
+    "emptyLinks": [],
+    "minFont": 13.2,
+    "tinyTextCount": 0,
+    "bodyLineHeight": "22.8281px",
+    "bodyFont": "Inter, sans-serif",
+    "maxMeasureChars": 27,
+    "horizontalScrollInside": [],
+    "brokenAnchorTargets": []
+  },
+  {
+    "name": "mobile-390",
+    "width": 390,
+    "height": 6088,
+    "dpr": 2,
+    "mobile": true,
+    "url": "/impact",
+    "viewport": 390,
+    "overflowX": 0,
+    "offenders": [],
+    "smallTargets": [
+      {
+        "el": "div.impact > header.page-header.no-print > div.container > a.back-link",
+        "label": "Accueil",
+        "w": 95,
+        "h": 36
+      },
+      {
+        "el": "div.grid-3 > article.card > div.card-body > button.btn.btn-ghost",
+        "label": "Télécharger le dernier rapport",
+        "w": 218,
+        "h": 34
+      },
+      {
+        "el": "div.grid-3 > article.card > div.card-body > button.btn.btn-ghost",
+        "label": "Voir le dernier audit",
+        "w": 161,
+        "h": 34
+      },
+      {
+        "el": "div.grid-3 > article.card > div.card-body > button.btn.btn-ghost",
+        "label": "Voir la gouvernance",
+        "w": 164,
+        "h": 34
+      }
+    ],
+    "lowContrast": [
+      {
+        "el": "section > div.grid-4 > div.kpi-card > div.kpi-trend.up",
+        "text": "+12 ce mois",
+        "ratio": 2.23,
+        "min": 4.5,
+        "size": 11.4,
+        "color": "rgb(31, 183, 124)"
+      },
+      {
+        "el": "section > div.grid-4 > div.kpi-card > div.kpi-trend.up",
+        "text": "+342 ce mois",
+        "ratio": 2.23,
+        "min": 4.5,
+        "size": 11.4,
+        "color": "rgb(31, 183, 124)"
+      },
+      {
+        "el": "section > div.grid-4 > div.kpi-card > div.kpi-trend.up",
+        "text": "+287 ce mois",
+        "ratio": 2.23,
+        "min": 4.5,
+        "size": 11.4,
+        "color": "rgb(31, 183, 124)"
+      },
+      {
+        "el": "section > div.grid-4 > div.kpi-card > div.kpi-trend.up",
+        "text": "Sénégal, Côte d'Ivoire",
+        "ratio": 2.23,
+        "min": 4.5,
+        "size": 11.4,
+        "color": "rgb(31, 183, 124)"
+      },
+      {
+        "el": "section > div.grid-4 > div.kpi-card > div.kpi-trend.up",
+        "text": "+1 203 ce mois",
+        "ratio": 2.23,
+        "min": 4.5,
+        "size": 11.4,
+        "color": "rgb(31, 183, 124)"
+      },
+      {
+        "el": "section > div.grid-4 > div.kpi-card > div.kpi-trend.up",
+        "text": "5 ce mois",
+        "ratio": 2.23,
+        "min": 4.5,
+        "size": 11.4,
+        "color": "rgb(31, 183, 124)"
+      },
+      {
+        "el": "section > div.grid-4 > div.kpi-card > div.kpi-trend.up",
+        "text": "+156 h ce mois",
+        "ratio": 2.23,
+        "min": 4.5,
+        "size": 11.4,
+        "color": "rgb(31, 183, 124)"
+      },
+      {
+        "el": "section > div.grid-4 > div.kpi-card > div.kpi-trend.up",
+        "text": "Stable",
+        "ratio": 2.23,
+        "min": 4.5,
+        "size": 11.4,
+        "color": "rgb(31, 183, 124)"
+      },
+      {
+        "el": "table.table > thead > tr > th",
+        "text": "Pays",
+        "ratio": 4.13,
+        "min": 4.5,
+        "size": 11.4,
+        "color": "rgb(90, 112, 102)"
+      },
+      {
+        "el": "table.table > thead > tr > th",
+        "text": "Médecins",
+        "ratio": 4.13,
+        "min": 4.5,
+        "size": 11.4,
+        "color": "rgb(90, 112, 102)"
+      },
+      {
+        "el": "table.table > thead > tr > th",
+        "text": "Consultations",
+        "ratio": 4.13,
+        "min": 4.5,
+        "size": 11.4,
+        "color": "rgb(90, 112, 102)"
+      },
+      {
+        "el": "table.table > thead > tr > th",
+        "text": "Patients",
+        "ratio": 4.13,
+        "min": 4.5,
+        "size": 11.4,
+        "color": "rgb(90, 112, 102)"
+      },
+      {
+        "el": "table.table > thead > tr > th",
+        "text": "Cas d'usage",
+        "ratio": 4.13,
+        "min": 4.5,
+        "size": 11.4,
+        "color": "rgb(90, 112, 102)"
+      },
+      {
+        "el": "table.table > thead > tr > th",
+        "text": "Utilisations",
+        "ratio": 4.13,
+        "min": 4.5,
+        "size": 11.4,
+        "color": "rgb(90, 112, 102)"
+      },
+      {
+        "el": "table.table > thead > tr > th",
+        "text": "Taux acceptation",
+        "ratio": 4.13,
+        "min": 4.5,
+        "size": 11.4,
+        "color": "rgb(90, 112, 102)"
+      }
+    ],
+    "h1": [
+      "Tableau de bord d'impact"
+    ],
+    "headings": [
+      1,
+      2,
+      2,
+      3,
+      3,
+      2,
+      3,
+      3,
+      3,
+      3,
+      2,
+      3,
+      3,
+      3,
+      2
+    ],
+    "headingJump": null,
+    "landmarks": {
+      "main": 1,
+      "header": 1,
+      "footer": 1,
+      "nav": 0
+    },
+    "skipLink": true,
+    "mainTarget": true,
+    "imgNoAlt": [],
+    "imgNoDim": 0,
+    "inputsNoLabel": [],
+    "emptyLinks": [],
+    "minFont": 11.4,
+    "tinyTextCount": 31,
+    "bodyLineHeight": "22.8281px",
+    "bodyFont": "Inter, sans-serif",
+    "maxMeasureChars": 27,
+    "horizontalScrollInside": [
+      "body"
+    ],
+    "brokenAnchorTargets": []
+  },
+  {
+    "name": "mobile-390",
+    "width": 390,
+    "height": 6372,
+    "dpr": 2,
+    "mobile": true,
+    "url": "/partenaires",
+    "viewport": 390,
+    "overflowX": 0,
+    "offenders": [],
+    "smallTargets": [
+      {
+        "el": "div.partners > header.page-header.no-print > div.container > a.back-link",
+        "label": "Accueil",
+        "w": 95,
+        "h": 36
+      }
+    ],
+    "lowContrast": [
+      {
+        "el": "div.partners-grid > article.card.partner-card > div.card-body > span.partner-type.technical",
+        "text": "Technique",
+        "ratio": 1.72,
+        "min": 4.5,
+        "size": 11.4,
+        "color": "rgb(240, 164, 0)"
+      },
+      {
+        "el": "div.partners-grid > article.card.partner-card > div.card-body > span.partner-type.technical",
+        "text": "Technique",
+        "ratio": 1.72,
+        "min": 4.5,
+        "size": 11.4,
+        "color": "rgb(240, 164, 0)"
+      },
+      {
+        "el": "div.partners-grid > article.card.partner-card > div.card-body > span.partner-type.technical",
+        "text": "Technique",
+        "ratio": 1.72,
+        "min": 4.5,
+        "size": 11.4,
+        "color": "rgb(240, 164, 0)"
+      },
+      {
+        "el": "div.partners-grid > article.card.partner-card > div.card-body > span.partner-type.technical",
+        "text": "Technique",
+        "ratio": 1.72,
+        "min": 4.5,
+        "size": 11.4,
+        "color": "rgb(240, 164, 0)"
+      },
+      {
+        "el": "div.partners-grid > article.card.partner-card > div.card-body > span.partner-type.technical",
+        "text": "Technique",
+        "ratio": 1.72,
+        "min": 4.5,
+        "size": 11.4,
+        "color": "rgb(240, 164, 0)"
+      },
+      {
+        "el": "div.partners-grid > article.card.partner-card > div.card-body > span.partner-type.technical",
+        "text": "Technique",
+        "ratio": 1.72,
+        "min": 4.5,
+        "size": 11.4,
+        "color": "rgb(240, 164, 0)"
+      },
+      {
+        "el": "div.partners-grid > article.card.partner-card > div.card-body > span.partner-type.financial",
+        "text": "Financier",
+        "ratio": 2.2,
+        "min": 4.5,
+        "size": 11.4,
+        "color": "rgb(31, 183, 124)"
+      },
+      {
+        "el": "div.partners-grid > article.card.partner-card > div.card-body > span.partner-type.financial",
+        "text": "Financier",
+        "ratio": 2.2,
+        "min": 4.5,
+        "size": 11.4,
+        "color": "rgb(31, 183, 124)"
+      },
+      {
+        "el": "div.partners-grid > article.card.partner-card > div.card-body > span.partner-type.financial",
+        "text": "Financier",
+        "ratio": 2.2,
+        "min": 4.5,
+        "size": 11.4,
+        "color": "rgb(31, 183, 124)"
+      },
+      {
+        "el": "div.partners-grid > article.card.partner-card > div.card-body > span.partner-type.financial",
+        "text": "Financier",
+        "ratio": 2.2,
+        "min": 4.5,
+        "size": 11.4,
+        "color": "rgb(31, 183, 124)"
+      },
+      {
+        "el": "div.transparency-content > div > p > a",
+        "text": "GitHub",
+        "ratio": 1.81,
+        "min": 4.5,
+        "size": 13.2,
+        "color": "rgb(240, 164, 0)"
+      },
+      {
+        "el": "div.partners-grid > article.card.partner-card > div.card-body > span.partner-type.academic",
+        "text": "Académique",
+        "ratio": 3.21,
+        "min": 4.5,
+        "size": 11.4,
+        "color": "rgb(196, 118, 0)"
+      },
+      {
+        "el": "div.partners-grid > article.card.partner-card > div.card-body > span.partner-type.academic",
+        "text": "Académique",
+        "ratio": 3.21,
+        "min": 4.5,
+        "size": 11.4,
+        "color": "rgb(196, 118, 0)"
+      },
+      {
+        "el": "div.partners-grid > article.card.partner-card > div.card-body > span.partner-type.academic",
+        "text": "Académique",
+        "ratio": 3.21,
+        "min": 4.5,
+        "size": 11.4,
+        "color": "rgb(196, 118, 0)"
+      }
+    ],
+    "h1": [
+      "Nos partenaires"
+    ],
+    "headings": [
+      1,
+      2,
+      3,
+      3,
+      3,
+      3,
+      3,
+      2,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      2,
+      3,
+      3,
+      3,
+      3,
+      4,
+      2,
+      3,
+      3,
+      3,
+      2,
+      3,
+      3,
+      3,
+      3,
+      3,
+      2,
+      3
+    ],
+    "headingJump": null,
+    "landmarks": {
+      "main": 1,
+      "header": 1,
+      "footer": 1,
+      "nav": 0
+    },
+    "skipLink": true,
+    "mainTarget": true,
+    "imgNoAlt": [],
+    "imgNoDim": 0,
+    "inputsNoLabel": [],
+    "emptyLinks": [],
+    "minFont": 11.4,
+    "tinyTextCount": 41,
+    "bodyLineHeight": "22.8281px",
+    "bodyFont": "Inter, sans-serif",
+    "maxMeasureChars": 27,
+    "horizontalScrollInside": [],
+    "brokenAnchorTargets": []
+  },
+  {
+    "name": "mobile-390",
+    "width": 390,
+    "height": 5973,
+    "dpr": 2,
+    "mobile": true,
+    "url": "/don",
+    "viewport": 390,
+    "overflowX": 0,
+    "offenders": [],
+    "smallTargets": [
+      {
+        "el": "div.donate > header.page-header.no-print > div.container > a.back-link",
+        "label": "Accueil",
+        "w": 95,
+        "h": 36
+      },
+      {
+        "el": "div.card-body > div.frequency-options > label.frequency-option.selected > input",
+        "label": "once",
+        "w": 13,
+        "h": 13
+      },
+      {
+        "el": "div.card-body > div.frequency-options > label.frequency-option > input",
+        "label": "monthly",
+        "w": 13,
+        "h": 13
+      }
+    ],
+    "lowContrast": [
+      {
+        "el": "section > div.grid-4 > div.kpi-card > div.kpi-trend.up",
+        "text": "+23% vs 2023",
+        "ratio": 2.23,
+        "min": 4.5,
+        "size": 11.4,
+        "color": "rgb(31, 183, 124)"
+      },
+      {
+        "el": "section > div.grid-4 > div.kpi-card > div.kpi-trend.up",
+        "text": "+412 ce mois",
+        "ratio": 2.23,
+        "min": 4.5,
+        "size": 11.4,
+        "color": "rgb(31, 183, 124)"
+      },
+      {
+        "el": "section > div.grid-4 > div.kpi-card > div.kpi-trend.up",
+        "text": "Stable",
+        "ratio": 2.23,
+        "min": 4.5,
+        "size": 11.4,
+        "color": "rgb(31, 183, 124)"
+      },
+      {
+        "el": "section > div.grid-4 > div.kpi-card > div.kpi-trend.up",
+        "text": "Optimisé -12%",
+        "ratio": 2.23,
+        "min": 4.5,
+        "size": 11.4,
+        "color": "rgb(31, 183, 124)"
+      },
+      {
+        "el": "div.card-body > ul.commitments-list > li > a",
+        "text": "GitHub",
+        "ratio": 1.63,
+        "min": 4.5,
+        "size": 15.2,
+        "color": "rgb(240, 164, 0)"
+      },
+      {
+        "el": "article.card.testimonial-card > div.card-body > div.testimonial-header > div.avatar",
+        "text": "AB",
+        "ratio": 1.72,
+        "min": 4.5,
+        "size": 13.2,
+        "color": "rgb(240, 164, 0)"
+      },
+      {
+        "el": "article.card.testimonial-card > div.card-body > div.testimonial-header > div.avatar",
+        "text": "FS",
+        "ratio": 1.72,
+        "min": 4.5,
+        "size": 13.2,
+        "color": "rgb(240, 164, 0)"
+      },
+      {
+        "el": "article.card.testimonial-card > div.card-body > div.testimonial-header > div.avatar",
+        "text": "PK",
+        "ratio": 1.72,
+        "min": 4.5,
+        "size": 13.2,
+        "color": "rgb(240, 164, 0)"
+      }
+    ],
+    "h1": [
+      "Soutenir Med'in Africa"
+    ],
+    "headings": [
+      1,
+      2,
+      2,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      4,
+      2,
+      4,
+      4,
+      2,
+      2,
+      3,
+      3,
+      3
+    ],
+    "headingJump": "h2 -> h4",
+    "landmarks": {
+      "main": 1,
+      "header": 1,
+      "footer": 1,
+      "nav": 0
+    },
+    "skipLink": true,
+    "mainTarget": true,
+    "imgNoAlt": [],
+    "imgNoDim": 0,
+    "inputsNoLabel": [],
+    "emptyLinks": [],
+    "minFont": 11.4,
+    "tinyTextCount": 6,
+    "bodyLineHeight": "22.8281px",
+    "bodyFont": "Inter, sans-serif",
+    "maxMeasureChars": 28,
+    "horizontalScrollInside": [
+      "body"
+    ],
+    "brokenAnchorTargets": []
+  },
+  {
+    "name": "mobile-390",
+    "width": 390,
+    "height": 5385,
+    "dpr": 2,
+    "mobile": true,
+    "url": "/blog",
+    "viewport": 390,
+    "overflowX": 0,
+    "offenders": [],
+    "smallTargets": [
+      {
+        "el": "div.blog > header.page-header.no-print > div.container > a.back-link",
+        "label": "Accueil",
+        "w": 95,
+        "h": 36
+      },
+      {
+        "el": "div.filters-row > div.search-wrapper > div.search-bar > input",
+        "label": "INPUT",
+        "w": 262,
+        "h": 20
+      }
+    ],
+    "lowContrast": [
+      {
+        "el": "div.featured-grid > div.featured-content > div.post-meta > span.post-category",
+        "text": "Lancement",
+        "ratio": 1.72,
+        "min": 4.5,
+        "size": 11.4,
+        "color": "rgb(240, 164, 0)"
+      },
+      {
+        "el": "article.card.blog-post > div.card-body > div.post-meta > span.post-category",
+        "text": "IA & Santé",
+        "ratio": 1.72,
+        "min": 4.5,
+        "size": 11.4,
+        "color": "rgb(240, 164, 0)"
+      },
+      {
+        "el": "article.card.blog-post > div.card-body > div.post-author > span.avatar",
+        "text": "KD",
+        "ratio": 3.54,
+        "min": 4.5,
+        "size": 13,
+        "color": "rgb(255, 255, 255)"
+      },
+      {
+        "el": "article.card.blog-post > div.card-body > div.post-meta > span.post-category",
+        "text": "Sécurité",
+        "ratio": 1.72,
+        "min": 4.5,
+        "size": 11.4,
+        "color": "rgb(240, 164, 0)"
+      },
+      {
+        "el": "article.card.blog-post > div.card-body > div.post-author > span.avatar",
+        "text": "FK",
+        "ratio": 2.97,
+        "min": 4.5,
+        "size": 13,
+        "color": "rgb(255, 255, 255)"
+      },
+      {
+        "el": "article.card.blog-post > div.card-body > div.post-meta > span.post-category",
+        "text": "Guide pratique",
+        "ratio": 1.72,
+        "min": 4.5,
+        "size": 11.4,
+        "color": "rgb(240, 164, 0)"
+      },
+      {
+        "el": "article.card.blog-post > div.card-body > div.post-author > span.avatar",
+        "text": "ÉT",
+        "ratio": 2.21,
+        "min": 4.5,
+        "size": 13,
+        "color": "rgb(255, 255, 255)"
+      },
+      {
+        "el": "article.card.blog-post > div.card-body > div.post-meta > span.post-category",
+        "text": "Éthique",
+        "ratio": 1.72,
+        "min": 4.5,
+        "size": 11.4,
+        "color": "rgb(240, 164, 0)"
+      },
+      {
+        "el": "article.card.blog-post > div.card-body > div.post-meta > span.post-category",
+        "text": "Sécurité",
+        "ratio": 1.72,
+        "min": 4.5,
+        "size": 11.4,
+        "color": "rgb(240, 164, 0)"
+      },
+      {
+        "el": "article.card.blog-post > div.card-body > div.post-meta > span.post-category",
+        "text": "Témoignages",
+        "ratio": 1.72,
+        "min": 4.5,
+        "size": 11.4,
+        "color": "rgb(240, 164, 0)"
+      },
+      {
+        "el": "article.card.blog-post > div.card-body > div.post-author > span.avatar",
+        "text": "ÉI",
+        "ratio": 2.21,
+        "min": 4.5,
+        "size": 13,
+        "color": "rgb(255, 255, 255)"
+      },
+      {
+        "el": "article.card.blog-post > div.card-body > div.post-meta > span.post-category",
+        "text": "Guide pratique",
+        "ratio": 1.72,
+        "min": 4.5,
+        "size": 11.4,
+        "color": "rgb(240, 164, 0)"
+      },
+      {
+        "el": "article.card.blog-post > div.card-body > div.post-author > span.avatar",
+        "text": "SB",
+        "ratio": 3.54,
+        "min": 4.5,
+        "size": 13,
+        "color": "rgb(255, 255, 255)"
+      }
+    ],
+    "h1": [
+      "Blog santé"
+    ],
+    "headings": [
+      1,
+      2,
+      2,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3
+    ],
+    "headingJump": null,
+    "landmarks": {
+      "main": 1,
+      "header": 1,
+      "footer": 1,
+      "nav": 0
+    },
+    "skipLink": true,
+    "mainTarget": true,
+    "imgNoAlt": [],
+    "imgNoDim": 8,
+    "inputsNoLabel": [],
+    "emptyLinks": [],
+    "minFont": 11.4,
+    "tinyTextCount": 32,
+    "bodyLineHeight": "22.8281px",
+    "bodyFont": "Inter, sans-serif",
+    "maxMeasureChars": 27,
+    "horizontalScrollInside": [],
+    "brokenAnchorTargets": []
+  },
+  {
+    "name": "mobile-390",
+    "width": 390,
+    "height": 1676,
+    "dpr": 2,
+    "mobile": true,
+    "url": "/legal/mentions",
+    "viewport": 390,
+    "overflowX": 0,
+    "offenders": [],
+    "smallTargets": [
+      {
+        "el": "div.legal > header.page-header.no-print > div.container > a.back-link",
+        "label": "Accueil",
+        "w": 95,
+        "h": 36
+      }
+    ],
+    "lowContrast": [
+      {
+        "el": "div.card-body > div > p > a",
+        "text": "github.com/medinafrica",
+        "ratio": 1.81,
+        "min": 4.5,
+        "size": 13.2,
+        "color": "rgb(240, 164, 0)"
+      },
+      {
+        "el": "div.card-body > div > p > a",
+        "text": "contact@medinafrica.org",
+        "ratio": 1.81,
+        "min": 4.5,
+        "size": 13.2,
+        "color": "rgb(240, 164, 0)"
+      },
+      {
+        "el": "div.card-body > div > p > a",
+        "text": "dpo@medinafrica.org",
+        "ratio": 1.81,
+        "min": 4.5,
+        "size": 13.2,
+        "color": "rgb(240, 164, 0)"
+      }
+    ],
+    "h1": [
+      "Mentions légales"
+    ],
+    "headings": [
+      1,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3
+    ],
+    "headingJump": "h1 -> h3",
+    "landmarks": {
+      "main": 1,
+      "header": 1,
+      "footer": 1,
+      "nav": 1
+    },
+    "skipLink": true,
+    "mainTarget": true,
+    "imgNoAlt": [],
+    "imgNoDim": 0,
+    "inputsNoLabel": [],
+    "emptyLinks": [],
+    "minFont": 13.2,
+    "tinyTextCount": 0,
+    "bodyLineHeight": "22.8281px",
+    "bodyFont": "Inter, sans-serif",
+    "maxMeasureChars": 27,
+    "horizontalScrollInside": [],
+    "brokenAnchorTargets": []
+  },
+  {
+    "name": "mobile-390",
+    "width": 390,
+    "height": 844,
+    "dpr": 2,
+    "mobile": true,
+    "url": "/login",
+    "viewport": 390,
+    "overflowX": 0,
+    "offenders": [],
+    "smallTargets": [
+      {
+        "el": "div > main.access-page > section.access-panel > a.access-logo",
+        "label": "Med’in Africa",
+        "w": 343,
+        "h": 27
+      },
+      {
+        "el": "div.access-content > form > details.access-demos > summary",
+        "label": "Comptes de démonstration",
+        "w": 343,
+        "h": 21
+      },
+      {
+        "el": "div.access-content > form > details.access-demos > button",
+        "label": "BUTTON",
+        "w": 83,
+        "h": 41
+      },
+      {
+        "el": "div.access-content > form > details.access-demos > button",
+        "label": "BUTTON",
+        "w": 121,
+        "h": 41
+      },
+      {
+        "el": "div.access-content > form > details.access-demos > button",
+        "label": "BUTTON",
+        "w": 72,
+        "h": 41
+      },
+      {
+        "el": "main.access-page > section.access-panel > div.access-content > a.access-doctor",
+        "label": "Médecin bénévole · Préinscription",
+        "w": 343,
+        "h": 21
+      },
+      {
+        "el": "div > main.access-page > section.access-panel > a.access-back",
+        "label": "Retour à l’accueil",
+        "w": 343,
+        "h": 21
+      }
+    ],
+    "lowContrast": [],
+    "h1": [
+      "Bienvenue"
+    ],
+    "headings": [
+      1,
+      2
+    ],
+    "headingJump": null,
+    "landmarks": {
+      "main": 1,
+      "header": 0,
+      "footer": 0,
+      "nav": 0
+    },
+    "skipLink": false,
+    "mainTarget": true,
+    "imgNoAlt": [],
+    "imgNoDim": 1,
+    "inputsNoLabel": [],
+    "emptyLinks": [
+      "div.access-content > form > details.access-demos > button",
+      "div.access-content > form > details.access-demos > button",
+      "div.access-content > form > details.access-demos > button"
+    ],
+    "minFont": 14,
+    "tinyTextCount": 0,
+    "bodyLineHeight": "24.35px",
+    "bodyFont": "Inter, sans-serif",
+    "maxMeasureChars": 23,
+    "horizontalScrollInside": [],
+    "brokenAnchorTargets": []
+  },
+  {
+    "name": "tablet-768",
+    "width": 768,
+    "height": 4230,
+    "dpr": 1,
+    "mobile": false,
+    "url": "/",
+    "viewport": 768,
+    "overflowX": 0,
+    "offenders": [],
+    "smallTargets": [
+      {
+        "el": "div.motion-landing > header.ml-nav > div.ml-wrap > a.ml-brand",
+        "label": "Med’in Africa",
+        "w": 194,
+        "h": 29
+      },
+      {
+        "el": "section.ml-hero > div.ml-wrap > form > input",
+        "label": "Nom, spécialité ou ville",
+        "w": 318,
+        "h": 24
+      },
+      {
+        "el": "section.ml-impact > div.ml-wrap > div.ml-impact-text > a.ml-more",
+        "label": "Voir les indicateurs",
+        "w": 169,
+        "h": 39
+      },
+      {
+        "el": "main > section.ml-doctors > div.ml-wrap > a.ml-more",
+        "label": "Voir tous les médecins",
+        "w": 193,
+        "h": 39
+      },
+      {
+        "el": "footer.ml-foot > div.ml-wrap > div > a.ml-brand",
+        "label": "Med’in Africa",
+        "w": 194,
+        "h": 29
+      },
+      {
+        "el": "footer.ml-foot > div.ml-wrap > div > a.ml-more",
+        "label": "Retour en haut ↑",
+        "w": 124,
+        "h": 39
+      },
+      {
+        "el": "footer.ml-foot > div.ml-wrap > div > a",
+        "label": "Annuaire des médecins",
+        "w": 155,
+        "h": 21
+      },
+      {
+        "el": "footer.ml-foot > div.ml-wrap > div > a",
+        "label": "Vérifier un médicament",
+        "w": 154,
+        "h": 21
+      },
+      {
+        "el": "footer.ml-foot > div.ml-wrap > div > a",
+        "label": "Devenir médecin",
+        "w": 111,
+        "h": 21
+      },
+      {
+        "el": "footer.ml-foot > div.ml-wrap > div > a",
+        "label": "Comment ça marche",
+        "w": 138,
+        "h": 21
+      },
+      {
+        "el": "footer.ml-foot > div.ml-wrap > div > a",
+        "label": "Impact",
+        "w": 45,
+        "h": 21
+      },
+      {
+        "el": "footer.ml-foot > div.ml-wrap > div > a",
+        "label": "Partenaires",
+        "w": 75,
+        "h": 21
+      },
+      {
+        "el": "footer.ml-foot > div.ml-wrap > div > a",
+        "label": "Blog santé",
+        "w": 70,
+        "h": 21
+      },
+      {
+        "el": "footer.ml-foot > div.ml-wrap > div > a",
+        "label": "Faire un don",
+        "w": 82,
+        "h": 21
+      },
+      {
+        "el": "footer.ml-foot > div.ml-wrap > div > a",
+        "label": "Mentions légales",
+        "w": 112,
+        "h": 21
+      },
+      {
+        "el": "footer.ml-foot > div.ml-wrap > div > a",
+        "label": "Confidentialité",
+        "w": 96,
+        "h": 21
+      },
+      {
+        "el": "footer.ml-foot > div.ml-wrap > div > a",
+        "label": "CGU",
+        "w": 31,
+        "h": 21
+      },
+      {
+        "el": "footer.ml-foot > div.ml-wrap > div > a",
+        "label": "Charte IA",
+        "w": 62,
+        "h": 21
+      }
+    ],
+    "lowContrast": [],
+    "h1": [
+      "Un médecin, à votre écoute."
+    ],
+    "headings": [
+      1,
+      2,
+      3,
+      3,
+      3,
+      2,
+      2,
+      3,
+      3,
+      3,
+      2
+    ],
+    "headingJump": null,
+    "landmarks": {
+      "main": 1,
+      "header": 1,
+      "footer": 1,
+      "nav": 1
+    },
+    "skipLink": true,
+    "mainTarget": true,
+    "imgNoAlt": [],
+    "imgNoDim": 8,
+    "inputsNoLabel": [],
+    "emptyLinks": [],
+    "minFont": 14,
+    "tinyTextCount": 0,
+    "bodyLineHeight": "26.35px",
+    "bodyFont": "Inter, sans-serif",
+    "maxMeasureChars": 36,
+    "horizontalScrollInside": [],
+    "brokenAnchorTargets": []
+  },
+  {
+    "name": "tablet-768",
+    "width": 768,
+    "height": 3620,
+    "dpr": 1,
+    "mobile": false,
+    "url": "/medecins",
+    "viewport": 768,
+    "overflowX": 0,
+    "offenders": [],
+    "smallTargets": [
+      {
+        "el": "div.doctor-directory.public-home > header.lp-nav.no-print > div.container.lp-nav-inner > a.lp-logo",
+        "label": "Med'in Africa - Accueil",
+        "w": 182,
+        "h": 36
+      },
+      {
+        "el": "div.doctor-directory.public-home > header.lp-nav.no-print > div.container.lp-nav-inner > button.lp-hamburger",
+        "label": "Ouvrir le menu",
+        "w": 40,
+        "h": 40
+      },
+      {
+        "el": "div.container > div.page-header-content > div > a.directory-home",
+        "label": "← Accueil",
+        "w": 76,
+        "h": 40
+      },
+      {
+        "el": "div.container > div.search-section > div.search-bar > input",
+        "label": "Rechercher par nom, spécialité, ville…",
+        "w": 366,
+        "h": 21
+      },
+      {
+        "el": "div.container > div.lp-footer-grid > div.lp-footer-brand > a.lp-logo.lp-footer-logo",
+        "label": "Med'in Africa - Accueil",
+        "w": 736,
+        "h": 36
+      },
+      {
+        "el": "div.container > div.lp-footer-grid > div.lp-footer-brand > a.lp-footer-action",
+        "label": "Soutenir le projet",
+        "w": 153,
+        "h": 24
+      },
+      {
+        "el": "footer.lp-footer.no-print > div.container > div.lp-footer-bottom > a",
+        "label": "Retour en haut",
+        "w": 97,
+        "h": 17
+      }
+    ],
+    "lowContrast": [
+      {
+        "el": "a.doctor-card-link > div.doctor-card-body > div.doctor-footer > span.chip.chip-success",
+        "text": "Disponible maintenant",
+        "ratio": 2.2,
+        "min": 4.5,
+        "size": 12,
+        "color": "rgb(31, 183, 124)"
+      },
+      {
+        "el": "a.doctor-card-link > div.doctor-card-body > div.doctor-footer > span.chip.chip-warn",
+        "text": "Sur rendez-vous",
+        "ratio": 3.21,
+        "min": 4.5,
+        "size": 12,
+        "color": "rgb(196, 118, 0)"
+      },
+      {
+        "el": "a.doctor-card-link > div.doctor-card-body > div.doctor-footer > span.chip.chip-success",
+        "text": "Disponible maintenant",
+        "ratio": 2.2,
+        "min": 4.5,
+        "size": 12,
+        "color": "rgb(31, 183, 124)"
+      },
+      {
+        "el": "a.doctor-card-link > div.doctor-card-body > div.doctor-footer > span.chip.chip-success",
+        "text": "Disponible maintenant",
+        "ratio": 2.2,
+        "min": 4.5,
+        "size": 12,
+        "color": "rgb(31, 183, 124)"
+      },
+      {
+        "el": "a.doctor-card-link > div.doctor-card-body > div.doctor-footer > span.chip.chip-warn",
+        "text": "Sur rendez-vous",
+        "ratio": 3.21,
+        "min": 4.5,
+        "size": 12,
+        "color": "rgb(196, 118, 0)"
+      },
+      {
+        "el": "a.doctor-card-link > div.doctor-card-body > div.doctor-footer > span.chip.chip-success",
+        "text": "Disponible maintenant",
+        "ratio": 2.2,
+        "min": 4.5,
+        "size": 12,
+        "color": "rgb(31, 183, 124)"
+      }
+    ],
+    "h1": [
+      "Trouver un médecin"
+    ],
+    "headings": [
+      1,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      4,
+      4,
+      4,
+      4
+    ],
+    "headingJump": "h2 -> h4",
+    "landmarks": {
+      "main": 1,
+      "header": 2,
+      "footer": 1,
+      "nav": 2
+    },
+    "skipLink": true,
+    "mainTarget": true,
+    "imgNoAlt": [],
+    "imgNoDim": 3,
+    "inputsNoLabel": [],
+    "emptyLinks": [],
+    "minFont": 12,
+    "tinyTextCount": 0,
+    "bodyLineHeight": "24px",
+    "bodyFont": "Inter, sans-serif",
+    "maxMeasureChars": 53,
+    "horizontalScrollInside": [],
+    "brokenAnchorTargets": []
+  },
+  {
+    "name": "tablet-768",
+    "width": 768,
+    "height": 1493,
+    "dpr": 1,
+    "mobile": false,
+    "url": "/verifier-medicament",
+    "viewport": 768,
+    "overflowX": 0,
+    "offenders": [],
+    "smallTargets": [
+      {
+        "el": "div.drug-verification.public-home > header.lp-nav.no-print > div.container.lp-nav-inner > a.lp-logo",
+        "label": "Med'in Africa - Accueil",
+        "w": 182,
+        "h": 36
+      },
+      {
+        "el": "div.drug-verification.public-home > header.lp-nav.no-print > div.container.lp-nav-inner > button.lp-hamburger",
+        "label": "Ouvrir le menu",
+        "w": 40,
+        "h": 40
+      },
+      {
+        "el": "section.card.verification-form > form.verification-form-fields > div.form-actions > button.btn.btn-primary",
+        "label": "Simuler la vérification",
+        "w": 330,
+        "h": 42
+      },
+      {
+        "el": "section.card.verification-form > form.verification-form-fields > div.form-actions > button.btn.btn-ghost",
+        "label": "Effacer",
+        "w": 330,
+        "h": 42
+      },
+      {
+        "el": "div.container > div.lp-footer-grid > div.lp-footer-brand > a.lp-logo.lp-footer-logo",
+        "label": "Med'in Africa - Accueil",
+        "w": 736,
+        "h": 36
+      },
+      {
+        "el": "div.container > div.lp-footer-grid > div.lp-footer-brand > a.lp-footer-action",
+        "label": "Soutenir le projet",
+        "w": 153,
+        "h": 24
+      },
+      {
+        "el": "footer.lp-footer.no-print > div.container > div.lp-footer-bottom > a",
+        "label": "Retour en haut",
+        "w": 97,
+        "h": 17
+      }
+    ],
+    "lowContrast": [],
+    "h1": [
+      "Vérifier un médicament"
+    ],
+    "headings": [
+      1,
+      2,
+      4,
+      4,
+      4,
+      4
+    ],
+    "headingJump": "h2 -> h4",
+    "landmarks": {
+      "main": 1,
+      "header": 2,
+      "footer": 1,
+      "nav": 2
+    },
+    "skipLink": true,
+    "mainTarget": true,
+    "imgNoAlt": [],
+    "imgNoDim": 0,
+    "inputsNoLabel": [],
+    "emptyLinks": [],
+    "minFont": 14,
+    "tinyTextCount": 0,
+    "bodyLineHeight": "24px",
+    "bodyFont": "Inter, sans-serif",
+    "maxMeasureChars": 53,
+    "horizontalScrollInside": [],
+    "brokenAnchorTargets": []
+  },
+  {
+    "name": "tablet-768",
+    "width": 768,
+    "height": 1024,
+    "dpr": 1,
+    "mobile": false,
+    "url": "/je-suis-medecin",
+    "viewport": 768,
+    "overflowX": 0,
+    "offenders": [],
+    "smallTargets": [
+      {
+        "el": "div > main.access-page.application-page > section.access-panel > a.access-logo",
+        "label": "Med’in Africa",
+        "w": 510,
+        "h": 27
+      },
+      {
+        "el": "div > main.access-page.application-page > section.access-panel > a.access-back",
+        "label": "Retour à l’accueil",
+        "w": 510,
+        "h": 21
+      }
+    ],
+    "lowContrast": [],
+    "h1": [
+      "Devenir médecin bénévole"
+    ],
+    "headings": [
+      1,
+      2,
+      2
+    ],
+    "headingJump": null,
+    "landmarks": {
+      "main": 1,
+      "header": 0,
+      "footer": 0,
+      "nav": 0
+    },
+    "skipLink": false,
+    "mainTarget": true,
+    "imgNoAlt": [],
+    "imgNoDim": 1,
+    "inputsNoLabel": [],
+    "emptyLinks": [],
+    "minFont": 12,
+    "tinyTextCount": 0,
+    "bodyLineHeight": "25.6px",
+    "bodyFont": "Inter, sans-serif",
+    "maxMeasureChars": 32,
+    "horizontalScrollInside": [],
+    "brokenAnchorTargets": []
+  },
+  {
+    "name": "tablet-768",
+    "width": 768,
+    "height": 7410,
+    "dpr": 1,
+    "mobile": false,
+    "url": "/comment-ca-marche",
+    "viewport": 768,
+    "overflowX": 0,
+    "offenders": [],
+    "smallTargets": [
+      {
+        "el": "div.how-it-works > header.page-header.no-print > div.container > a.back-link",
+        "label": "Accueil",
+        "w": 98,
+        "h": 37
+      }
+    ],
+    "lowContrast": [
+      {
+        "el": "div.journey-timeline > article.journey-step > div.step-marker > span.step-number",
+        "text": "01",
+        "ratio": 1.72,
+        "min": 3,
+        "size": 20,
+        "color": "rgb(240, 164, 0)"
+      },
+      {
+        "el": "div.journey-timeline > article.journey-step > div.step-marker > span.step-number",
+        "text": "02",
+        "ratio": 1.72,
+        "min": 3,
+        "size": 20,
+        "color": "rgb(240, 164, 0)"
+      },
+      {
+        "el": "div.journey-timeline > article.journey-step > div.step-marker > span.step-number",
+        "text": "03",
+        "ratio": 1.72,
+        "min": 3,
+        "size": 20,
+        "color": "rgb(240, 164, 0)"
+      },
+      {
+        "el": "div.journey-timeline > article.journey-step > div.step-marker > span.step-number",
+        "text": "04",
+        "ratio": 1.72,
+        "min": 3,
+        "size": 20,
+        "color": "rgb(240, 164, 0)"
+      },
+      {
+        "el": "div.journey-timeline > article.journey-step > div.step-marker > span.step-number",
+        "text": "05",
+        "ratio": 1.72,
+        "min": 3,
+        "size": 20,
+        "color": "rgb(240, 164, 0)"
+      },
+      {
+        "el": "div.journey-timeline > article.journey-step > div.step-marker > span.step-number",
+        "text": "06",
+        "ratio": 1.72,
+        "min": 3,
+        "size": 20,
+        "color": "rgb(240, 164, 0)"
+      },
+      {
+        "el": "div.journey-timeline > article.journey-step > div.step-marker > span.step-number",
+        "text": "07",
+        "ratio": 1.72,
+        "min": 3,
+        "size": 20,
+        "color": "rgb(240, 164, 0)"
+      },
+      {
+        "el": "article.card.journey-card > div.card-body > div.journey-step-header > span.journey-step-number",
+        "text": "01",
+        "ratio": 1.72,
+        "min": 4.5,
+        "size": 16,
+        "color": "rgb(240, 164, 0)"
+      },
+      {
+        "el": "article.card.journey-card > div.card-body > div.journey-step-header > span.journey-step-number",
+        "text": "02",
+        "ratio": 1.72,
+        "min": 4.5,
+        "size": 16,
+        "color": "rgb(240, 164, 0)"
+      },
+      {
+        "el": "article.card.journey-card > div.card-body > div.journey-step-header > span.journey-step-number",
+        "text": "03",
+        "ratio": 1.72,
+        "min": 4.5,
+        "size": 16,
+        "color": "rgb(240, 164, 0)"
+      },
+      {
+        "el": "article.card.journey-card > div.card-body > div.journey-step-header > span.journey-step-number",
+        "text": "04",
+        "ratio": 1.72,
+        "min": 4.5,
+        "size": 16,
+        "color": "rgb(240, 164, 0)"
+      },
+      {
+        "el": "article.card.journey-card > div.card-body > div.journey-step-header > span.journey-step-number",
+        "text": "05",
+        "ratio": 1.72,
+        "min": 4.5,
+        "size": 16,
+        "color": "rgb(240, 164, 0)"
+      },
+      {
+        "el": "article.card.journey-card > div.card-body > div.journey-step-header > span.journey-step-number",
+        "text": "06",
+        "ratio": 1.72,
+        "min": 4.5,
+        "size": 16,
+        "color": "rgb(240, 164, 0)"
+      }
+    ],
+    "h1": [
+      "Comment ça marche"
+    ],
+    "headings": [
+      1,
+      2,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      2,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      2,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      2,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      2
+    ],
+    "headingJump": null,
+    "landmarks": {
+      "main": 1,
+      "header": 1,
+      "footer": 1,
+      "nav": 0
+    },
+    "skipLink": true,
+    "mainTarget": true,
+    "imgNoAlt": [],
+    "imgNoDim": 0,
+    "inputsNoLabel": [],
+    "emptyLinks": [],
+    "minFont": 14,
+    "tinyTextCount": 0,
+    "bodyLineHeight": "24px",
+    "bodyFont": "Inter, sans-serif",
+    "maxMeasureChars": 53,
+    "horizontalScrollInside": [],
+    "brokenAnchorTargets": []
+  },
+  {
+    "name": "tablet-768",
+    "width": 768,
+    "height": 5680,
+    "dpr": 1,
+    "mobile": false,
+    "url": "/impact",
+    "viewport": 768,
+    "overflowX": 0,
+    "offenders": [],
+    "smallTargets": [
+      {
+        "el": "div.impact > header.page-header.no-print > div.container > a.back-link",
+        "label": "Accueil",
+        "w": 98,
+        "h": 37
+      },
+      {
+        "el": "div.grid-3 > article.card > div.card-body > button.btn.btn-ghost",
+        "label": "Télécharger le dernier rapport",
+        "w": 228,
+        "h": 34
+      },
+      {
+        "el": "div.grid-3 > article.card > div.card-body > button.btn.btn-ghost",
+        "label": "Voir le dernier audit",
+        "w": 167,
+        "h": 34
+      },
+      {
+        "el": "div.grid-3 > article.card > div.card-body > button.btn.btn-ghost",
+        "label": "Voir la gouvernance",
+        "w": 170,
+        "h": 34
+      }
+    ],
+    "lowContrast": [
+      {
+        "el": "section > div.grid-4 > div.kpi-card > div.kpi-trend.up",
+        "text": "+12 ce mois",
+        "ratio": 2.23,
+        "min": 4.5,
+        "size": 12,
+        "color": "rgb(31, 183, 124)"
+      },
+      {
+        "el": "section > div.grid-4 > div.kpi-card > div.kpi-trend.up",
+        "text": "+342 ce mois",
+        "ratio": 2.23,
+        "min": 4.5,
+        "size": 12,
+        "color": "rgb(31, 183, 124)"
+      },
+      {
+        "el": "section > div.grid-4 > div.kpi-card > div.kpi-trend.up",
+        "text": "+287 ce mois",
+        "ratio": 2.23,
+        "min": 4.5,
+        "size": 12,
+        "color": "rgb(31, 183, 124)"
+      },
+      {
+        "el": "section > div.grid-4 > div.kpi-card > div.kpi-trend.up",
+        "text": "Sénégal, Côte d'Ivoire",
+        "ratio": 2.23,
+        "min": 4.5,
+        "size": 12,
+        "color": "rgb(31, 183, 124)"
+      },
+      {
+        "el": "section > div.grid-4 > div.kpi-card > div.kpi-trend.up",
+        "text": "+1 203 ce mois",
+        "ratio": 2.23,
+        "min": 4.5,
+        "size": 12,
+        "color": "rgb(31, 183, 124)"
+      },
+      {
+        "el": "section > div.grid-4 > div.kpi-card > div.kpi-trend.up",
+        "text": "5 ce mois",
+        "ratio": 2.23,
+        "min": 4.5,
+        "size": 12,
+        "color": "rgb(31, 183, 124)"
+      },
+      {
+        "el": "section > div.grid-4 > div.kpi-card > div.kpi-trend.up",
+        "text": "+156 h ce mois",
+        "ratio": 2.23,
+        "min": 4.5,
+        "size": 12,
+        "color": "rgb(31, 183, 124)"
+      },
+      {
+        "el": "section > div.grid-4 > div.kpi-card > div.kpi-trend.up",
+        "text": "Stable",
+        "ratio": 2.23,
+        "min": 4.5,
+        "size": 12,
+        "color": "rgb(31, 183, 124)"
+      },
+      {
+        "el": "table.table > thead > tr > th",
+        "text": "Pays",
+        "ratio": 4.13,
+        "min": 4.5,
+        "size": 12,
+        "color": "rgb(90, 112, 102)"
+      },
+      {
+        "el": "table.table > thead > tr > th",
+        "text": "Médecins",
+        "ratio": 4.13,
+        "min": 4.5,
+        "size": 12,
+        "color": "rgb(90, 112, 102)"
+      },
+      {
+        "el": "table.table > thead > tr > th",
+        "text": "Consultations",
+        "ratio": 4.13,
+        "min": 4.5,
+        "size": 12,
+        "color": "rgb(90, 112, 102)"
+      },
+      {
+        "el": "table.table > thead > tr > th",
+        "text": "Patients",
+        "ratio": 4.13,
+        "min": 4.5,
+        "size": 12,
+        "color": "rgb(90, 112, 102)"
+      },
+      {
+        "el": "table.table > thead > tr > th",
+        "text": "Cas d'usage",
+        "ratio": 4.13,
+        "min": 4.5,
+        "size": 12,
+        "color": "rgb(90, 112, 102)"
+      },
+      {
+        "el": "table.table > thead > tr > th",
+        "text": "Utilisations",
+        "ratio": 4.13,
+        "min": 4.5,
+        "size": 12,
+        "color": "rgb(90, 112, 102)"
+      },
+      {
+        "el": "table.table > thead > tr > th",
+        "text": "Taux acceptation",
+        "ratio": 4.13,
+        "min": 4.5,
+        "size": 12,
+        "color": "rgb(90, 112, 102)"
+      }
+    ],
+    "h1": [
+      "Tableau de bord d'impact"
+    ],
+    "headings": [
+      1,
+      2,
+      2,
+      3,
+      3,
+      2,
+      3,
+      3,
+      3,
+      3,
+      2,
+      3,
+      3,
+      3,
+      2
+    ],
+    "headingJump": null,
+    "landmarks": {
+      "main": 1,
+      "header": 1,
+      "footer": 1,
+      "nav": 0
+    },
+    "skipLink": true,
+    "mainTarget": true,
+    "imgNoAlt": [],
+    "imgNoDim": 0,
+    "inputsNoLabel": [],
+    "emptyLinks": [],
+    "minFont": 12,
+    "tinyTextCount": 0,
+    "bodyLineHeight": "24px",
+    "bodyFont": "Inter, sans-serif",
+    "maxMeasureChars": 53,
+    "horizontalScrollInside": [],
+    "brokenAnchorTargets": []
+  },
+  {
+    "name": "tablet-768",
+    "width": 768,
+    "height": 5407,
+    "dpr": 1,
+    "mobile": false,
+    "url": "/partenaires",
+    "viewport": 768,
+    "overflowX": 0,
+    "offenders": [],
+    "smallTargets": [
+      {
+        "el": "div.partners > header.page-header.no-print > div.container > a.back-link",
+        "label": "Accueil",
+        "w": 98,
+        "h": 37
+      }
+    ],
+    "lowContrast": [
+      {
+        "el": "div.partners-grid > article.card.partner-card > div.card-body > span.partner-type.technical",
+        "text": "Technique",
+        "ratio": 1.72,
+        "min": 4.5,
+        "size": 12,
+        "color": "rgb(240, 164, 0)"
+      },
+      {
+        "el": "div.partners-grid > article.card.partner-card > div.card-body > span.partner-type.technical",
+        "text": "Technique",
+        "ratio": 1.72,
+        "min": 4.5,
+        "size": 12,
+        "color": "rgb(240, 164, 0)"
+      },
+      {
+        "el": "div.partners-grid > article.card.partner-card > div.card-body > span.partner-type.technical",
+        "text": "Technique",
+        "ratio": 1.72,
+        "min": 4.5,
+        "size": 12,
+        "color": "rgb(240, 164, 0)"
+      },
+      {
+        "el": "div.partners-grid > article.card.partner-card > div.card-body > span.partner-type.technical",
+        "text": "Technique",
+        "ratio": 1.72,
+        "min": 4.5,
+        "size": 12,
+        "color": "rgb(240, 164, 0)"
+      },
+      {
+        "el": "div.partners-grid > article.card.partner-card > div.card-body > span.partner-type.technical",
+        "text": "Technique",
+        "ratio": 1.72,
+        "min": 4.5,
+        "size": 12,
+        "color": "rgb(240, 164, 0)"
+      },
+      {
+        "el": "div.partners-grid > article.card.partner-card > div.card-body > span.partner-type.technical",
+        "text": "Technique",
+        "ratio": 1.72,
+        "min": 4.5,
+        "size": 12,
+        "color": "rgb(240, 164, 0)"
+      },
+      {
+        "el": "div.partners-grid > article.card.partner-card > div.card-body > span.partner-type.financial",
+        "text": "Financier",
+        "ratio": 2.2,
+        "min": 4.5,
+        "size": 12,
+        "color": "rgb(31, 183, 124)"
+      },
+      {
+        "el": "div.partners-grid > article.card.partner-card > div.card-body > span.partner-type.financial",
+        "text": "Financier",
+        "ratio": 2.2,
+        "min": 4.5,
+        "size": 12,
+        "color": "rgb(31, 183, 124)"
+      },
+      {
+        "el": "div.partners-grid > article.card.partner-card > div.card-body > span.partner-type.financial",
+        "text": "Financier",
+        "ratio": 2.2,
+        "min": 4.5,
+        "size": 12,
+        "color": "rgb(31, 183, 124)"
+      },
+      {
+        "el": "div.partners-grid > article.card.partner-card > div.card-body > span.partner-type.financial",
+        "text": "Financier",
+        "ratio": 2.2,
+        "min": 4.5,
+        "size": 12,
+        "color": "rgb(31, 183, 124)"
+      },
+      {
+        "el": "div.transparency-content > div > p > a",
+        "text": "GitHub",
+        "ratio": 1.81,
+        "min": 4.5,
+        "size": 14,
+        "color": "rgb(240, 164, 0)"
+      },
+      {
+        "el": "div.partners-grid > article.card.partner-card > div.card-body > span.partner-type.academic",
+        "text": "Académique",
+        "ratio": 3.21,
+        "min": 4.5,
+        "size": 12,
+        "color": "rgb(196, 118, 0)"
+      },
+      {
+        "el": "div.partners-grid > article.card.partner-card > div.card-body > span.partner-type.academic",
+        "text": "Académique",
+        "ratio": 3.21,
+        "min": 4.5,
+        "size": 12,
+        "color": "rgb(196, 118, 0)"
+      },
+      {
+        "el": "div.partners-grid > article.card.partner-card > div.card-body > span.partner-type.academic",
+        "text": "Académique",
+        "ratio": 3.21,
+        "min": 4.5,
+        "size": 12,
+        "color": "rgb(196, 118, 0)"
+      }
+    ],
+    "h1": [
+      "Nos partenaires"
+    ],
+    "headings": [
+      1,
+      2,
+      3,
+      3,
+      3,
+      3,
+      3,
+      2,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      2,
+      3,
+      3,
+      3,
+      3,
+      4,
+      2,
+      3,
+      3,
+      3,
+      2,
+      3,
+      3,
+      3,
+      3,
+      3,
+      2,
+      3
+    ],
+    "headingJump": null,
+    "landmarks": {
+      "main": 1,
+      "header": 1,
+      "footer": 1,
+      "nav": 0
+    },
+    "skipLink": true,
+    "mainTarget": true,
+    "imgNoAlt": [],
+    "imgNoDim": 0,
+    "inputsNoLabel": [],
+    "emptyLinks": [],
+    "minFont": 12,
+    "tinyTextCount": 0,
+    "bodyLineHeight": "24px",
+    "bodyFont": "Inter, sans-serif",
+    "maxMeasureChars": 53,
+    "horizontalScrollInside": [],
+    "brokenAnchorTargets": []
+  },
+  {
+    "name": "tablet-768",
+    "width": 768,
+    "height": 5177,
+    "dpr": 1,
+    "mobile": false,
+    "url": "/don",
+    "viewport": 768,
+    "overflowX": 0,
+    "offenders": [],
+    "smallTargets": [
+      {
+        "el": "div.donate > header.page-header.no-print > div.container > a.back-link",
+        "label": "Accueil",
+        "w": 98,
+        "h": 37
+      },
+      {
+        "el": "div.card-body > div.frequency-options > label.frequency-option.selected > input",
+        "label": "once",
+        "w": 13,
+        "h": 13
+      },
+      {
+        "el": "div.card-body > div.frequency-options > label.frequency-option > input",
+        "label": "monthly",
+        "w": 13,
+        "h": 13
+      }
+    ],
+    "lowContrast": [
+      {
+        "el": "section > div.grid-4 > div.kpi-card > div.kpi-trend.up",
+        "text": "+23% vs 2023",
+        "ratio": 2.23,
+        "min": 4.5,
+        "size": 12,
+        "color": "rgb(31, 183, 124)"
+      },
+      {
+        "el": "section > div.grid-4 > div.kpi-card > div.kpi-trend.up",
+        "text": "+412 ce mois",
+        "ratio": 2.23,
+        "min": 4.5,
+        "size": 12,
+        "color": "rgb(31, 183, 124)"
+      },
+      {
+        "el": "section > div.grid-4 > div.kpi-card > div.kpi-trend.up",
+        "text": "Stable",
+        "ratio": 2.23,
+        "min": 4.5,
+        "size": 12,
+        "color": "rgb(31, 183, 124)"
+      },
+      {
+        "el": "section > div.grid-4 > div.kpi-card > div.kpi-trend.up",
+        "text": "Optimisé -12%",
+        "ratio": 2.23,
+        "min": 4.5,
+        "size": 12,
+        "color": "rgb(31, 183, 124)"
+      },
+      {
+        "el": "div.card-body > ul.commitments-list > li > a",
+        "text": "GitHub",
+        "ratio": 1.63,
+        "min": 4.5,
+        "size": 16,
+        "color": "rgb(240, 164, 0)"
+      },
+      {
+        "el": "article.card.testimonial-card > div.card-body > div.testimonial-header > div.avatar",
+        "text": "AB",
+        "ratio": 1.72,
+        "min": 4.5,
+        "size": 14,
+        "color": "rgb(240, 164, 0)"
+      },
+      {
+        "el": "article.card.testimonial-card > div.card-body > div.testimonial-header > div.avatar",
+        "text": "FS",
+        "ratio": 1.72,
+        "min": 4.5,
+        "size": 14,
+        "color": "rgb(240, 164, 0)"
+      },
+      {
+        "el": "article.card.testimonial-card > div.card-body > div.testimonial-header > div.avatar",
+        "text": "PK",
+        "ratio": 1.72,
+        "min": 4.5,
+        "size": 14,
+        "color": "rgb(240, 164, 0)"
+      }
+    ],
+    "h1": [
+      "Soutenir Med'in Africa"
+    ],
+    "headings": [
+      1,
+      2,
+      2,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      4,
+      2,
+      4,
+      4,
+      2,
+      2,
+      3,
+      3,
+      3
+    ],
+    "headingJump": "h2 -> h4",
+    "landmarks": {
+      "main": 1,
+      "header": 1,
+      "footer": 1,
+      "nav": 0
+    },
+    "skipLink": true,
+    "mainTarget": true,
+    "imgNoAlt": [],
+    "imgNoDim": 0,
+    "inputsNoLabel": [],
+    "emptyLinks": [],
+    "minFont": 12,
+    "tinyTextCount": 0,
+    "bodyLineHeight": "24px",
+    "bodyFont": "Inter, sans-serif",
+    "maxMeasureChars": 53,
+    "horizontalScrollInside": [],
+    "brokenAnchorTargets": []
+  },
+  {
+    "name": "tablet-768",
+    "width": 768,
+    "height": 4778,
+    "dpr": 1,
+    "mobile": false,
+    "url": "/blog",
+    "viewport": 768,
+    "overflowX": 0,
+    "offenders": [],
+    "smallTargets": [
+      {
+        "el": "div.blog > header.page-header.no-print > div.container > a.back-link",
+        "label": "Accueil",
+        "w": 98,
+        "h": 37
+      },
+      {
+        "el": "div.filters-row > div.search-wrapper > div.search-bar > input",
+        "label": "INPUT",
+        "w": 346,
+        "h": 21
+      },
+      {
+        "el": "article.card.blog-post > div.card-body > h3 > a",
+        "label": "Comment fonctionne l'IA MedGemma 2 dans votre co",
+        "w": 613,
+        "h": 24
+      },
+      {
+        "el": "article.card.blog-post > div.card-body > h3 > a",
+        "label": "Vérifier un médicament : mode d'emploi complet",
+        "w": 468,
+        "h": 24
+      },
+      {
+        "el": "article.card.blog-post > div.card-body > h3 > a",
+        "label": "Téléconsultation en 3G : nos astuces pour une co",
+        "w": 612,
+        "h": 24
+      },
+      {
+        "el": "article.card.blog-post > div.card-body > h3 > a",
+        "label": "La charte éthique du médecin bénévole Med'in Afr",
+        "w": 512,
+        "h": 24
+      },
+      {
+        "el": "article.card.blog-post > div.card-body > h3 > a",
+        "label": "Comment rejoindre le réseau de médecins bénévole",
+        "w": 645,
+        "h": 24
+      }
+    ],
+    "lowContrast": [
+      {
+        "el": "div.featured-grid > div.featured-content > div.post-meta > span.post-category",
+        "text": "Lancement",
+        "ratio": 1.72,
+        "min": 4.5,
+        "size": 12,
+        "color": "rgb(240, 164, 0)"
+      },
+      {
+        "el": "article.card.blog-post > div.card-body > div.post-meta > span.post-category",
+        "text": "IA & Santé",
+        "ratio": 1.72,
+        "min": 4.5,
+        "size": 12,
+        "color": "rgb(240, 164, 0)"
+      },
+      {
+        "el": "article.card.blog-post > div.card-body > div.post-author > span.avatar",
+        "text": "KD",
+        "ratio": 3.54,
+        "min": 4.5,
+        "size": 13,
+        "color": "rgb(255, 255, 255)"
+      },
+      {
+        "el": "article.card.blog-post > div.card-body > div.post-meta > span.post-category",
+        "text": "Sécurité",
+        "ratio": 1.72,
+        "min": 4.5,
+        "size": 12,
+        "color": "rgb(240, 164, 0)"
+      },
+      {
+        "el": "article.card.blog-post > div.card-body > div.post-author > span.avatar",
+        "text": "FK",
+        "ratio": 2.97,
+        "min": 4.5,
+        "size": 13,
+        "color": "rgb(255, 255, 255)"
+      },
+      {
+        "el": "article.card.blog-post > div.card-body > div.post-meta > span.post-category",
+        "text": "Guide pratique",
+        "ratio": 1.72,
+        "min": 4.5,
+        "size": 12,
+        "color": "rgb(240, 164, 0)"
+      },
+      {
+        "el": "article.card.blog-post > div.card-body > div.post-author > span.avatar",
+        "text": "ÉT",
+        "ratio": 2.21,
+        "min": 4.5,
+        "size": 13,
+        "color": "rgb(255, 255, 255)"
+      },
+      {
+        "el": "article.card.blog-post > div.card-body > div.post-meta > span.post-category",
+        "text": "Éthique",
+        "ratio": 1.72,
+        "min": 4.5,
+        "size": 12,
+        "color": "rgb(240, 164, 0)"
+      },
+      {
+        "el": "article.card.blog-post > div.card-body > div.post-meta > span.post-category",
+        "text": "Sécurité",
+        "ratio": 1.72,
+        "min": 4.5,
+        "size": 12,
+        "color": "rgb(240, 164, 0)"
+      },
+      {
+        "el": "article.card.blog-post > div.card-body > div.post-meta > span.post-category",
+        "text": "Témoignages",
+        "ratio": 1.72,
+        "min": 4.5,
+        "size": 12,
+        "color": "rgb(240, 164, 0)"
+      },
+      {
+        "el": "article.card.blog-post > div.card-body > div.post-author > span.avatar",
+        "text": "ÉI",
+        "ratio": 2.21,
+        "min": 4.5,
+        "size": 13,
+        "color": "rgb(255, 255, 255)"
+      },
+      {
+        "el": "article.card.blog-post > div.card-body > div.post-meta > span.post-category",
+        "text": "Guide pratique",
+        "ratio": 1.72,
+        "min": 4.5,
+        "size": 12,
+        "color": "rgb(240, 164, 0)"
+      },
+      {
+        "el": "article.card.blog-post > div.card-body > div.post-author > span.avatar",
+        "text": "SB",
+        "ratio": 3.54,
+        "min": 4.5,
+        "size": 13,
+        "color": "rgb(255, 255, 255)"
+      }
+    ],
+    "h1": [
+      "Blog santé"
+    ],
+    "headings": [
+      1,
+      2,
+      2,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3
+    ],
+    "headingJump": null,
+    "landmarks": {
+      "main": 1,
+      "header": 1,
+      "footer": 1,
+      "nav": 0
+    },
+    "skipLink": true,
+    "mainTarget": true,
+    "imgNoAlt": [],
+    "imgNoDim": 8,
+    "inputsNoLabel": [],
+    "emptyLinks": [],
+    "minFont": 12,
+    "tinyTextCount": 0,
+    "bodyLineHeight": "24px",
+    "bodyFont": "Inter, sans-serif",
+    "maxMeasureChars": 53,
+    "horizontalScrollInside": [],
+    "brokenAnchorTargets": []
+  },
+  {
+    "name": "tablet-768",
+    "width": 768,
+    "height": 1527,
+    "dpr": 1,
+    "mobile": false,
+    "url": "/legal/mentions",
+    "viewport": 768,
+    "overflowX": 0,
+    "offenders": [],
+    "smallTargets": [
+      {
+        "el": "div.legal > header.page-header.no-print > div.container > a.back-link",
+        "label": "Accueil",
+        "w": 98,
+        "h": 37
+      }
+    ],
+    "lowContrast": [
+      {
+        "el": "div.card-body > div > p > a",
+        "text": "github.com/medinafrica",
+        "ratio": 1.81,
+        "min": 4.5,
+        "size": 14,
+        "color": "rgb(240, 164, 0)"
+      },
+      {
+        "el": "div.card-body > div > p > a",
+        "text": "contact@medinafrica.org",
+        "ratio": 1.81,
+        "min": 4.5,
+        "size": 14,
+        "color": "rgb(240, 164, 0)"
+      },
+      {
+        "el": "div.card-body > div > p > a",
+        "text": "dpo@medinafrica.org",
+        "ratio": 1.81,
+        "min": 4.5,
+        "size": 14,
+        "color": "rgb(240, 164, 0)"
+      }
+    ],
+    "h1": [
+      "Mentions légales"
+    ],
+    "headings": [
+      1,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3
+    ],
+    "headingJump": "h1 -> h3",
+    "landmarks": {
+      "main": 1,
+      "header": 1,
+      "footer": 1,
+      "nav": 1
+    },
+    "skipLink": true,
+    "mainTarget": true,
+    "imgNoAlt": [],
+    "imgNoDim": 0,
+    "inputsNoLabel": [],
+    "emptyLinks": [],
+    "minFont": 14,
+    "tinyTextCount": 0,
+    "bodyLineHeight": "24px",
+    "bodyFont": "Inter, sans-serif",
+    "maxMeasureChars": 53,
+    "horizontalScrollInside": [],
+    "brokenAnchorTargets": []
+  },
+  {
+    "name": "tablet-768",
+    "width": 768,
+    "height": 1024,
+    "dpr": 1,
+    "mobile": false,
+    "url": "/login",
+    "viewport": 768,
+    "overflowX": 0,
+    "offenders": [],
+    "smallTargets": [
+      {
+        "el": "div > main.access-page > section.access-panel > a.access-logo",
+        "label": "Med’in Africa",
+        "w": 510,
+        "h": 27
+      },
+      {
+        "el": "div.access-content > form > details.access-demos > summary",
+        "label": "Comptes de démonstration",
+        "w": 510,
+        "h": 21
+      },
+      {
+        "el": "div.access-content > form > details.access-demos > button",
+        "label": "BUTTON",
+        "w": 83,
+        "h": 41
+      },
+      {
+        "el": "div.access-content > form > details.access-demos > button",
+        "label": "BUTTON",
+        "w": 121,
+        "h": 41
+      },
+      {
+        "el": "div.access-content > form > details.access-demos > button",
+        "label": "BUTTON",
+        "w": 72,
+        "h": 41
+      },
+      {
+        "el": "main.access-page > section.access-panel > div.access-content > a.access-doctor",
+        "label": "Médecin bénévole · Préinscription",
+        "w": 510,
+        "h": 21
+      },
+      {
+        "el": "div > main.access-page > section.access-panel > a.access-back",
+        "label": "Retour à l’accueil",
+        "w": 510,
+        "h": 21
+      }
+    ],
+    "lowContrast": [],
+    "h1": [
+      "Bienvenue"
+    ],
+    "headings": [
+      1,
+      2
+    ],
+    "headingJump": null,
+    "landmarks": {
+      "main": 1,
+      "header": 0,
+      "footer": 0,
+      "nav": 0
+    },
+    "skipLink": false,
+    "mainTarget": true,
+    "imgNoAlt": [],
+    "imgNoDim": 1,
+    "inputsNoLabel": [],
+    "emptyLinks": [
+      "div.access-content > form > details.access-demos > button",
+      "div.access-content > form > details.access-demos > button",
+      "div.access-content > form > details.access-demos > button"
+    ],
+    "minFont": 14,
+    "tinyTextCount": 0,
+    "bodyLineHeight": "25.6px",
+    "bodyFont": "Inter, sans-serif",
+    "maxMeasureChars": 32,
+    "horizontalScrollInside": [],
+    "brokenAnchorTargets": []
+  },
+  {
+    "name": "desktop-1440",
+    "width": 1440,
+    "height": 3835,
+    "dpr": 1,
+    "mobile": false,
+    "url": "/",
+    "viewport": 1440,
+    "overflowX": 0,
+    "offenders": [],
+    "smallTargets": [
+      {
+        "el": "div.motion-landing > header.ml-nav > div.ml-wrap > a.ml-brand",
+        "label": "Med’in Africa",
+        "w": 194,
+        "h": 29
+      },
+      {
+        "el": "header.ml-nav > div.ml-wrap > nav > a",
+        "label": "Annuaire",
+        "w": 61,
+        "h": 21
+      },
+      {
+        "el": "header.ml-nav > div.ml-wrap > nav > a",
+        "label": "Comment ça marche",
+        "w": 140,
+        "h": 21
+      },
+      {
+        "el": "header.ml-nav > div.ml-wrap > nav > a",
+        "label": "Impact",
+        "w": 47,
+        "h": 21
+      },
+      {
+        "el": "header.ml-nav > div.ml-wrap > nav > a",
+        "label": "Médicaments",
+        "w": 92,
+        "h": 21
+      },
+      {
+        "el": "header.ml-nav > div.ml-wrap > nav > a",
+        "label": "Je suis médecin",
+        "w": 109,
+        "h": 21
+      },
+      {
+        "el": "section.ml-hero > div.ml-wrap > form > input",
+        "label": "Nom, spécialité ou ville",
+        "w": 341,
+        "h": 24
+      },
+      {
+        "el": "main > section.ml-hero > div.ml-wrap > a.ml-discover",
+        "label": "Découvrir le parcours",
+        "w": 178,
+        "h": 21
+      },
+      {
+        "el": "section.ml-impact > div.ml-wrap > div.ml-impact-text > a.ml-more",
+        "label": "Voir les indicateurs",
+        "w": 169,
+        "h": 39
+      },
+      {
+        "el": "main > section.ml-doctors > div.ml-wrap > a.ml-more",
+        "label": "Voir tous les médecins",
+        "w": 193,
+        "h": 39
+      },
+      {
+        "el": "footer.ml-foot > div.ml-wrap > div > a.ml-brand",
+        "label": "Med’in Africa",
+        "w": 194,
+        "h": 29
+      },
+      {
+        "el": "footer.ml-foot > div.ml-wrap > div > a.ml-more",
+        "label": "Retour en haut ↑",
+        "w": 124,
+        "h": 39
+      },
+      {
+        "el": "footer.ml-foot > div.ml-wrap > div > a",
+        "label": "Annuaire des médecins",
+        "w": 155,
+        "h": 21
+      },
+      {
+        "el": "footer.ml-foot > div.ml-wrap > div > a",
+        "label": "Vérifier un médicament",
+        "w": 154,
+        "h": 21
+      },
+      {
+        "el": "footer.ml-foot > div.ml-wrap > div > a",
+        "label": "Devenir médecin",
+        "w": 111,
+        "h": 21
+      },
+      {
+        "el": "footer.ml-foot > div.ml-wrap > div > a",
+        "label": "Comment ça marche",
+        "w": 138,
+        "h": 21
+      },
+      {
+        "el": "footer.ml-foot > div.ml-wrap > div > a",
+        "label": "Impact",
+        "w": 45,
+        "h": 21
+      },
+      {
+        "el": "footer.ml-foot > div.ml-wrap > div > a",
+        "label": "Partenaires",
+        "w": 75,
+        "h": 21
+      },
+      {
+        "el": "footer.ml-foot > div.ml-wrap > div > a",
+        "label": "Blog santé",
+        "w": 70,
+        "h": 21
+      },
+      {
+        "el": "footer.ml-foot > div.ml-wrap > div > a",
+        "label": "Faire un don",
+        "w": 82,
+        "h": 21
+      }
+    ],
+    "lowContrast": [],
+    "h1": [
+      "Un médecin, à votre écoute."
+    ],
+    "headings": [
+      1,
+      2,
+      3,
+      3,
+      3,
+      2,
+      2,
+      3,
+      3,
+      3,
+      2
+    ],
+    "headingJump": null,
+    "landmarks": {
+      "main": 1,
+      "header": 1,
+      "footer": 1,
+      "nav": 1
+    },
+    "skipLink": true,
+    "mainTarget": true,
+    "imgNoAlt": [],
+    "imgNoDim": 8,
+    "inputsNoLabel": [],
+    "emptyLinks": [],
+    "minFont": 14,
+    "tinyTextCount": 0,
+    "bodyLineHeight": "30.5784px",
+    "bodyFont": "Inter, sans-serif",
+    "maxMeasureChars": 28,
+    "horizontalScrollInside": [],
+    "brokenAnchorTargets": []
+  },
+  {
+    "name": "desktop-1440",
+    "width": 1440,
+    "height": 1676,
+    "dpr": 1,
+    "mobile": false,
+    "url": "/medecins",
+    "viewport": 1440,
+    "overflowX": 0,
+    "offenders": [],
+    "smallTargets": [
+      {
+        "el": "div.doctor-directory.public-home > header.lp-nav.no-print > div.container.lp-nav-inner > a.lp-logo",
+        "label": "Med'in Africa - Accueil",
+        "w": 182,
+        "h": 36
+      },
+      {
+        "el": "header.lp-nav.no-print > div.container.lp-nav-inner > nav.lp-links > a.lp-link.active",
+        "label": "Annuaire",
+        "w": 86,
+        "h": 37
+      },
+      {
+        "el": "header.lp-nav.no-print > div.container.lp-nav-inner > nav.lp-links > a.lp-link",
+        "label": "Vérifier un médicament",
+        "w": 180,
+        "h": 37
+      },
+      {
+        "el": "header.lp-nav.no-print > div.container.lp-nav-inner > nav.lp-links > a.lp-link",
+        "label": "Comment ça marche",
+        "w": 163,
+        "h": 37
+      },
+      {
+        "el": "header.lp-nav.no-print > div.container.lp-nav-inner > nav.lp-links > a.lp-link",
+        "label": "Impact",
+        "w": 70,
+        "h": 37
+      },
+      {
+        "el": "header.lp-nav.no-print > div.container.lp-nav-inner > div.lp-nav-ctas > a.btn.btn-ghost",
+        "label": "Connexion",
+        "w": 117,
+        "h": 42
+      },
+      {
+        "el": "div.container > div.page-header-content > div > a.directory-home",
+        "label": "← Accueil",
+        "w": 76,
+        "h": 40
+      },
+      {
+        "el": "div.container > div.search-section > div.search-bar > input",
+        "label": "Rechercher par nom, spécialité, ville…",
+        "w": 366,
+        "h": 21
+      },
+      {
+        "el": "div.container > div.lp-footer-grid > div.lp-footer-brand > a.lp-logo.lp-footer-logo",
+        "label": "Med'in Africa - Accueil",
+        "w": 360,
+        "h": 36
+      },
+      {
+        "el": "div.container > div.lp-footer-grid > div.lp-footer-brand > a.lp-footer-action",
+        "label": "Soutenir le projet",
+        "w": 153,
+        "h": 24
+      },
+      {
+        "el": "footer.lp-footer.no-print > div.container > div.lp-footer-bottom > a",
+        "label": "Retour en haut",
+        "w": 97,
+        "h": 17
+      }
+    ],
+    "lowContrast": [
+      {
+        "el": "a.doctor-card-link > div.doctor-card-body > div.doctor-footer > span.chip.chip-success",
+        "text": "Disponible maintenant",
+        "ratio": 2.2,
+        "min": 4.5,
+        "size": 12,
+        "color": "rgb(31, 183, 124)"
+      },
+      {
+        "el": "a.doctor-card-link > div.doctor-card-body > div.doctor-footer > span.chip.chip-warn",
+        "text": "Sur rendez-vous",
+        "ratio": 3.21,
+        "min": 4.5,
+        "size": 12,
+        "color": "rgb(196, 118, 0)"
+      },
+      {
+        "el": "a.doctor-card-link > div.doctor-card-body > div.doctor-footer > span.chip.chip-success",
+        "text": "Disponible maintenant",
+        "ratio": 2.2,
+        "min": 4.5,
+        "size": 12,
+        "color": "rgb(31, 183, 124)"
+      },
+      {
+        "el": "a.doctor-card-link > div.doctor-card-body > div.doctor-footer > span.chip.chip-success",
+        "text": "Disponible maintenant",
+        "ratio": 2.2,
+        "min": 4.5,
+        "size": 12,
+        "color": "rgb(31, 183, 124)"
+      },
+      {
+        "el": "a.doctor-card-link > div.doctor-card-body > div.doctor-footer > span.chip.chip-warn",
+        "text": "Sur rendez-vous",
+        "ratio": 3.21,
+        "min": 4.5,
+        "size": 12,
+        "color": "rgb(196, 118, 0)"
+      },
+      {
+        "el": "a.doctor-card-link > div.doctor-card-body > div.doctor-footer > span.chip.chip-success",
+        "text": "Disponible maintenant",
+        "ratio": 2.2,
+        "min": 4.5,
+        "size": 12,
+        "color": "rgb(31, 183, 124)"
+      }
+    ],
+    "h1": [
+      "Trouver un médecin"
+    ],
+    "headings": [
+      1,
+      2,
+      2,
+      2,
+      2,
+      2,
+      2,
+      4,
+      4,
+      4,
+      4
+    ],
+    "headingJump": "h2 -> h4",
+    "landmarks": {
+      "main": 1,
+      "header": 2,
+      "footer": 1,
+      "nav": 2
+    },
+    "skipLink": true,
+    "mainTarget": true,
+    "imgNoAlt": [],
+    "imgNoDim": 3,
+    "inputsNoLabel": [],
+    "emptyLinks": [],
+    "minFont": 12,
+    "tinyTextCount": 0,
+    "bodyLineHeight": "24px",
+    "bodyFont": "Inter, sans-serif",
+    "maxMeasureChars": 89,
+    "horizontalScrollInside": [],
+    "brokenAnchorTargets": []
+  },
+  {
+    "name": "desktop-1440",
+    "width": 1440,
+    "height": 1367,
+    "dpr": 1,
+    "mobile": false,
+    "url": "/verifier-medicament",
+    "viewport": 1440,
+    "overflowX": 0,
+    "offenders": [],
+    "smallTargets": [
+      {
+        "el": "div.drug-verification.public-home > header.lp-nav.no-print > div.container.lp-nav-inner > a.lp-logo",
+        "label": "Med'in Africa - Accueil",
+        "w": 182,
+        "h": 36
+      },
+      {
+        "el": "header.lp-nav.no-print > div.container.lp-nav-inner > nav.lp-links > a.lp-link",
+        "label": "Annuaire",
+        "w": 84,
+        "h": 37
+      },
+      {
+        "el": "header.lp-nav.no-print > div.container.lp-nav-inner > nav.lp-links > a.lp-link.active",
+        "label": "Vérifier un médicament",
+        "w": 184,
+        "h": 37
+      },
+      {
+        "el": "header.lp-nav.no-print > div.container.lp-nav-inner > nav.lp-links > a.lp-link",
+        "label": "Comment ça marche",
+        "w": 163,
+        "h": 37
+      },
+      {
+        "el": "header.lp-nav.no-print > div.container.lp-nav-inner > nav.lp-links > a.lp-link",
+        "label": "Impact",
+        "w": 70,
+        "h": 37
+      },
+      {
+        "el": "header.lp-nav.no-print > div.container.lp-nav-inner > div.lp-nav-ctas > a.btn.btn-ghost",
+        "label": "Connexion",
+        "w": 117,
+        "h": 42
+      },
+      {
+        "el": "section.card.verification-form > form.verification-form-fields > div.form-actions > button.btn.btn-primary",
+        "label": "Simuler la vérification",
+        "w": 335,
+        "h": 42
+      },
+      {
+        "el": "section.card.verification-form > form.verification-form-fields > div.form-actions > button.btn.btn-ghost",
+        "label": "Effacer",
+        "w": 335,
+        "h": 42
+      },
+      {
+        "el": "div.container > div.lp-footer-grid > div.lp-footer-brand > a.lp-logo.lp-footer-logo",
+        "label": "Med'in Africa - Accueil",
+        "w": 360,
+        "h": 36
+      },
+      {
+        "el": "div.container > div.lp-footer-grid > div.lp-footer-brand > a.lp-footer-action",
+        "label": "Soutenir le projet",
+        "w": 153,
+        "h": 24
+      },
+      {
+        "el": "footer.lp-footer.no-print > div.container > div.lp-footer-bottom > a",
+        "label": "Retour en haut",
+        "w": 97,
+        "h": 17
+      }
+    ],
+    "lowContrast": [],
+    "h1": [
+      "Vérifier un médicament"
+    ],
+    "headings": [
+      1,
+      2,
+      4,
+      4,
+      4,
+      4
+    ],
+    "headingJump": "h2 -> h4",
+    "landmarks": {
+      "main": 1,
+      "header": 2,
+      "footer": 1,
+      "nav": 2
+    },
+    "skipLink": true,
+    "mainTarget": true,
+    "imgNoAlt": [],
+    "imgNoDim": 0,
+    "inputsNoLabel": [],
+    "emptyLinks": [],
+    "minFont": 14,
+    "tinyTextCount": 0,
+    "bodyLineHeight": "24px",
+    "bodyFont": "Inter, sans-serif",
+    "maxMeasureChars": 89,
+    "horizontalScrollInside": [],
+    "brokenAnchorTargets": []
+  },
+  {
+    "name": "desktop-1440",
+    "width": 1440,
+    "height": 900,
+    "dpr": 1,
+    "mobile": false,
+    "url": "/je-suis-medecin",
+    "viewport": 1440,
+    "overflowX": 0,
+    "offenders": [],
+    "smallTargets": [
+      {
+        "el": "div > main.access-page.application-page > section.access-panel > a.access-logo",
+        "label": "Med’in Africa",
+        "w": 460,
+        "h": 27
+      },
+      {
+        "el": "div > main.access-page.application-page > section.access-panel > a.access-back",
+        "label": "Retour à l’accueil",
+        "w": 460,
+        "h": 21
+      }
+    ],
+    "lowContrast": [],
+    "h1": [
+      "Devenir médecin bénévole"
+    ],
+    "headings": [
+      1,
+      2,
+      2
+    ],
+    "headingJump": null,
+    "landmarks": {
+      "main": 1,
+      "header": 0,
+      "footer": 0,
+      "nav": 0
+    },
+    "skipLink": false,
+    "mainTarget": true,
+    "imgNoAlt": [],
+    "imgNoDim": 1,
+    "inputsNoLabel": [],
+    "emptyLinks": [],
+    "minFont": 12,
+    "tinyTextCount": 0,
+    "bodyLineHeight": "25.6px",
+    "bodyFont": "Inter, sans-serif",
+    "maxMeasureChars": 29,
+    "horizontalScrollInside": [],
+    "brokenAnchorTargets": []
+  },
+  {
+    "name": "desktop-1440",
+    "width": 1440,
+    "height": 4522,
+    "dpr": 1,
+    "mobile": false,
+    "url": "/comment-ca-marche",
+    "viewport": 1440,
+    "overflowX": 0,
+    "offenders": [],
+    "smallTargets": [
+      {
+        "el": "div.how-it-works > header.page-header.no-print > div.container > a.back-link",
+        "label": "Accueil",
+        "w": 98,
+        "h": 37
+      }
+    ],
+    "lowContrast": [
+      {
+        "el": "div.journey-timeline > article.journey-step > div.step-marker > span.step-number",
+        "text": "01",
+        "ratio": 1.72,
+        "min": 3,
+        "size": 20,
+        "color": "rgb(240, 164, 0)"
+      },
+      {
+        "el": "div.journey-timeline > article.journey-step > div.step-marker > span.step-number",
+        "text": "02",
+        "ratio": 1.72,
+        "min": 3,
+        "size": 20,
+        "color": "rgb(240, 164, 0)"
+      },
+      {
+        "el": "div.journey-timeline > article.journey-step > div.step-marker > span.step-number",
+        "text": "03",
+        "ratio": 1.72,
+        "min": 3,
+        "size": 20,
+        "color": "rgb(240, 164, 0)"
+      },
+      {
+        "el": "div.journey-timeline > article.journey-step > div.step-marker > span.step-number",
+        "text": "04",
+        "ratio": 1.72,
+        "min": 3,
+        "size": 20,
+        "color": "rgb(240, 164, 0)"
+      },
+      {
+        "el": "div.journey-timeline > article.journey-step > div.step-marker > span.step-number",
+        "text": "05",
+        "ratio": 1.72,
+        "min": 3,
+        "size": 20,
+        "color": "rgb(240, 164, 0)"
+      },
+      {
+        "el": "div.journey-timeline > article.journey-step > div.step-marker > span.step-number",
+        "text": "06",
+        "ratio": 1.72,
+        "min": 3,
+        "size": 20,
+        "color": "rgb(240, 164, 0)"
+      },
+      {
+        "el": "div.journey-timeline > article.journey-step > div.step-marker > span.step-number",
+        "text": "07",
+        "ratio": 1.72,
+        "min": 3,
+        "size": 20,
+        "color": "rgb(240, 164, 0)"
+      },
+      {
+        "el": "article.card.journey-card > div.card-body > div.journey-step-header > span.journey-step-number",
+        "text": "01",
+        "ratio": 1.72,
+        "min": 4.5,
+        "size": 16,
+        "color": "rgb(240, 164, 0)"
+      },
+      {
+        "el": "article.card.journey-card > div.card-body > div.journey-step-header > span.journey-step-number",
+        "text": "02",
+        "ratio": 1.72,
+        "min": 4.5,
+        "size": 16,
+        "color": "rgb(240, 164, 0)"
+      },
+      {
+        "el": "article.card.journey-card > div.card-body > div.journey-step-header > span.journey-step-number",
+        "text": "03",
+        "ratio": 1.72,
+        "min": 4.5,
+        "size": 16,
+        "color": "rgb(240, 164, 0)"
+      },
+      {
+        "el": "article.card.journey-card > div.card-body > div.journey-step-header > span.journey-step-number",
+        "text": "04",
+        "ratio": 1.72,
+        "min": 4.5,
+        "size": 16,
+        "color": "rgb(240, 164, 0)"
+      },
+      {
+        "el": "article.card.journey-card > div.card-body > div.journey-step-header > span.journey-step-number",
+        "text": "05",
+        "ratio": 1.72,
+        "min": 4.5,
+        "size": 16,
+        "color": "rgb(240, 164, 0)"
+      },
+      {
+        "el": "article.card.journey-card > div.card-body > div.journey-step-header > span.journey-step-number",
+        "text": "06",
+        "ratio": 1.72,
+        "min": 4.5,
+        "size": 16,
+        "color": "rgb(240, 164, 0)"
+      }
+    ],
+    "h1": [
+      "Comment ça marche"
+    ],
+    "headings": [
+      1,
+      2,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      2,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      2,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      2,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      2
+    ],
+    "headingJump": null,
+    "landmarks": {
+      "main": 1,
+      "header": 1,
+      "footer": 1,
+      "nav": 0
+    },
+    "skipLink": true,
+    "mainTarget": true,
+    "imgNoAlt": [],
+    "imgNoDim": 0,
+    "inputsNoLabel": [],
+    "emptyLinks": [],
+    "minFont": 14,
+    "tinyTextCount": 0,
+    "bodyLineHeight": "24px",
+    "bodyFont": "Inter, sans-serif",
+    "maxMeasureChars": 89,
+    "horizontalScrollInside": [],
+    "brokenAnchorTargets": []
+  },
+  {
+    "name": "desktop-1440",
+    "width": 1440,
+    "height": 3221,
+    "dpr": 1,
+    "mobile": false,
+    "url": "/impact",
+    "viewport": 1440,
+    "overflowX": 0,
+    "offenders": [],
+    "smallTargets": [
+      {
+        "el": "div.impact > header.page-header.no-print > div.container > a.back-link",
+        "label": "Accueil",
+        "w": 98,
+        "h": 37
+      },
+      {
+        "el": "div.grid-3 > article.card > div.card-body > button.btn.btn-ghost",
+        "label": "Télécharger le dernier rapport",
+        "w": 228,
+        "h": 34
+      },
+      {
+        "el": "div.grid-3 > article.card > div.card-body > button.btn.btn-ghost",
+        "label": "Voir le dernier audit",
+        "w": 167,
+        "h": 34
+      },
+      {
+        "el": "div.grid-3 > article.card > div.card-body > button.btn.btn-ghost",
+        "label": "Voir la gouvernance",
+        "w": 170,
+        "h": 34
+      }
+    ],
+    "lowContrast": [
+      {
+        "el": "section > div.grid-4 > div.kpi-card > div.kpi-trend.up",
+        "text": "+12 ce mois",
+        "ratio": 2.23,
+        "min": 4.5,
+        "size": 12,
+        "color": "rgb(31, 183, 124)"
+      },
+      {
+        "el": "section > div.grid-4 > div.kpi-card > div.kpi-trend.up",
+        "text": "+342 ce mois",
+        "ratio": 2.23,
+        "min": 4.5,
+        "size": 12,
+        "color": "rgb(31, 183, 124)"
+      },
+      {
+        "el": "section > div.grid-4 > div.kpi-card > div.kpi-trend.up",
+        "text": "+287 ce mois",
+        "ratio": 2.23,
+        "min": 4.5,
+        "size": 12,
+        "color": "rgb(31, 183, 124)"
+      },
+      {
+        "el": "section > div.grid-4 > div.kpi-card > div.kpi-trend.up",
+        "text": "Sénégal, Côte d'Ivoire",
+        "ratio": 2.23,
+        "min": 4.5,
+        "size": 12,
+        "color": "rgb(31, 183, 124)"
+      },
+      {
+        "el": "section > div.grid-4 > div.kpi-card > div.kpi-trend.up",
+        "text": "+1 203 ce mois",
+        "ratio": 2.23,
+        "min": 4.5,
+        "size": 12,
+        "color": "rgb(31, 183, 124)"
+      },
+      {
+        "el": "section > div.grid-4 > div.kpi-card > div.kpi-trend.up",
+        "text": "5 ce mois",
+        "ratio": 2.23,
+        "min": 4.5,
+        "size": 12,
+        "color": "rgb(31, 183, 124)"
+      },
+      {
+        "el": "section > div.grid-4 > div.kpi-card > div.kpi-trend.up",
+        "text": "+156 h ce mois",
+        "ratio": 2.23,
+        "min": 4.5,
+        "size": 12,
+        "color": "rgb(31, 183, 124)"
+      },
+      {
+        "el": "section > div.grid-4 > div.kpi-card > div.kpi-trend.up",
+        "text": "Stable",
+        "ratio": 2.23,
+        "min": 4.5,
+        "size": 12,
+        "color": "rgb(31, 183, 124)"
+      },
+      {
+        "el": "table.table > thead > tr > th",
+        "text": "Pays",
+        "ratio": 4.13,
+        "min": 4.5,
+        "size": 12,
+        "color": "rgb(90, 112, 102)"
+      },
+      {
+        "el": "table.table > thead > tr > th",
+        "text": "Médecins",
+        "ratio": 4.13,
+        "min": 4.5,
+        "size": 12,
+        "color": "rgb(90, 112, 102)"
+      },
+      {
+        "el": "table.table > thead > tr > th",
+        "text": "Consultations",
+        "ratio": 4.13,
+        "min": 4.5,
+        "size": 12,
+        "color": "rgb(90, 112, 102)"
+      },
+      {
+        "el": "table.table > thead > tr > th",
+        "text": "Patients",
+        "ratio": 4.13,
+        "min": 4.5,
+        "size": 12,
+        "color": "rgb(90, 112, 102)"
+      },
+      {
+        "el": "table.table > thead > tr > th",
+        "text": "Cas d'usage",
+        "ratio": 4.13,
+        "min": 4.5,
+        "size": 12,
+        "color": "rgb(90, 112, 102)"
+      },
+      {
+        "el": "table.table > thead > tr > th",
+        "text": "Utilisations",
+        "ratio": 4.13,
+        "min": 4.5,
+        "size": 12,
+        "color": "rgb(90, 112, 102)"
+      },
+      {
+        "el": "table.table > thead > tr > th",
+        "text": "Taux acceptation",
+        "ratio": 4.13,
+        "min": 4.5,
+        "size": 12,
+        "color": "rgb(90, 112, 102)"
+      }
+    ],
+    "h1": [
+      "Tableau de bord d'impact"
+    ],
+    "headings": [
+      1,
+      2,
+      2,
+      3,
+      3,
+      2,
+      3,
+      3,
+      3,
+      3,
+      2,
+      3,
+      3,
+      3,
+      2
+    ],
+    "headingJump": null,
+    "landmarks": {
+      "main": 1,
+      "header": 1,
+      "footer": 1,
+      "nav": 0
+    },
+    "skipLink": true,
+    "mainTarget": true,
+    "imgNoAlt": [],
+    "imgNoDim": 0,
+    "inputsNoLabel": [],
+    "emptyLinks": [],
+    "minFont": 12,
+    "tinyTextCount": 0,
+    "bodyLineHeight": "24px",
+    "bodyFont": "Inter, sans-serif",
+    "maxMeasureChars": 89,
+    "horizontalScrollInside": [],
+    "brokenAnchorTargets": []
+  },
+  {
+    "name": "desktop-1440",
+    "width": 1440,
+    "height": 3253,
+    "dpr": 1,
+    "mobile": false,
+    "url": "/partenaires",
+    "viewport": 1440,
+    "overflowX": 0,
+    "offenders": [],
+    "smallTargets": [
+      {
+        "el": "div.partners > header.page-header.no-print > div.container > a.back-link",
+        "label": "Accueil",
+        "w": 98,
+        "h": 37
+      }
+    ],
+    "lowContrast": [
+      {
+        "el": "div.partners-grid > article.card.partner-card > div.card-body > span.partner-type.technical",
+        "text": "Technique",
+        "ratio": 1.72,
+        "min": 4.5,
+        "size": 12,
+        "color": "rgb(240, 164, 0)"
+      },
+      {
+        "el": "div.partners-grid > article.card.partner-card > div.card-body > span.partner-type.technical",
+        "text": "Technique",
+        "ratio": 1.72,
+        "min": 4.5,
+        "size": 12,
+        "color": "rgb(240, 164, 0)"
+      },
+      {
+        "el": "div.partners-grid > article.card.partner-card > div.card-body > span.partner-type.technical",
+        "text": "Technique",
+        "ratio": 1.72,
+        "min": 4.5,
+        "size": 12,
+        "color": "rgb(240, 164, 0)"
+      },
+      {
+        "el": "div.partners-grid > article.card.partner-card > div.card-body > span.partner-type.technical",
+        "text": "Technique",
+        "ratio": 1.72,
+        "min": 4.5,
+        "size": 12,
+        "color": "rgb(240, 164, 0)"
+      },
+      {
+        "el": "div.partners-grid > article.card.partner-card > div.card-body > span.partner-type.technical",
+        "text": "Technique",
+        "ratio": 1.72,
+        "min": 4.5,
+        "size": 12,
+        "color": "rgb(240, 164, 0)"
+      },
+      {
+        "el": "div.partners-grid > article.card.partner-card > div.card-body > span.partner-type.technical",
+        "text": "Technique",
+        "ratio": 1.72,
+        "min": 4.5,
+        "size": 12,
+        "color": "rgb(240, 164, 0)"
+      },
+      {
+        "el": "div.partners-grid > article.card.partner-card > div.card-body > span.partner-type.financial",
+        "text": "Financier",
+        "ratio": 2.2,
+        "min": 4.5,
+        "size": 12,
+        "color": "rgb(31, 183, 124)"
+      },
+      {
+        "el": "div.partners-grid > article.card.partner-card > div.card-body > span.partner-type.financial",
+        "text": "Financier",
+        "ratio": 2.2,
+        "min": 4.5,
+        "size": 12,
+        "color": "rgb(31, 183, 124)"
+      },
+      {
+        "el": "div.partners-grid > article.card.partner-card > div.card-body > span.partner-type.financial",
+        "text": "Financier",
+        "ratio": 2.2,
+        "min": 4.5,
+        "size": 12,
+        "color": "rgb(31, 183, 124)"
+      },
+      {
+        "el": "div.partners-grid > article.card.partner-card > div.card-body > span.partner-type.financial",
+        "text": "Financier",
+        "ratio": 2.2,
+        "min": 4.5,
+        "size": 12,
+        "color": "rgb(31, 183, 124)"
+      },
+      {
+        "el": "div.transparency-content > div > p > a",
+        "text": "GitHub",
+        "ratio": 1.81,
+        "min": 4.5,
+        "size": 14,
+        "color": "rgb(240, 164, 0)"
+      },
+      {
+        "el": "div.partners-grid > article.card.partner-card > div.card-body > span.partner-type.academic",
+        "text": "Académique",
+        "ratio": 3.21,
+        "min": 4.5,
+        "size": 12,
+        "color": "rgb(196, 118, 0)"
+      },
+      {
+        "el": "div.partners-grid > article.card.partner-card > div.card-body > span.partner-type.academic",
+        "text": "Académique",
+        "ratio": 3.21,
+        "min": 4.5,
+        "size": 12,
+        "color": "rgb(196, 118, 0)"
+      },
+      {
+        "el": "div.partners-grid > article.card.partner-card > div.card-body > span.partner-type.academic",
+        "text": "Académique",
+        "ratio": 3.21,
+        "min": 4.5,
+        "size": 12,
+        "color": "rgb(196, 118, 0)"
+      }
+    ],
+    "h1": [
+      "Nos partenaires"
+    ],
+    "headings": [
+      1,
+      2,
+      3,
+      3,
+      3,
+      3,
+      3,
+      2,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      2,
+      3,
+      3,
+      3,
+      3,
+      4,
+      2,
+      3,
+      3,
+      3,
+      2,
+      3,
+      3,
+      3,
+      3,
+      3,
+      2,
+      3
+    ],
+    "headingJump": null,
+    "landmarks": {
+      "main": 1,
+      "header": 1,
+      "footer": 1,
+      "nav": 0
+    },
+    "skipLink": true,
+    "mainTarget": true,
+    "imgNoAlt": [],
+    "imgNoDim": 0,
+    "inputsNoLabel": [],
+    "emptyLinks": [],
+    "minFont": 12,
+    "tinyTextCount": 0,
+    "bodyLineHeight": "24px",
+    "bodyFont": "Inter, sans-serif",
+    "maxMeasureChars": 89,
+    "horizontalScrollInside": [],
+    "brokenAnchorTargets": []
+  },
+  {
+    "name": "desktop-1440",
+    "width": 1440,
+    "height": 2898,
+    "dpr": 1,
+    "mobile": false,
+    "url": "/don",
+    "viewport": 1440,
+    "overflowX": 0,
+    "offenders": [],
+    "smallTargets": [
+      {
+        "el": "div.donate > header.page-header.no-print > div.container > a.back-link",
+        "label": "Accueil",
+        "w": 98,
+        "h": 37
+      },
+      {
+        "el": "div.card-body > div.frequency-options > label.frequency-option.selected > input",
+        "label": "once",
+        "w": 13,
+        "h": 13
+      },
+      {
+        "el": "div.card-body > div.frequency-options > label.frequency-option > input",
+        "label": "monthly",
+        "w": 13,
+        "h": 13
+      }
+    ],
+    "lowContrast": [
+      {
+        "el": "section > div.grid-4 > div.kpi-card > div.kpi-trend.up",
+        "text": "+23% vs 2023",
+        "ratio": 2.23,
+        "min": 4.5,
+        "size": 12,
+        "color": "rgb(31, 183, 124)"
+      },
+      {
+        "el": "section > div.grid-4 > div.kpi-card > div.kpi-trend.up",
+        "text": "+412 ce mois",
+        "ratio": 2.23,
+        "min": 4.5,
+        "size": 12,
+        "color": "rgb(31, 183, 124)"
+      },
+      {
+        "el": "section > div.grid-4 > div.kpi-card > div.kpi-trend.up",
+        "text": "Stable",
+        "ratio": 2.23,
+        "min": 4.5,
+        "size": 12,
+        "color": "rgb(31, 183, 124)"
+      },
+      {
+        "el": "section > div.grid-4 > div.kpi-card > div.kpi-trend.up",
+        "text": "Optimisé -12%",
+        "ratio": 2.23,
+        "min": 4.5,
+        "size": 12,
+        "color": "rgb(31, 183, 124)"
+      },
+      {
+        "el": "div.card-body > ul.commitments-list > li > a",
+        "text": "GitHub",
+        "ratio": 1.63,
+        "min": 4.5,
+        "size": 16,
+        "color": "rgb(240, 164, 0)"
+      },
+      {
+        "el": "article.card.testimonial-card > div.card-body > div.testimonial-header > div.avatar",
+        "text": "AB",
+        "ratio": 1.72,
+        "min": 4.5,
+        "size": 14,
+        "color": "rgb(240, 164, 0)"
+      },
+      {
+        "el": "article.card.testimonial-card > div.card-body > div.testimonial-header > div.avatar",
+        "text": "FS",
+        "ratio": 1.72,
+        "min": 4.5,
+        "size": 14,
+        "color": "rgb(240, 164, 0)"
+      },
+      {
+        "el": "article.card.testimonial-card > div.card-body > div.testimonial-header > div.avatar",
+        "text": "PK",
+        "ratio": 1.72,
+        "min": 4.5,
+        "size": 14,
+        "color": "rgb(240, 164, 0)"
+      }
+    ],
+    "h1": [
+      "Soutenir Med'in Africa"
+    ],
+    "headings": [
+      1,
+      2,
+      2,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      4,
+      2,
+      4,
+      4,
+      2,
+      2,
+      3,
+      3,
+      3
+    ],
+    "headingJump": "h2 -> h4",
+    "landmarks": {
+      "main": 1,
+      "header": 1,
+      "footer": 1,
+      "nav": 0
+    },
+    "skipLink": true,
+    "mainTarget": true,
+    "imgNoAlt": [],
+    "imgNoDim": 0,
+    "inputsNoLabel": [],
+    "emptyLinks": [],
+    "minFont": 12,
+    "tinyTextCount": 0,
+    "bodyLineHeight": "24px",
+    "bodyFont": "Inter, sans-serif",
+    "maxMeasureChars": 89,
+    "horizontalScrollInside": [],
+    "brokenAnchorTargets": []
+  },
+  {
+    "name": "desktop-1440",
+    "width": 1440,
+    "height": 2742,
+    "dpr": 1,
+    "mobile": false,
+    "url": "/blog",
+    "viewport": 1440,
+    "overflowX": 0,
+    "offenders": [],
+    "smallTargets": [
+      {
+        "el": "div.blog > header.page-header.no-print > div.container > a.back-link",
+        "label": "Accueil",
+        "w": 98,
+        "h": 37
+      },
+      {
+        "el": "div.filters-row > div.search-wrapper > div.search-bar > input",
+        "label": "INPUT",
+        "w": 346,
+        "h": 21
+      }
+    ],
+    "lowContrast": [
+      {
+        "el": "div.featured-grid > div.featured-content > div.post-meta > span.post-category",
+        "text": "Lancement",
+        "ratio": 1.72,
+        "min": 4.5,
+        "size": 12,
+        "color": "rgb(240, 164, 0)"
+      },
+      {
+        "el": "article.card.blog-post > div.card-body > div.post-meta > span.post-category",
+        "text": "IA & Santé",
+        "ratio": 1.72,
+        "min": 4.5,
+        "size": 12,
+        "color": "rgb(240, 164, 0)"
+      },
+      {
+        "el": "article.card.blog-post > div.card-body > div.post-author > span.avatar",
+        "text": "KD",
+        "ratio": 3.54,
+        "min": 4.5,
+        "size": 13,
+        "color": "rgb(255, 255, 255)"
+      },
+      {
+        "el": "article.card.blog-post > div.card-body > div.post-meta > span.post-category",
+        "text": "Sécurité",
+        "ratio": 1.72,
+        "min": 4.5,
+        "size": 12,
+        "color": "rgb(240, 164, 0)"
+      },
+      {
+        "el": "article.card.blog-post > div.card-body > div.post-author > span.avatar",
+        "text": "FK",
+        "ratio": 2.97,
+        "min": 4.5,
+        "size": 13,
+        "color": "rgb(255, 255, 255)"
+      },
+      {
+        "el": "article.card.blog-post > div.card-body > div.post-meta > span.post-category",
+        "text": "Guide pratique",
+        "ratio": 1.72,
+        "min": 4.5,
+        "size": 12,
+        "color": "rgb(240, 164, 0)"
+      },
+      {
+        "el": "article.card.blog-post > div.card-body > div.post-author > span.avatar",
+        "text": "ÉT",
+        "ratio": 2.21,
+        "min": 4.5,
+        "size": 13,
+        "color": "rgb(255, 255, 255)"
+      },
+      {
+        "el": "article.card.blog-post > div.card-body > div.post-meta > span.post-category",
+        "text": "Éthique",
+        "ratio": 1.72,
+        "min": 4.5,
+        "size": 12,
+        "color": "rgb(240, 164, 0)"
+      },
+      {
+        "el": "article.card.blog-post > div.card-body > div.post-meta > span.post-category",
+        "text": "Sécurité",
+        "ratio": 1.72,
+        "min": 4.5,
+        "size": 12,
+        "color": "rgb(240, 164, 0)"
+      },
+      {
+        "el": "article.card.blog-post > div.card-body > div.post-meta > span.post-category",
+        "text": "Témoignages",
+        "ratio": 1.72,
+        "min": 4.5,
+        "size": 12,
+        "color": "rgb(240, 164, 0)"
+      },
+      {
+        "el": "article.card.blog-post > div.card-body > div.post-author > span.avatar",
+        "text": "ÉI",
+        "ratio": 2.21,
+        "min": 4.5,
+        "size": 13,
+        "color": "rgb(255, 255, 255)"
+      },
+      {
+        "el": "article.card.blog-post > div.card-body > div.post-meta > span.post-category",
+        "text": "Guide pratique",
+        "ratio": 1.72,
+        "min": 4.5,
+        "size": 12,
+        "color": "rgb(240, 164, 0)"
+      },
+      {
+        "el": "article.card.blog-post > div.card-body > div.post-author > span.avatar",
+        "text": "SB",
+        "ratio": 3.54,
+        "min": 4.5,
+        "size": 13,
+        "color": "rgb(255, 255, 255)"
+      }
+    ],
+    "h1": [
+      "Blog santé"
+    ],
+    "headings": [
+      1,
+      2,
+      2,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3
+    ],
+    "headingJump": null,
+    "landmarks": {
+      "main": 1,
+      "header": 1,
+      "footer": 1,
+      "nav": 0
+    },
+    "skipLink": true,
+    "mainTarget": true,
+    "imgNoAlt": [],
+    "imgNoDim": 8,
+    "inputsNoLabel": [],
+    "emptyLinks": [],
+    "minFont": 12,
+    "tinyTextCount": 0,
+    "bodyLineHeight": "24px",
+    "bodyFont": "Inter, sans-serif",
+    "maxMeasureChars": 89,
+    "horizontalScrollInside": [],
+    "brokenAnchorTargets": []
+  },
+  {
+    "name": "desktop-1440",
+    "width": 1440,
+    "height": 1592,
+    "dpr": 1,
+    "mobile": false,
+    "url": "/legal/mentions",
+    "viewport": 1440,
+    "overflowX": 0,
+    "offenders": [],
+    "smallTargets": [
+      {
+        "el": "div.legal > header.page-header.no-print > div.container > a.back-link",
+        "label": "Accueil",
+        "w": 98,
+        "h": 37
+      }
+    ],
+    "lowContrast": [
+      {
+        "el": "div.card-body > div > p > a",
+        "text": "github.com/medinafrica",
+        "ratio": 1.81,
+        "min": 4.5,
+        "size": 16,
+        "color": "rgb(240, 164, 0)"
+      },
+      {
+        "el": "div.card-body > div > p > a",
+        "text": "contact@medinafrica.org",
+        "ratio": 1.81,
+        "min": 4.5,
+        "size": 16,
+        "color": "rgb(240, 164, 0)"
+      },
+      {
+        "el": "div.card-body > div > p > a",
+        "text": "dpo@medinafrica.org",
+        "ratio": 1.81,
+        "min": 4.5,
+        "size": 16,
+        "color": "rgb(240, 164, 0)"
+      }
+    ],
+    "h1": [
+      "Mentions légales"
+    ],
+    "headings": [
+      1,
+      3,
+      3,
+      3,
+      3,
+      3,
+      3
+    ],
+    "headingJump": "h1 -> h3",
+    "landmarks": {
+      "main": 1,
+      "header": 1,
+      "footer": 1,
+      "nav": 1
+    },
+    "skipLink": true,
+    "mainTarget": true,
+    "imgNoAlt": [],
+    "imgNoDim": 0,
+    "inputsNoLabel": [],
+    "emptyLinks": [],
+    "minFont": 14,
+    "tinyTextCount": 0,
+    "bodyLineHeight": "24px",
+    "bodyFont": "Inter, sans-serif",
+    "maxMeasureChars": 89,
+    "horizontalScrollInside": [],
+    "brokenAnchorTargets": []
+  },
+  {
+    "name": "desktop-1440",
+    "width": 1440,
+    "height": 900,
+    "dpr": 1,
+    "mobile": false,
+    "url": "/login",
+    "viewport": 1440,
+    "overflowX": 0,
+    "offenders": [],
+    "smallTargets": [
+      {
+        "el": "div > main.access-page > section.access-panel > a.access-logo",
+        "label": "Med’in Africa",
+        "w": 460,
+        "h": 27
+      },
+      {
+        "el": "div.access-content > form > details.access-demos > summary",
+        "label": "Comptes de démonstration",
+        "w": 460,
+        "h": 21
+      },
+      {
+        "el": "div.access-content > form > details.access-demos > button",
+        "label": "BUTTON",
+        "w": 83,
+        "h": 41
+      },
+      {
+        "el": "div.access-content > form > details.access-demos > button",
+        "label": "BUTTON",
+        "w": 121,
+        "h": 41
+      },
+      {
+        "el": "div.access-content > form > details.access-demos > button",
+        "label": "BUTTON",
+        "w": 72,
+        "h": 41
+      },
+      {
+        "el": "main.access-page > section.access-panel > div.access-content > a.access-doctor",
+        "label": "Médecin bénévole · Préinscription",
+        "w": 460,
+        "h": 21
+      },
+      {
+        "el": "div > main.access-page > section.access-panel > a.access-back",
+        "label": "Retour à l’accueil",
+        "w": 460,
+        "h": 21
+      }
+    ],
+    "lowContrast": [],
+    "h1": [
+      "Bienvenue"
+    ],
+    "headings": [
+      1,
+      2
+    ],
+    "headingJump": null,
+    "landmarks": {
+      "main": 1,
+      "header": 0,
+      "footer": 0,
+      "nav": 0
+    },
+    "skipLink": false,
+    "mainTarget": true,
+    "imgNoAlt": [],
+    "imgNoDim": 1,
+    "inputsNoLabel": [],
+    "emptyLinks": [
+      "div.access-content > form > details.access-demos > button",
+      "div.access-content > form > details.access-demos > button",
+      "div.access-content > form > details.access-demos > button"
+    ],
+    "minFont": 14,
+    "tinyTextCount": 0,
+    "bodyLineHeight": "25.6px",
+    "bodyFont": "Inter, sans-serif",
+    "maxMeasureChars": 29,
+    "horizontalScrollInside": [],
+    "brokenAnchorTargets": []
+  }
+]

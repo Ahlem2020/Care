@@ -336,34 +336,6 @@ tbody tr.clickable:hover td { background: var(--primary-xs); }
   margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--line-2);
 }
 
-/* ─── INSURANCE ──────────────────────────────────── */
-.insgrid { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; }
-.insc {
-  background: var(--card); border: 1px solid var(--line);
-  border-radius: var(--r-lg); padding: 18px; box-shadow: var(--shadow-sm);
-}
-.insc .top2 { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
-.insc .lg {
-  width: 42px; height: 42px; border-radius: 10px;
-  display: flex; align-items: center; justify-content: center;
-  font-weight: 800; font-size: 13px; color: white;
-}
-.upz {
-  border: 1.5px dashed var(--line); border-radius: var(--r-sm);
-  padding: 14px; text-align: center; color: var(--muted); font-size: 12px;
-  margin-top: 10px; background: var(--bg); cursor: pointer; transition: all .15s;
-}
-.upz:hover { border-color: var(--primary-m); background: var(--primary-xs); color: var(--primary); }
-.upz b { color: var(--primary); }
-.filerow { display: flex; align-items: center; gap: 9px; padding: 7px 0; border-bottom: 1px solid var(--line-2); font-size: 12.5px; }
-.filerow:last-child { border: none; }
-.ext { background: var(--primary-l); color: var(--primary); font-size: 9px; font-weight: 800; padding: 2px 6px; border-radius: 4px; }
-.sp2 { margin-left: auto; font-size: 11px; color: var(--muted-2); }
-
-/* Integration rows in dashboard */
-.integ-row { display: flex; align-items: center; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--line-2); font-size: 13px; }
-.integ-row:last-child { border: none; }
-
 /* ─── PATIENT HEADER ─────────────────────────────── */
 .phead {
   display: flex; align-items: center; gap: 18px;
@@ -969,21 +941,6 @@ tbody tr.clickable:hover td { background: var(--primary-xs); }
 .lp-plan-annual { font-size: 12px; color: var(--ok); font-weight: 600; margin-bottom: 20px; }
 .lp-plan-features { list-style: none; margin-bottom: 24px; flex: 1; display: flex; flex-direction: column; gap: 10px; }
 .lp-plan-features li { display: flex; align-items: center; gap: 10px; font-size: 13.5px; color: var(--ink-2); }
-
-/* Payment methods */
-.lp-payment-methods { text-align: center; }
-.lp-pm-label { font-size: 13px; color: var(--muted); margin-bottom: 16px; }
-.lp-pm-list { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
-.lp-pm-card {
-  display: flex; align-items: center; gap: 10px;
-  background: white; border: 1px solid var(--line);
-  border-radius: var(--r); padding: 12px 18px;
-  box-shadow: var(--shadow-xs); transition: all .15s;
-}
-.lp-pm-card:hover { border-color: var(--primary-m); box-shadow: var(--shadow-sm); }
-.lp-pm-emoji { font-size: 22px; }
-.lp-pm-name  { font-size: 13px; font-weight: 700; color: var(--ink); }
-.lp-pm-sub   { font-size: 11px; color: var(--muted-2); }
 
 /* Testimonials */
 .lp-testi-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 20px; }
